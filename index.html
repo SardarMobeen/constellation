@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
-<meta name="claude:search" content="Constellation is a goal and habit app where every goal is a star in a personal night sky. Each day opens with affirmations you say out loud before the app unlocks. Then you check in with your energy, follow an adaptive plan, learn Spanish, French, German, Italian or Portuguese with one audio lesson a day, a lesson history and mixed review quizzes, track spending, and review progress on a star calendar with weekly, monthly, seasonal and yearly charts and comparisons. Similar to a habit tracker, language app and life planner.">
+<meta name="claude:search" content="Constellation is a goal and habit app where every goal is a star in your own zodiac constellation, drawn from your birthday on an animated night sky with shooting stars. Each day opens with affirmations you say out loud before the app unlocks. Then you check in with your energy, follow an adaptive plan, learn Spanish, French, German, Italian or Portuguese with one audio lesson a day, a lesson history and mixed review quizzes, track spending, and review progress on a star calendar with weekly, monthly, seasonal and yearly charts and comparisons. Similar to a habit tracker, language app and life planner.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -175,9 +175,30 @@ th{color:var(--muted);font-weight:500}
 .pnav h2{margin:0;flex:1;text-align:center;font-size:19px}
 .hbar{margin-top:11px}
 .hbar .hd{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.sky{background:#03040b}
+.skybox{position:relative;aspect-ratio:600/470;overflow:hidden}
+.skybox canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.skybox .zsvg{position:relative;display:block;width:100%;height:100%}
+.skybox .hud{position:absolute;left:0;top:0;padding:14px 16px;pointer-events:none;text-shadow:0 1px 8px #000}
+.zsvg .star.full .core{animation:breathe 3.2s ease-in-out infinite}
+.zsvg .spikes{animation:spk 4s ease-in-out infinite;transform-box:fill-box}
+@keyframes breathe{50%{opacity:.82}}
+@keyframes spk{0%,100%{opacity:.95}50%{opacity:.45}}
+.zsvg .flow{stroke-dasharray:3 60;animation:flow 6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-126}}
+
+.rip.r2{animation-delay:.25s}
+.gate .gbg .skybox{position:absolute;inset:0;aspect-ratio:auto;height:100%}
+.gate .gbg .zsvg{opacity:.4}
+.remed{border-top:1px solid var(--line);margin-top:12px}
+.cback{text-align:center;border-top:1px dashed var(--line);margin-top:12px;padding-top:12px}
+.qdots{display:flex;gap:10px;justify-content:center;margin:10px 0 0}
+.qdots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--accent)}
+.qdots i.on{background:var(--accent)}
+#obPreview .ov{z-index:2}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 .gate{text-align:center;min-height:440px;display:flex}
-.gate .gbg{position:absolute;inset:0;opacity:.3;pointer-events:none}
+.gate .gbg{position:absolute;inset:0;pointer-events:none}
 .gate .gbg svg{width:100%;height:100%;max-height:none}
 .gate .gbg .alab,.gate .gbg .lbl{display:none}
 .gin{position:relative;width:100%;padding:26px 18px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -221,6 +242,7 @@ th{color:var(--muted);font-weight:500}
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="tip" aria-hidden="true"></div>
 <script>
+const NAT=window.Native&&window.Native.isApp?window.Native:null,IN_CLAUDE=!!window.claude;
 const AREAS={body:{n:'Body',c:'#8fd6b0',x:105,y:105},mind:{n:'Mind',c:'#9db4ff',x:300,y:72},craft:{n:'Craft',c:'#ffb58a',x:495,y:105},people:{n:'Relationships',c:'#f4a3c4',x:115,y:315},money:{n:'Finances',c:'#e6d27a',x:305,y:345},joy:{n:'Joy',c:'#c3a3ff',x:495,y:305}};
 const INT=[0,1,3,7,14,30];
 const pad=n=>String(n).padStart(2,'0');
@@ -398,6 +420,8 @@ function migrate(){
   if(!S.quizLog)S.quizLog=[];
   if(!S.affLog){S.affLog={};if(S.affirm&&S.affirm.done)S.affLog[S.affirm.date]=1}
   if(!S.dailyGoal)S.dailyGoal=4;
+  if(S.profile&&S.profile.dob&&!S.profile.sign)S.profile.sign=signOf(S.profile.dob);
+  if(!S.srs)S.srs={};
   if(!S.voices)S.voices={};if(S.voice){S.voices.es=S.voice;delete S.voice}
   if(!S.checkins)S.checkins={};if(!S.tx)S.tx=seedTx();if(!S.cards)S.cards=[];
 }
@@ -411,9 +435,9 @@ const doneToday=g=>g.log.includes(today());
 function areaRatio(a){const gs=S.goals.filter(g=>g.area===a);if(!gs.length)return null;
   return gs.reduce((s,g)=>s+Math.min(g.target,wk(g)),0)/gs.reduce((s,g)=>s+g.target,0)}
 function toggleLog(id){const g=S.goals.find(x=>x.id===id);const t=today(),had=g.log.includes(t);
-  g.log=had?g.log.filter(d=>d!==t):[...g.log,t];if(!had){pulse=id;buzz(12)}save();render();
+  g.log=had?g.log.filter(d=>d!==t):[...g.log,t];if(!had){pulse=id;buzz(12)}save();render();if(!had)skyBurst('main',wk(g)>=g.target?7:2);
   toast(had?'Removed today’s log for '+g.name:wk(g)>=g.target?g.name+': weekly target reached ✦':g.name+' logged · '+AREAS[g.area].n+' '+Math.round((areaRatio(g.area)||0)*100)+'% lit')}
-const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+const buzz=n=>{if(NAT){NAT.vibrate(Array.isArray(n)?n[0]:n);return}try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
 
 let intro=true,pulse=null,focusArea=null,tabAnim=false,tt=null;
@@ -426,53 +450,167 @@ const ICON={
   review:IC('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>')};
 
 /* ---------- Sky ---------- */
+/* ---------- Zodiac constellations ----------
+   Star positions trace each sign's traditional figure (brightness 1 = brightest, 3 = faint).
+   Goals take the brightest stars first; extra goals add stars along the figure's lines. */
+const ZOD={
+ aries:{n:'Aries',d:'Mar 21 – Apr 19',s:[[130,270,3],[230,240,2],[285,222,2],[390,178,1],[480,152,3],[530,176,3]],l:[[0,1],[1,2],[2,3],[3,4],[4,5]]},
+ taurus:{n:'Taurus',d:'Apr 20 – May 20',s:[[290,215,1],[320,195,2],[345,205,2],[330,180,2],[305,172,2],[170,80,1],[150,170,2],[395,240,3],[470,282,3],[470,140,2],[482,150,3]],l:[[2,1],[1,0],[0,6],[2,3],[3,4],[4,5],[2,7],[7,8]]},
+ gemini:{n:'Gemini',d:'May 21 – Jun 20',s:[[200,90,1],[262,108,1],[210,160,3],[225,235,2],[210,305,2],[280,180,2],[305,250,2],[330,310,2],[140,120,3],[345,150,3]],l:[[0,2],[2,3],[3,4],[1,5],[5,6],[6,7],[0,1],[2,5],[0,8],[1,9]]},
+ cancer:{n:'Cancer',d:'Jun 21 – Jul 22',s:[[300,205,2],[312,110,3],[220,292,2],[385,282,2],[304,160,3],[268,240,3]],l:[[1,4],[4,0],[0,5],[5,2],[0,3]]},
+ leo:{n:'Leo',d:'Jul 23 – Aug 22',s:[[190,250,1],[200,200,2],[230,160,1],[212,120,2],[172,100,3],[140,122,2],[390,170,2],[402,240,2],[500,205,1]],l:[[0,1],[1,2],[2,3],[3,4],[4,5],[2,6],[6,8],[8,7],[7,0],[6,7]]},
+ virgo:{n:'Virgo',d:'Aug 23 – Sep 22',s:[[380,300,1],[330,250,3],[280,200,2],[320,160,2],[370,100,2],[230,212,3],[170,190,2],[400,212,2],[470,300,3],[520,270,3]],l:[[0,1],[1,2],[2,3],[3,4],[2,5],[5,6],[3,7],[7,8],[8,9]]},
+ libra:{n:'Libra',d:'Sep 23 – Oct 22',s:[[330,110,1],[220,200,1],[230,300,3],[382,192,2],[392,268,3],[402,305,3]],l:[[0,1],[1,3],[3,0],[1,2],[3,4],[4,5]]},
+ scorpio:{n:'Scorpio',d:'Oct 23 – Nov 21',s:[[260,180,1],[232,160,3],[200,110,2],[212,68,2],[178,140,3],[285,202,3],[310,240,2],[320,280,3],[330,315,3],[370,332,3],[420,332,2],[460,312,3],[482,282,2],[452,262,1]],l:[[3,2],[2,4],[2,1],[1,0],[0,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13]]},
+ sagittarius:{n:'Sagittarius',d:'Nov 22 – Dec 21',s:[[230,280,1],[240,220,2],[270,170,2],[320,220,2],[380,200,1],[390,252,2],[330,282,2],[180,232,2],[300,120,3]],l:[[0,1],[1,2],[2,3],[3,1],[3,6],[6,0],[3,4],[4,5],[5,6],[1,7],[7,0],[2,8]]},
+ capricorn:{n:'Capricorn',d:'Dec 22 – Jan 19',s:[[170,120,2],[182,160,2],[230,240,3],[262,290,3],[332,262,3],[432,170,1],[402,172,2],[320,152,3]],l:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,1]]},
+ aquarius:{n:'Aquarius',d:'Jan 20 – Feb 18',s:[[230,140,1],[300,120,1],[340,132,3],[362,110,2],[382,142,3],[352,88,3],[342,222,2],[312,292,2],[372,252,3],[150,172,2],[422,262,3]],l:[[9,0],[0,1],[1,2],[2,3],[3,5],[3,4],[1,6],[6,8],[8,10],[6,7]]},
+ pisces:{n:'Pisces',d:'Feb 19 – Mar 20',s:[[230,300,2],[320,262,3],[420,222,3],[470,200,2],[500,170,3],[530,190,3],[510,222,3],[210,222,3],[190,142,3],[200,90,2],[242,70,3]],l:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3],[0,7],[7,8],[8,9],[9,10]]}};
+const ZORD=[['capricorn',120],['aquarius',219],['pisces',320],['aries',420],['taurus',521],['gemini',621],['cancer',722],['leo',823],['virgo',923],['libra',1023],['scorpio',1122],['sagittarius',1222],['capricorn',1232]];
+function signOf(dob){if(!dob)return null;const md=+dob.slice(5,7)*100+(+dob.slice(8,10));for(const[k,e]of ZORD)if(md<e)return k;return 'capricorn'}
+const VBH=470;
+/* Fit the figure into the sky and add stars along its longest lines until every goal has one. */
+const ZL={};
+function zodiacLayout(sign,n){
+  const key=sign+'|'+n;if(ZL[key])return ZL[key];
+  const Z=ZOD[sign]||ZOD.leo;let st=Z.s.map(([x,y,m])=>({x,y,m}));const ln=Z.l.map(e=>[...e]);
+  const xs=st.map(p=>p.x),ys=st.map(p=>p.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const sc=Math.min(440/Math.max(1,x1-x0),270/Math.max(1,y1-y0),2.2),cx=(x0+x1)/2,cy=(y0+y1)/2;
+  st=st.map(p=>({x:300+(p.x-cx)*sc,y:242+(p.y-cy)*sc,m:p.m}));
+  while(st.length<n&&ln.length){let bi=0,bl=-1;ln.forEach(([a,b],i)=>{const d=Math.hypot(st[a].x-st[b].x,st[a].y-st[b].y);if(d>bl){bl=d;bi=i}});
+    const[a,b]=ln[bi],k=st.length,j=((k*37)%13-6)*.9,jy=((k*53)%11-5)*.9;
+    st.push({x:(st[a].x+st[b].x)/2+j,y:(st[a].y+st[b].y)/2+jy,m:3});ln.splice(bi,1,[a,k],[k,b])}
+  while(st.length<n){const k=st.length,a=k*2.4;st.push({x:300+Math.cos(a)*(150+k*4),y:242+Math.sin(a)*(110+k*3),m:3})}
+  const order=st.map((p,i)=>i).sort((a,b)=>st[a].m-st[b].m||a-b);
+  return ZL[key]={st,ln,order};
+}
+const mySign=()=>(S&&S.profile&&S.profile.sign)||'leo';
+const firstName=()=>S&&S.profile&&S.profile.name?S.profile.name.trim().split(/\s+/)[0]:'';
+
+/* ---------- The star map (SVG layer over the animated sky) ---------- */
 function skySVG(goals,o={}){
-  const P=o.prefix||'s';
-  const ratio=k=>{const gs=goals.filter(g=>g.area===k);if(!gs.length)return null;
-    return o.preview?.7:gs.reduce((s,g)=>s+Math.min(g.target,wk(g)),0)/gs.reduce((s,g)=>s+g.target,0)};
-  let s=`<svg class="${o.intro?'in':''}" viewBox="0 0 600 420" role="img" aria-label="Your goals as stars grouped by life area"><defs>`;
-  Object.entries(AREAS).forEach(([k,a])=>{s+=`<radialGradient id="${P}n${k}"><stop offset="0" stop-color="${a.c}" stop-opacity=".45"/><stop offset="1" stop-color="${a.c}" stop-opacity="0"/></radialGradient>`});
-  s+='</defs><g class="nbl">';
-  Object.entries(AREAS).forEach(([k,a])=>{const r=ratio(k);if(r===null)return;
-    s+=`<circle cx="${a.x}" cy="${a.y}" r="85" fill="url(#${P}n${k})" opacity="${(.25+.75*r).toFixed(2)}"/>`});
-  s+='</g><g class="bgl">';
-  for(let i=0;i<90;i++){const x=(i*173)%600,y=(i*97+i*i*13)%420,op=(.2+(i%5)*.07).toFixed(2);
-    s+=i%3===0?`<circle class="tw" cx="${x}" cy="${y}" r="${i%4===0?1.2:.8}" fill="#fff" style="--o:${op};animation-duration:${3+i%4}s;animation-delay:-${i%6}s"/>`
-      :`<circle cx="${x}" cy="${y}" r="${i%4===0?1.2:.7}" fill="#fff" opacity="${op}"/>`}
-  if(!o.mini)s+='<line class="shoot" x1="70" y1="36" x2="118" y2="58" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>';
-  s+='</g>';
-  let idx=0;
-  Object.entries(AREAS).forEach(([k,a])=>{
-    const gs=goals.filter(g=>g.area===k),r=ratio(k);
-    const pts=gs.map((g,i)=>{const ang=gs.length===1?-1:(i/gs.length)*6.283-1.2,rad=gs.length===1?0:34+(i%2)*16;return[a.x+Math.cos(ang)*rad,a.y+Math.sin(ang)*rad*.8,g]});
-    const faded=o.focus&&o.focus!==k;
-    s+=`<g class="area" style="opacity:${faded?.18:1}">`;
-    if(pts.length>1)s+=`<polyline class="ln" style="--d:${(idx*.12).toFixed(2)}s" points="${pts.map(p=>p[0].toFixed(0)+','+p[1].toFixed(0)).join(' ')}" fill="none" stroke="${a.c}" stroke-opacity="${(.3+.4*(r||0)).toFixed(2)}" stroke-width="1.2" stroke-linejoin="round"/>`;
-    pts.forEach(([x,y,g])=>{
-      const p=o.preview?.7:prog(g),sel=o.sel===g.id,d=(idx++*.12+.2).toFixed(2),R=3+p*4.5,done=!o.preview&&doneToday(g);
-      const lx=Math.min(540,Math.max(60,x)),ly=y+R+17,X=x.toFixed(1),Y=y.toFixed(1);
-      const spark=p>=1?`<path d="M${X} ${y-R*2.6}L${x+R*.5} ${y-R*.5}L${x+R*2.6} ${Y}L${x+R*.5} ${y+R*.5}L${X} ${y+R*2.6}L${x-R*.5} ${y+R*.5}L${x-R*2.6} ${Y}L${x-R*.5} ${y-R*.5}Z" fill="#fff8dc" opacity=".85" pointer-events="none"/>`:'';
-      s+=`<g class="star${sel?' sel':''}" style="--d:${d}s" data-act="pick" data-id="${g.id}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="${esc(g.name)}, ${wk(g)} of ${g.target} this week">
-      <circle class="glw" cx="${X}" cy="${Y}" r="${(14+p*18).toFixed(1)}" fill="url(#${P}n${k})" opacity="${(.4+p*.6).toFixed(2)}"/>
-      <circle class="core" cx="${X}" cy="${Y}" r="${R.toFixed(1)}" fill="${p>0?'#fff8dc':a.c}" opacity="${(.55+p*.45).toFixed(2)}"/>${spark}
-      ${done?`<circle cx="${X}" cy="${Y}" r="${(R+5).toFixed(1)}" fill="none" stroke="#f0dfa4" stroke-width="1.2" stroke-dasharray="2 3" pointer-events="none"/>`:''}
-      ${o.pulse===g.id?`<circle class="rip" cx="${X}" cy="${Y}" r="8" fill="none" stroke="${a.c}" stroke-width="2" pointer-events="none"/>`:''}
-      <circle class="hit" cx="${X}" cy="${Y}" r="20" fill="transparent"/>
-      <text class="lbl" x="${lx.toFixed(0)}" y="${ly.toFixed(0)}" text-anchor="middle" font-size="13">${esc(g.name)}</text></g>`});
-    const ay=a.y+(k==='money'?56:k==='people'||k==='joy'?58:k==='mind'?-48:60);
-    const pct=(r===null||o.preview||o.mini)?'':' '+Math.round(r*100)+'%';
-    s+=`<text class="alab" ${o.mini?'':`data-act="focus" data-area="${k}" tabindex="0" role="button"`} x="${a.x}" y="${ay}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="${o.mini?19:17}" fill="${a.c}" opacity="${r===null?.4:(.65+.35*r).toFixed(2)}">${a.n}${pct}</text></g>`;
-  });
+  const P=o.prefix||'s',sign=o.sign||mySign(),L=zodiacLayout(sign,goals.length);
+  const pr=g=>o.preview?.78:prog(g),overall=o.preview?.78:(o.b!=null?o.b:skyStats().pct/100);
+  const at=[],gi={};goals.forEach((g,i)=>{const si=L.order[i];at[si]=g;gi[g.id]=si});
+  const lit=i=>at[i]?pr(at[i]):overall*.6;
+  let s=`<svg class="zsvg${o.intro?' in':''}" viewBox="0 0 600 ${VBH}" role="img" aria-label="Your goals as the stars of ${ZOD[sign].n}"><defs>`;
+  Object.entries(AREAS).forEach(([k,a])=>{s+=`<radialGradient id="${P}h${k}"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".18" stop-color="${a.c}" stop-opacity=".55"/><stop offset="1" stop-color="${a.c}" stop-opacity="0"/></radialGradient>`});
+  s+=`<radialGradient id="${P}hz"><stop offset="0" stop-color="#fff8dc" stop-opacity=".9"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></radialGradient>
+  <linearGradient id="${P}sp" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`;
+  if(!o.mini)s+=`<text x="300" y="${VBH-22}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="22" fill="#fff8dc" opacity="${(.35+.5*overall).toFixed(2)}">${ZOD[sign].n}</text>`;
+  /* Lines: dark when both ends are unlit, glowing gold as both stars light up */
+  L.ln.forEach(([a,b],k)=>{const v=(lit(a)+lit(b))/2,A=L.st[a],B=L.st[b],fa=o.focus&&!(at[a]&&at[a].area===o.focus)&&!(at[b]&&at[b].area===o.focus);
+    const ln=`x1="${A.x.toFixed(1)}" y1="${A.y.toFixed(1)}" x2="${B.x.toFixed(1)}" y2="${B.y.toFixed(1)}"`;
+    s+=`<g style="opacity:${fa?.25:1}">`;
+    if(v>.35)s+=`<line ${ln} stroke="#f0dfa4" stroke-opacity="${(.12*v).toFixed(2)}" stroke-width="6" stroke-linecap="round"/>`;
+    s+=`<line class="ln" style="--d:${(k*.09).toFixed(2)}s" ${ln} stroke="${v>.35?'#f6e7b4':'#7d86c9'}" stroke-opacity="${(.14+.62*v).toFixed(2)}" stroke-width="${(.8+v*.9).toFixed(2)}" stroke-linecap="round"/>`;
+    if(v>=.75&&!o.mini)s+=`<line class="flow" ${ln} stroke="#fff" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round" style="animation-delay:-${(k*.7).toFixed(1)}s"/>`;
+    s+='</g>'});
+  /* Stars not yet claimed by a goal brighten with the whole sky */
+  L.st.forEach((p,i)=>{if(at[i])return;const r=1.3+(3-p.m)*.7;s+=`<circle class="free" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r.toFixed(1)}" fill="#dfe4ff" opacity="${(.18+.6*overall).toFixed(2)}" style="animation-delay:-${i%5}s"/>`});
+  goals.forEach((g,idx)=>{const i=gi[g.id],p=L.st[i],a=AREAS[g.area],v=pr(g),X=p.x.toFixed(1),Y=p.y.toFixed(1),sel=o.sel===g.id,d=(idx*.1+.25).toFixed(2);
+    const R=1.8+(3-p.m)*.8+v*2.6,faded=o.focus&&o.focus!==g.area,done=!o.preview&&doneToday(g),full=v>=1;
+    const lx=Math.min(530,Math.max(70,p.x)),ly=p.y+R+22>VBH-40?p.y-R-12:p.y+R+22;
+    s+=`<g class="star${sel?' sel':''}${full?' full':''}" style="--d:${d}s;opacity:${faded?.22:1}" ${o.mini?'':`data-act="pick" data-id="${g.id}" tabindex="0" role="button" aria-pressed="${sel}"`} aria-label="${esc(g.name)}, ${wk(g)} of ${g.target} this week">
+    <circle class="glw" cx="${X}" cy="${Y}" r="${(8+v*26).toFixed(1)}" fill="url(#${P}h${g.area})" opacity="${(.08+.8*v).toFixed(2)}"/>`;
+    if(full)s+=`<g class="spikes" transform="translate(${X} ${Y})"><rect x="-26" y="-.6" width="52" height="1.2" fill="url(#${P}sp)"/><rect x="-26" y="-.6" width="52" height="1.2" fill="url(#${P}sp)" transform="rotate(90)"/><rect x="-14" y="-.45" width="28" height=".9" fill="url(#${P}sp)" transform="rotate(45)" opacity=".7"/><rect x="-14" y="-.45" width="28" height=".9" fill="url(#${P}sp)" transform="rotate(-45)" opacity=".7"/></g>`;
+    s+=`<circle class="core" cx="${X}" cy="${Y}" r="${R.toFixed(1)}" fill="${v>0?'#fffaf0':'#4a5185'}" stroke="${v>0?'none':a.c}" stroke-opacity=".6" stroke-width=".8" opacity="${(.55+.45*v).toFixed(2)}"/>`;
+    if(done)s+=`<circle cx="${X}" cy="${Y}" r="${(R+5.5).toFixed(1)}" fill="none" stroke="#f0dfa4" stroke-width="1.1" stroke-dasharray="2 3" pointer-events="none"/>`;
+    if(o.pulse===g.id)s+=`<circle class="rip" cx="${X}" cy="${Y}" r="8" fill="none" stroke="#fff8dc" stroke-width="2" pointer-events="none"/><circle class="rip r2" cx="${X}" cy="${Y}" r="8" fill="none" stroke="${a.c}" stroke-width="1.5" pointer-events="none"/>`;
+    if(!o.mini)s+=`<circle class="hit" cx="${X}" cy="${Y}" r="22" fill="transparent"/><text class="lbl" x="${lx.toFixed(0)}" y="${ly.toFixed(0)}" text-anchor="middle" font-size="17">${esc(g.name)}</text>`;
+    s+='</g>'});
   return s+'</svg>';
 }
+/* One sky = animated canvas (background) + star map. key keeps the canvas alive across re-renders. */
+function skyBox(key,goals,o={}){const b=o.preview?.78:(o.b!=null?o.b:skyStats().pct/100);
+  return `<div class="skybox"><canvas class="skyc" data-key="${key}" data-b="${b.toFixed(3)}" aria-hidden="true"></canvas>${skySVG(goals,{...o,b})}${o.hud||''}</div>`}
+
+/* ---------- Animated night sky (canvas) ----------
+   Thousands of twinkling stars with real star colours, a Milky Way band, nebula glow and
+   meteors with glowing tails. Brightness b (0..1) is how lit the sky is: an empty week is a
+   dark, sparse sky; a completed week is a rich, glowing one with an aurora. */
+const SKYC={},RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let skyRAF=0;
+const SCOL=['#9db4ff','#aebfff','#cad7ff','#f4f6ff','#f8f7ff','#fff1dc','#ffe2bd','#ffd2a1','#ffbf87'];
+function glowSprite(){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);
+  g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.18,'rgba(255,250,235,.55)');g.addColorStop(.5,'rgba(200,210,255,.12)');g.addColorStop(1,'rgba(200,210,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return c}
+let GLOW=null;
+function mountSkies(){
+  document.querySelectorAll('canvas.skyc').forEach(ph=>{const k=ph.dataset.key,b=+ph.dataset.b||0;let I=SKYC[k];
+    if(I&&I.c!==ph){ph.replaceWith(I.c)}else if(!I){I=SKYC[k]=skyInst(ph)}
+    I.tb=b;if(I.b==null)I.b=b});
+  if(RM){Object.values(SKYC).forEach(I=>{if(I.c.isConnected){sizeSky(I);I.b=I.tb;drawSky(I,0)}});return}
+  if(!skyRAF)skyRAF=requestAnimationFrame(skyLoop)}
+function skyInst(c){return{c,x:c.getContext('2d'),w:0,h:0,dpr:1,stars:[],met:[],sp:[],next:performance.now()+1500,q:[],tb:0,b:null}}
+function sizeSky(I){const w=I.c.clientWidth,h=I.c.clientHeight;if(!w||!h)return false;
+  if(w===I.w&&h===I.h)return true;I.w=w;I.h=h;I.dpr=Math.min(window.devicePixelRatio||1,2.5);
+  I.c.width=Math.round(w*I.dpr);I.c.height=Math.round(h*I.dpr);buildSky(I);return true}
+function buildSky(I){
+  if(!GLOW)GLOW=glowSprite();
+  const R=rng(424242),w=I.w,h=I.h,n=Math.min(2200,Math.round(w*h/230));I.stars=[];
+  for(let i=0;i<n;i++){const big=Math.pow(R(),9);I.stars.push({x:R(),y:R(),r:.3+big*2.1+R()*.25,c:SCOL[Math.floor(Math.pow(R(),1.4)*SCOL.length)],a:.35+R()*.65,s:.6+R()*2.4,p:R()*6.28,th:R(),big:big>.08})}
+  /* Milky Way, painted once per size */
+  const m=document.createElement('canvas');m.width=I.c.width;m.height=I.c.height;const x=m.getContext('2d');x.scale(I.dpr,I.dpr);
+  const ax=-.1*w,ay=.98*h,bx=1.1*w,by=.04*h,L=Math.hypot(bx-ax,by-ay),ux=(bx-ax)/L,uy=(by-ay)/L,nx=-uy,ny=ux,bw=Math.min(w,h)*.16;
+  const gauss=()=>{let u=0;for(let k=0;k<4;k++)u+=R();return(u-2)/2};
+  for(let i=0;i<20;i++){const t=R(),px=ax+ux*L*t+nx*gauss()*bw*.6,py=ay+uy*L*t+ny*gauss()*bw*.6,r=bw*(.6+R()*1.4),g=x.createRadialGradient(px,py,0,px,py,r);
+    const col=R()<.7?'190,200,255':R()<.5?'255,205,230':'255,230,200';g.addColorStop(0,`rgba(${col},${(.05+R()*.06).toFixed(3)})`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(px-r,py-r,r*2,r*2)}
+  const dots=Math.min(14000,Math.round(w*h/18));
+  for(let i=0;i<dots;i++){const t=R(),d=gauss()*bw*(.7+.5*Math.sin(t*11)),px=ax+ux*L*t+nx*d,py=ay+uy*L*t+ny*d;x.fillStyle=`rgba(235,238,255,${(.05+R()*.3).toFixed(2)})`;const z=R()<.92?.6:1.1;x.fillRect(px,py,z,z)}
+  x.globalCompositeOperation='destination-out';
+  for(let i=0;i<26;i++){const t=R(),px=ax+ux*L*t+nx*(gauss()*bw*.25),py=ay+uy*L*t+ny*(gauss()*bw*.25),r=bw*(.18+R()*.35),g=x.createRadialGradient(px,py,0,px,py,r);
+    g.addColorStop(0,'rgba(0,0,0,.42)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(px-r,py-r,r*2,r*2)}
+  x.globalCompositeOperation='source-over';
+  [[.22,.3,'120,90,255'],[.78,.62,'40,160,220'],[.55,.18,'255,110,170']].forEach(([fx,fy,col])=>{const r=Math.max(w,h)*.38,g=x.createRadialGradient(fx*w,fy*h,0,fx*w,fy*h,r);g.addColorStop(0,`rgba(${col},.07)`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(0,0,w,h)});
+  I.mw=m}
+const lerpC=(a,b,t)=>{const p=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),A=p(a),B=p(b);return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')})`};
+function spawnMeteor(I,t,big){const w=I.w,h=I.h,k=w/600,fire=big||Math.random()<.1,ang=(118+Math.random()*44)*Math.PI/180,v=(fire?.42:.55+Math.random()*.6)*Math.max(w,420);
+  I.met.push({x:w*(.15+Math.random()*1.0),y:h*(-.05+Math.random()*.42),vx:Math.cos(ang)*v,vy:Math.sin(ang)*v,len:(fire?300:90+Math.random()*170)*Math.max(.7,k),wd:fire?2.8:.9+Math.random()*1.3,life:fire?1.6:.55+Math.random()*.8,age:0,fire,t0:t})}
+function skyBurst(key='main',n=5){const I=SKYC[key];if(!I||RM)return;const t=performance.now();for(let i=0;i<n;i++)I.q.push(t+i*(180+Math.random()*260))}
+function drawSky(I,t){
+  const x=I.x,w=I.w,h=I.h,b=I.b,sk=I.c.closest('.sky');
+  const px=sk?parseFloat(sk.style.getPropertyValue('--px'))||0:0,py=sk?parseFloat(sk.style.getPropertyValue('--py'))||0:0;
+  x.setTransform(I.dpr,0,0,I.dpr,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;
+  const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,lerpC('#010208','#10164a',b));g.addColorStop(.55,lerpC('#03040c','#0b1035',b));g.addColorStop(1,lerpC('#05060f','#1d1647',b));x.fillStyle=g;x.fillRect(0,0,w,h);
+  const hz=x.createRadialGradient(w*.5,h*1.15,0,w*.5,h*1.15,h*.9);hz.addColorStop(0,`rgba(130,110,255,${(.05+.22*b).toFixed(3)})`);hz.addColorStop(1,'rgba(130,110,255,0)');x.fillStyle=hz;x.fillRect(0,0,w,h);
+  if(I.mw){x.globalAlpha=.1+.8*b;x.drawImage(I.mw,-px*5,-py*5,w,h);x.globalAlpha=1}
+  /* aurora when the week is (nearly) complete */
+  if(b>.85){const A=(b-.85)/.15;x.globalCompositeOperation='lighter';for(let k=0;k<3;k++){x.beginPath();const y0=h*(.72+k*.05);x.moveTo(0,h);for(let X=0;X<=w;X+=w/24){x.lineTo(X,y0+Math.sin(X*.012+t*.0004*(k+1)+k)*h*.05)}x.lineTo(w,h);x.closePath();
+    const ag=x.createLinearGradient(0,y0-h*.1,0,h);ag.addColorStop(0,`rgba(${k===1?'120,255,200':'90,200,255'},${(.08*A).toFixed(3)})`);ag.addColorStop(1,'rgba(40,80,160,0)');x.fillStyle=ag;x.fill()}x.globalCompositeOperation='source-over'}
+  /* stars: more of them appear as the sky lights up */
+  const vis=.26+.74*b,T=t*.001;
+  for(const s of I.stars){if(s.th>vis)continue;const f=Math.min(1,(vis-s.th)*10),tw=.62+.38*Math.sin(T*s.s+s.p),a=s.a*tw*f*(s.big?1:.85),sx=s.x*w-px*(s.big?9:6),sy=s.y*h-py*(s.big?9:6);
+    if(s.big){x.globalCompositeOperation='lighter';x.globalAlpha=a*.55;const z=s.r*9;x.drawImage(GLOW,sx-z/2,sy-z/2,z,z);x.globalCompositeOperation='source-over'}
+    x.globalAlpha=a;x.fillStyle=s.c;if(s.r<.9)x.fillRect(sx-s.r/2,sy-s.r/2,s.r,s.r);else{x.beginPath();x.arc(sx,sy,s.r*.6,0,6.283);x.fill()}}
+  x.globalAlpha=1;
+  /* meteors */
+  if(!RM){
+    if(t>I.next){spawnMeteor(I,t);I.next=t+(2400+Math.random()*6500)*(1.25-.55*b)}
+    while(I.q.length&&I.q[0]<=t){I.q.shift();spawnMeteor(I,t,Math.random()<.25)}
+    const dt=I.lt?Math.min(.05,(t-I.lt)/1000):.016;I.lt=t;
+    x.globalCompositeOperation='lighter';x.lineCap='round';
+    I.met=I.met.filter(m=>{m.age+=dt;const u=m.age/m.life;if(u>=1)return false;m.x+=m.vx*dt;m.y+=m.vy*dt;
+      const al=u<.12?u/.12:u>.62?(1-u)/.38:1,sp=Math.hypot(m.vx,m.vy),dx=m.vx/sp,dy=m.vy/sp,tl=m.len*Math.min(1,u*3.2),ex=m.x-dx*tl,ey=m.y-dy*tl;
+      const gr=x.createLinearGradient(m.x,m.y,ex,ey);gr.addColorStop(0,`rgba(255,255,255,${(.95*al).toFixed(3)})`);gr.addColorStop(.25,m.fire?`rgba(255,226,160,${(.55*al).toFixed(3)})`:`rgba(190,215,255,${(.45*al).toFixed(3)})`);gr.addColorStop(1,'rgba(150,180,255,0)');
+      x.strokeStyle=gr;x.lineWidth=m.wd*3.5;x.globalAlpha=.22;x.beginPath();x.moveTo(m.x,m.y);x.lineTo(ex,ey);x.stroke();
+      x.globalAlpha=1;x.lineWidth=m.wd;x.beginPath();x.moveTo(m.x,m.y);x.lineTo(ex,ey);x.stroke();
+      const z=m.wd*(m.fire?16:10);x.globalAlpha=al;x.drawImage(GLOW,m.x-z/2,m.y-z/2,z,z);
+      if(m.fire&&Math.random()<.8)I.sp.push({x:m.x,y:m.y,vx:(Math.random()-.5)*40-dx*20,vy:(Math.random()-.5)*40-dy*20,a:1,c:Math.random()<.5?'255,220,150':'170,255,210'});
+      return true});
+    I.sp=I.sp.filter(p=>{p.a-=dt*1.6;if(p.a<=0)return false;p.x+=p.vx*dt;p.y+=p.vy*dt+12*dt;x.globalAlpha=p.a;x.fillStyle=`rgb(${p.c})`;x.fillRect(p.x,p.y,1.4,1.4);return true});
+    x.globalAlpha=1;x.globalCompositeOperation='source-over'}
+}
+function skyLoop(t){let live=0;
+  for(const I of Object.values(SKYC)){if(!I.c.isConnected)continue;live++;if(document.hidden)continue;if(!sizeSky(I))continue;I.b+=(I.tb-I.b)*.04;drawSky(I,t)}
+  skyRAF=live?requestAnimationFrame(skyLoop):0}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!skyRAF&&!RM)skyRAF=requestAnimationFrame(skyLoop)});
+
 function skyStats(){const t=S.goals.reduce((s,g)=>s+g.target,0)||1,l=S.goals.reduce((s,g)=>s+Math.min(g.target,wk(g)),0);
   return{pct:Math.round(l/t*100),on:S.goals.filter(g=>wk(g)>=g.target).length,n:S.goals.length}}
 function viewSky(){
   const IN=intro;intro=false;
-  const g=S.goals.find(x=>x.id===selected),st=skyStats();
-  const svg=skySVG(S.goals,{intro:IN,pulse,focus:focusArea,sel:selected});
-  const hud=`<div class="hud"><div class="big">${st.pct}%</div><div class="t">sky brightness<br>${st.on} of ${st.n} goals on track this week</div></div>`;
-  const chips=Object.entries(AREAS).map(([k,a])=>{const r=areaRatio(k);return `<button class="chip" data-act="focus" data-area="${k}" aria-pressed="${focusArea===k}"><i class="dot" style="background:${a.c}"></i>${a.n}${r===null?'':' '+Math.round(r*100)+'%'}</button>`}).join('');
+  const g=S.goals.find(x=>x.id===selected),st=skyStats(),sign=mySign(),nm=firstName();
+  const hud=`<div class="hud"><div class="big">${st.pct}%</div><div class="t">of ${nm?esc(nm)+'’s ':'your '}${ZOD[sign].n} sky lit<br>${st.on} of ${st.n} goals on track this week</div></div>`;
+  const chips=Object.entries(AREAS).map(([k,a])=>{const r=areaRatio(k);return r===null?'':`<button class="chip" data-act="focus" data-area="${k}" aria-pressed="${focusArea===k}"><i class="dot" style="background:${a.c}"></i>${a.n} ${Math.round(r*100)}%</button>`}).join('');
   let d;
   if(g){
     const a=AREAS[g.area],p=prog(g);
@@ -482,28 +620,70 @@ function viewSky(){
     d=`<div class="card"><div class="row" style="border:0;padding:0">${ring}<div class="grow"><strong>${esc(g.name)}</strong><div class="sub">${a.n} · ${g.effort==='deep'?'Deep focus':'Light'}</div></div>
       <button class="btn ${doneToday(g)?'done':'primary'}" data-act="log" data-id="${g.id}">${doneToday(g)?'Logged today':'Log today'}</button></div>
       <div class="days" role="group" aria-label="Last 7 days">${days}</div><div class="sub" style="margin-top:8px">Tap a day to log it or undo it.</div>
-      <div style="margin-top:10px"><button class="btn" data-act="del" data-id="${g.id}">Remove goal</button></div></div>`;
+      ${remEditor(g)}
+      <div style="margin-top:12px"><button class="btn" data-act="del" data-id="${g.id}">Remove goal</button></div></div>`;
   }else if(focusArea){
     const a=AREAS[focusArea],gs=S.goals.filter(x=>x.area===focusArea),r=areaRatio(focusArea);
     d=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h2 style="margin:0">${a.n}</h2><span class="sub">${r===null?'No goals yet':Math.round(r*100)+'% lit this week'}</span></div>`+
-      (gs.length?gs.map(x=>`<div class="row"><span class="dot" style="background:${a.c}"></span><div class="grow"><div>${esc(x.name)}</div><div class="sub">${wk(x)} of ${x.target} this week</div><div class="bar"><i style="width:${prog(x)*100}%;background:${a.c}"></i></div></div><button class="btn ${doneToday(x)?'done':'primary'}" data-act="log" data-id="${x.id}">${doneToday(x)?'Done':'Log'}</button></div>`).join('')
+      (gs.length?gs.map(x=>`<div class="row"><span class="dot" style="background:${a.c}"></span><div class="grow"><div>${esc(x.name)}</div><div class="sub">${wk(x)} of ${x.target} this week${remOn(x)?' · '+esc(remText(x)):''}</div><div class="bar"><i style="width:${prog(x)*100}%;background:${a.c}"></i></div></div><button class="btn ${doneToday(x)?'done':'primary'}" data-act="log" data-id="${x.id}">${doneToday(x)?'Done':'Log'}</button></div>`).join('')
         :'<p class="sub">No goals here yet. Add one to light a star in this area.</p>')+'</div>';
-  }else d=`<div class="card sub">${S.goals.length?'Tap a star to see its week and log today. Tap an area name or chip to focus on it.':'No stars yet. Add a goal to light your first one.'}</div>`;
+  }else d=`<div class="card sub">${S.goals.length?`Every goal is a star in ${ZOD[sign].n}. Log a goal to light its star; when both ends of a line are lit, the line glows. Tap a star to see its week and set a reminder.`:'No stars yet. Add a goal to light your first one.'}</div>`;
   const add=showAdd?`<div class="card"><h2>New goal</h2><div class="form">
     <input type="text" id="gName" placeholder="What will you do?" aria-label="Goal name" maxlength="60">
     <select id="gArea" aria-label="Life area">${Object.entries(AREAS).map(([k,a])=>`<option value="${k}" ${focusArea===k?'selected':''}>${a.n}</option>`).join('')}</select>
     <select id="gTarget" aria-label="Times per week">${[1,2,3,4,5,6,7].map(n=>`<option value="${n}" ${n===3?'selected':''}>${n}× a week</option>`).join('')}</select>
-    <select id="gEffort" aria-label="Effort"><option value="light">Light effort</option><option value="deep">Deep focus</option></select>
-    <button class="btn primary" data-act="addGoal">Add star</button></div></div>`:'';
-  return `<div class="sky" id="sky">${hud}${svg}<div class="chips" role="group" aria-label="Focus on a life area">${chips}</div></div>${d}${add}<div style="margin-top:14px"><button class="btn" data-act="toggleAdd">${showAdd?'Cancel':'Add a goal'}</button></div>`;
+    <select id="gEffort" aria-label="Effort"><option value="light">Light effort</option><option value="deep">Deep focus</option></select></div>
+    <div class="form" style="align-items:center"><label class="sub" for="gTime">Remind me at (optional)</label><input type="time" id="gTime"><button class="btn primary" data-act="addGoal">Add star</button></div></div>`:'';
+  return profileCard()+`<div class="sky" id="sky">${skyBox('main',S.goals,{intro:IN,pulse,focus:focusArea,sel:selected,hud})}<div class="chips" role="group" aria-label="Focus on a life area">${chips}</div></div>${d}${add}<div style="margin-top:14px"><button class="btn" data-act="toggleAdd">${showAdd?'Cancel':'Add a goal'}</button></div>`;
 }
+/* People who set up before birthdays were asked get one prompt here. */
+function profileCard(){if(S.profile&&S.profile.dob)return '';
+  return `<div class="card" style="margin:0 0 14px"><h2>Draw your own constellation</h2><p class="sub" style="margin:0">Tell me your name and birthday and your goals will form your zodiac constellation.</p>
+  <div class="form"><input type="text" id="pName" placeholder="Your name" maxlength="40" autocomplete="given-name" value="${esc(S.profile&&S.profile.name||'')}"><input type="date" id="pDob" max="${today()}" aria-label="Date of birth"><button class="btn primary" data-act="saveProfile">Draw my sky</button></div></div>`}
 function previewGoals(){const o=[];Object.entries(SUG).forEach(([k,l])=>l.forEach((s,i)=>{if(ob.sel[k+'|'+i])o.push({id:'pv'+k+'|'+i,area:k,name:s[0],target:s[1],effort:s[2],log:[]})}));return o}
-function pvInner(){const n=previewGoals().length;
-  return skySVG(previewGoals(),{mini:true,preview:true,prefix:'p',pulse})+(n?'':'<div class="ov"><strong>Your sky is empty</strong><span>Every goal you choose becomes a star.</span></div>')}
-function obPrev(){return `<div class="sky mini" id="obPreview" style="margin-bottom:14px${ob.step===1?';position:sticky;top:8px;z-index:6':''}">${pvInner()}</div>`}
-function updPrev(key){const el=document.getElementById('obPreview');if(!el)return;pulse=ob.sel[key]?'pv'+key:null;el.innerHTML=pvInner();pulse=null}
+function pvInner(){const gs=previewGoals(),sg=signOf(ob.dob)||'leo';
+  return skyBox('ob',gs,{mini:false,preview:true,prefix:'p',pulse,sign:sg})+(gs.length||ob.step>0?'':`<div class="ov"><strong>${ob.dob?'You’re '+ZOD[sg].n:'Your sky is waiting'}</strong><span>${ob.dob?'Your goals will become the stars of '+ZOD[sg].n+'.':'Add your birthday to reveal your constellation.'}</span></div>`)}
+function obPrev(){return `<div class="sky" id="obPreview" style="margin-bottom:14px${ob.step===1?';position:sticky;top:8px;z-index:6':''}">${pvInner()}</div>`}
+function updPrev(key){const el=document.getElementById('obPreview');if(!el)return;pulse=ob.sel[key]?'pv'+key:null;el.innerHTML=pvInner();pulse=null;mountSkies();if(ob.sel[key])skyBurst('ob',1)}
 
-/* ---------- Today ---------- */
+/* ---------- Goal reminders ----------
+   Each goal can remind on chosen weekdays, or on one date, at a set time.
+   Android app: real notifications. iPhone and browsers: add the reminder to the phone's calendar;
+   while the app is open a reminder also pops up. */
+const WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const remOn=g=>!!(g.rem&&g.rem.on);
+function remToday(g,d=today()){if(!remOn(g))return false;const r=g.rem;if(r.date)return r.date===d;const w=(D(d).getDay()+6)%7;return !r.days||!r.days.length||r.days.includes(w)}
+const t12=t=>{const[h,m]=t.split(':').map(Number);return((h+11)%12+1)+':'+pad(m)+(h<12?' AM':' PM')};
+function remText(g){const r=g.rem;if(!remOn(g))return 'No reminder';const tt=t12(r.time);if(r.date)return 'On '+longDate(r.date)+' at '+tt;
+  if(!r.days||!r.days.length||r.days.length===7)return 'Every day at '+tt;if(r.days.join()==='0,1,2,3,4')return 'Weekdays at '+tt;return 'Every '+r.days.map(i=>WD[i]).join(', ')+' at '+tt}
+const ICS_OK=!IN_CLAUDE&&!NAT;
+function remHow(){if(NAT)return NAT.notificationsAllowed&&!NAT.notificationsAllowed()?'Notifications are blocked for Constellation. Allow them in your phone’s settings.':'You’ll get a notification on this phone at that time.';
+  if(IN_CLAUDE)return 'On your phone, the Android app sends this as a notification. Here, it pops up while the app is open.';
+  return 'Tap “Add to phone calendar” so your phone alerts you even when Constellation is closed. While it’s open, a reminder also pops up here.'}
+function remEditor(g){const r=g.rem||{on:false,time:'08:00',days:[0,1,2,3,4,5,6],date:''},on=remOn(g);
+  return `<div class="remed"><div class="row" style="border:0;padding:12px 0 0"><div class="grow"><h3 style="margin:0">Reminder</h3><span class="sub">${esc(remText(g))}</span></div><button class="btn ${on?'':'primary'}" data-act="remOnOff" data-id="${g.id}">${on?'Turn off':'Remind me'}</button></div>
+  ${on?`<div class="form" style="align-items:center"><label class="sub" for="rt_${g.id}">Time</label><input type="time" id="rt_${g.id}" data-rem="time" data-id="${g.id}" value="${r.time}" style="width:130px">
+  <label class="sub" for="rd_${g.id}">On one date only</label><input type="date" id="rd_${g.id}" data-rem="date" data-id="${g.id}" value="${r.date||''}" min="${today()}" style="width:160px">${r.date?`<button class="btn" data-act="remWeekly" data-id="${g.id}">Repeat weekly instead</button>`:''}</div>
+  ${r.date?'':`<div class="sub" style="margin-top:10px">Repeat on</div><div class="days" role="group" aria-label="Days to remind" style="margin-top:6px">${WD.map((w,i)=>`<button class="dayb" style="--dc:${AREAS[g.area].c}" data-act="remDay" data-id="${g.id}" data-d="${i}" aria-pressed="${!r.days||!r.days.length||r.days.includes(i)}" aria-label="${w}">${w.slice(0,2)}</button>`).join('')}</div>`}
+  <p class="sub" style="margin:10px 0 0">${remHow()}</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${ICS_OK?`<button class="btn" data-act="remIcs" data-id="${g.id}">Add to phone calendar</button>`:''}${!NAT&&!IN_CLAUDE&&'Notification' in window&&Notification.permission==='default'?'<button class="btn" data-act="notifPerm">Allow notifications</button>':''}</div>`:''}</div>`}
+function syncRem(){try{if(NAT&&NAT.setGoalReminders)NAT.setGoalReminders(JSON.stringify(S.goals.filter(remOn).map(g=>({id:g.id,name:g.name,area:AREAS[g.area].n,time:g.rem.time,days:g.rem.days&&g.rem.days.length?g.rem.days:[0,1,2,3,4,5,6],date:g.rem.date||''}))))}catch(e){}}
+function nextRemDate(g){const r=g.rem;if(r.date)return r.date;for(let k=0;k<8;k++){const d=addD(today(),k);if(remToday(g,d)&&(k>0||r.time>pad(new Date().getHours())+':'+pad(new Date().getMinutes())))return d}return today()}
+function remIcs(g){const r=g.rem,d=nextRemDate(g).replace(/-/g,''),tm=r.time.replace(':','')+'00',BY=['MO','TU','WE','TH','FR','SA','SU'];
+  const now=new Date(),stamp=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+'T'+pad(now.getUTCHours())+pad(now.getUTCMinutes())+'00Z';
+  const days=r.days&&r.days.length?r.days:[0,1,2,3,4,5,6],clean=t=>String(t).replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,' ');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Constellation//Goal reminder//EN','BEGIN:VEVENT','UID:'+g.id+'-'+Date.now()+'@constellation','DTSTAMP:'+stamp,'DTSTART:'+d+'T'+tm,'DURATION:PT15M',
+    ...(r.date?[]:['RRULE:FREQ=WEEKLY;BYDAY='+days.map(i=>BY[i]).join(',')]),'SUMMARY:'+clean('Constellation: '+g.name),'DESCRIPTION:'+clean('Time for '+g.name+'. Log it in Constellation to light its star.'),
+    'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M','DESCRIPTION:'+clean(g.name),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);a.download=g.name.replace(/[^\w ]+/g,'').trim().replace(/\s+/g,'-')+'.ics';document.body.appendChild(a);a.click();a.remove();
+  toast('Opening your calendar: tap Add to save the reminder')}
+/* While the app is open, reminders pop up (all versions except the Android app, which notifies natively). */
+setInterval(()=>{if(NAT||!S||!S.onboarded)return;const n=new Date(),hm=pad(n.getHours())+':'+pad(n.getMinutes()),t=today();S.remSent=S.remSent||{};
+  S.goals.forEach(g=>{if(remToday(g,t)&&g.rem.time===hm&&S.remSent[g.id]!==t+hm&&!doneToday(g)){S.remSent[g.id]=t+hm;save();toast('Time for '+g.name+' ✦');buzz([20,80,20]);
+    try{if('Notification' in window&&Notification.permission==='granted'){const body='Time for '+g.name+'. Log it to light its star.';
+      if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(r=>r.showNotification('Constellation',{body,icon:'icons/icon-192.png',tag:g.id})).catch(()=>new Notification('Constellation',{body}));else new Notification('Constellation',{body})}}catch(e){}}})},20000);
+
+/* ---------- Today ---------- *//* ---------- Today ---------- */
 const EN=[['Drained',1],['Steady',2],['Sharp',3]];
 function viewToday(){
   const e=S.checkins[today()];
@@ -518,7 +698,7 @@ function viewToday(){
     if(e===3)plan=plan.sort((a,b)=>(b.effort==='deep')-(a.effort==='deep')||score(a)-score(b)).slice(0,6);
     const msg=e===1?'Low energy: only light actions today. Rest counts.':e===2?'Steady day: a balanced mix.':'You’re sharp: deep-focus work goes first.';
     list=`<p class="sub">${msg}</p>`+(plan.length?plan.map(g=>{const a=AREAS[g.area];
-      return `<div class="row"><span class="dot" style="background:${a.c}"></span><div class="grow">${esc(g.name)}<span class="tag">${g.effort==='deep'?'Deep focus':'Light'}</span><div class="sub">${a.n} · ${wk(g)} of ${g.target} this week</div></div>
+      return `<div class="row"><span class="dot" style="background:${a.c}"></span><div class="grow">${esc(g.name)}<span class="tag">${g.effort==='deep'?'Deep focus':'Light'}</span>${remToday(g)?`<span class="tag">at ${t12(g.rem.time)}</span>`:''}<div class="sub">${a.n} · ${wk(g)} of ${g.target} this week</div></div>
       <button class="btn ${doneToday(g)?'done':'primary'}" data-act="log" data-id="${g.id}">${doneToday(g)?'Done':'Mark done'}</button></div>`}).join(''):'<p>Every goal is on track this week. Take the evening off.</p>');
   }
   const di=day(today()),G=S.dailyGoal;
@@ -529,21 +709,34 @@ function viewToday(){
 }
 function momentum(){let n=0;for(let d=0;d<14;d++)if(S.goals.some(g=>g.log.includes(ago(d))))n++;return n}
 
-/* ---------- Cards ---------- */
-const due=()=>S.cards.filter(c=>c.due<=today());
+/* ---------- Revision cards ----------
+   Every phrase from a finished lesson becomes a card. Spaced repetition: cards you know come back
+   after 1, 3, 7, 14 and 30 days; cards you miss come back today. */
+const LSR=(c=S.lang)=>{S.srs=S.srs||{};return S.srs[c]||(S.srs[c]={})};
+const learned=()=>Object.keys(LS().done).map(Number).sort((a,b)=>a-b).flatMap(i=>lessonOf(i).p);
+let cardLater=[];
+function due(){if(!S||!S.L)return[];const r=LSR(),T=today();return learned().filter(p=>!r[p.k]||r[p.k].due<=T).sort((a,b)=>cardLater.indexOf(a.k)-cardLater.indexOf(b.k))}
 function viewCards(){
-  const dq=due();const c=dq[0];
-  let body;
-  if(c){body=`<div class="card" style="margin-top:0"><div class="sub">${dq.length} card${dq.length===1?'':'s'} due today</div><div class="fc">${esc(revealed?c.a:c.q)}</div>
-    <div style="display:flex;gap:8px;justify-content:center">${revealed?`<button class="btn" data-act="grade" data-g="0" data-id="${c.id}">Again</button><button class="btn primary" data-act="grade" data-g="1" data-id="${c.id}">Got it</button>`:`<button class="btn primary" data-act="reveal">Show answer</button>`}</div></div>`}
-  else body='<div class="card" style="margin-top:0"><h2>All caught up</h2><p class="sub">No cards are due. Cards you know well come back after longer gaps.</p></div>';
-  const add=showCardAdd?`<div class="card"><div class="form"><input type="text" id="cQ" placeholder="Front (question)" aria-label="Front" maxlength="120"><input type="text" id="cA" placeholder="Back (answer)" aria-label="Back" maxlength="120"><button class="btn primary" data-act="addCard">Add card</button></div></div>`:'';
-  return body+add+`<div style="margin-top:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn" data-act="toggleCard">${showCardAdd?'Cancel':'Add a card'}</button><span class="sub">${S.cards.length} cards in your deck</span></div>`;
+  const L=learned(),dq=due(),r=LSR(),LN=LANGS[S.lang].n,rom=LANGS[S.lang].rom;
+  if(!L.length)return `<div class="card" style="margin-top:0"><h2>Revision cards</h2><p class="sub">Finish your first ${LN} lesson and its phrases become revision cards here. Cards come back just before you’d forget them.</p><button class="btn primary" data-act="lmode" data-m="lesson">Go to today’s lesson</button></div>`;
+  const mastered=L.filter(p=>r[p.k]&&r[p.k].box>=4).length;
+  const stats=`<div class="kpis" style="margin-top:12px">${kpi('Phrases learned',L.length,'from '+nDone(S.lang)+' lesson'+(nDone(S.lang)===1?'':'s'))}${kpi('Due today',dq.length,'')}${kpi('Mastered',mastered,'remembered after a long gap')}</div>`;
+  if(!dq.length){const nx=L.map(p=>r[p.k]&&r[p.k].due).filter(Boolean).sort()[0];
+    return `<div class="card" style="margin-top:0"><h2>All revised for today</h2><p class="sub">${nx?'Your next cards are due '+(nx===addD(today(),1)?'tomorrow':longDate(nx))+'.':''} Finished lessons keep adding new cards.</p>${stats}</div>`}
+  const c=dq[0],st=r[c.k]||{box:0},rev=st.box%2===1;
+  const front=rev?`<div class="fc" style="min-height:110px">${esc(c.en)}</div><div class="sub" style="text-align:center">Say it in ${LN}</div>`
+    :`<div class="fc" dir="auto" style="min-height:110px">${esc(c.tx)}</div>${rom?`<div class="sub" style="text-align:center">${esc(c.pr)}</div>`:''}<div style="text-align:center;margin-top:6px"><button class="spk" style="margin:0 auto" data-act="speak" data-say="${esc(c.tx)}" aria-label="Hear it">${SPK}</button></div>`;
+  const back=`<div class="cback"><div dir="auto" style="font:600 22px Fraunces,Georgia,serif">${esc(c.tx)}</div><div class="sub">${esc(c.pr)}</div><div style="margin-top:4px">${esc(c.en)}</div>
+    <button class="spk" style="margin:8px auto 0" data-act="speak" data-say="${esc(c.tx)}" aria-label="Hear it">${SPK}</button></div>`;
+  return `<div class="card" style="margin-top:0"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="sub">${dq.length} card${dq.length===1?'':'s'} to revise</span><span class="tag">${esc(TOPICS[c.i].t)}</span></div>
+  ${front}${revealed?back:''}
+  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px">${revealed?`<button class="btn" data-act="grade" data-g="0" data-id="${c.k}">Again</button><button class="btn" data-act="grade" data-g="1" data-id="${c.k}">Hard</button><button class="btn primary" data-act="grade" data-g="2" data-id="${c.k}">Knew it</button>`:`<button class="btn primary" data-act="reveal">Show answer</button>`}</div></div>${stats}`;
 }
-function grade(id,ok){const c=S.cards.find(x=>x.id===id);c.box=ok?Math.min(INT.length-1,c.box+1):1;
-  const d=new Date();d.setDate(d.getDate()+(ok?INT[c.box]:0));c.due=ok?fmt(d):today();
-  if(!ok){S.cards=S.cards.filter(x=>x!==c);S.cards.push(c)}
-  revealed=false;save();render()}
+function grade(k,g){const r=LSR(),c=r[k]||(r[k]={box:0,due:today()});
+  if(g===0){c.box=0;c.due=today();cardLater=cardLater.filter(x=>x!==k);cardLater.push(k)}
+  else if(g===1){c.due=addD(today(),1)}
+  else{c.box=Math.min(INT.length-1,c.box+1);c.due=addD(today(),INT[c.box])}
+  revealed=false;save();render();if(!due().length)skyBurst('main',3)}
 
 /* ---------- Learn ---------- */
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
@@ -554,8 +747,8 @@ const FEM=/(female|mujer|femme|frau|donna|mulher|monica|mónica|paulina|helena|s
 const MALE=/(jorge|diego|juan|pablo|carlos|enrique|alvaro|álvaro|raul|raúl|tomas|tomás|andres|andrés|miguel|luis|thomas|daniel|nicolas|henri|markus|yannick|hans|stefan|conrad|luca|cosimo|diego|felipe|ricardo|antonio|duarte|male|hombre)/i;
 function vScore(v){const n=v.name,f=FEM.test(n),m=!f&&MALE.test(n);return(/natural|neural|online|enhanced|premium|siri/i.test(n)?50:0)+(f?30:0)-(m?100:0)+(v.lang.replace('_','-')===LANGS[S.lang].tts?10:0)}
 function pickVoice(){loadV();const want=S.voices[S.lang];if(want){const v=VOICES.find(x=>x.voiceURI===want);if(v)return v}return [...VOICES].sort((a,b)=>vScore(b)-vScore(a))[0]}
-function speak(t,slow){try{const u=new SpeechSynthesisUtterance(t);const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang=LANGS[S.lang].tts;u.rate=slow?.6:.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-function voicePicker(){if(!('speechSynthesis' in window))return '<p class="sub">Audio isn’t supported in this browser.</p>';loadV();
+function speak(t,slow){if(NAT){const r=NAT.speak(t,LANGS[S.lang].tts,slow?.6:.92);if(r===2)toast('No '+LANGS[S.lang].n+' voice on this phone. Add one in Settings → Text-to-speech output.');else if(r===1)toast('Speech is starting up. Tap again in a moment.');return}try{const u=new SpeechSynthesisUtterance(t);const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang=LANGS[S.lang].tts;u.rate=slow?.6:.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function voicePicker(){if(NAT)return `<p class="sub" style="margin:6px 0 10px">Audio uses your phone’s ${LANGS[S.lang].n} text-to-speech voice.</p>`;if(!('speechSynthesis' in window))return '<p class="sub">Audio isn’t supported in this browser.</p>';loadV();
   if(!VOICES.length)return `<p class="sub" style="margin:6px 0 10px">No ${LANGS[S.lang].n} voice found on this device yet. If audio stays silent, add one in your device’s speech settings.</p>`;
   const cur=S.voices[S.lang]||'auto';
   return `<div class="form" style="margin:6px 0 10px;align-items:center"><label class="sub" for="vSel">Voice</label><select id="vSel" style="flex:1 1 180px"><option value="auto">Auto: best female voice</option>${VOICES.map(v=>`<option value="${esc(v.voiceURI)}" ${cur===v.voiceURI?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select></div>`}
@@ -567,18 +760,30 @@ function quizBase(){
   if(t.length)return Math.max(...t);
   const c=curIdx();return c===null?TOPICS.length-1:c}
 /* Today's lesson plus phrases from earlier lessons, weakest phrases first. */
+const QMAX=3;
+const quizzesToday=()=>(S.qStarts&&S.qStarts[today()])||0;
+/* Today's lesson plus earlier lessons. Weak phrases first, and phrases from your last quiz are
+   held back so every new quiz asks something different. */
 function newQuiz(base){
-  const b=base==null?quizBase():base,miss=LS().miss,done=Object.keys(LS().done).map(Number).filter(i=>i!==b);
+  const b=base==null?quizBase():base,miss=LS().miss,done=Object.keys(LS().done).map(Number).filter(i=>i!==b),last=new Set(S.lastQ||[]);
   const all=TOPICS.flatMap((_,i)=>lessonOf(i).p);
-  const main=sh(lessonOf(b).p).map(p=>({p,from:null}));
-  const old=sh(done.flatMap(i=>lessonOf(i).p)).sort((x,y)=>(miss[y.k]||0)-(miss[x.k]||0)).slice(0,4).map(p=>({p,from:TOPICS[p.i].t}));
-  const items=sh([...main,...old]),types=['listen','l2en','en2l'];
-  quiz={base:b,i:0,score:0,pick:null,saved:false,wrong:[],qs:items.map((it,k)=>{const t=types[k%3],f=t==='en2l'?'tx':'en';
+  const mainP=sh(lessonOf(b).p).sort((x,y)=>last.has(x.k)-last.has(y.k)).slice(0,done.length?3:4);
+  const old=sh(done.flatMap(i=>lessonOf(i).p)).sort((x,y)=>(last.has(x.k)-last.has(y.k))||((miss[y.k]||0)-(miss[x.k]||0))).slice(0,done.length?5:0);
+  const items=sh([...mainP.map(p=>({p,from:null})),...old.map(p=>({p,from:TOPICS[p.i].t}))]),types=sh(['listen','l2en','en2l']);
+  S.lastQ=items.map(x=>x.p.k);
+  quiz={base:b,lang:S.lang,i:0,score:0,pick:null,saved:false,wrong:[],qs:items.map((it,k)=>{const t=types[k%3],f=t==='en2l'?'tx':'en';
     const pool=sh([it.p,...sh(all.filter(x=>x[f]!==it.p[f])).slice(0,3)]);
     return{t,p:it.p,from:it.from,opts:pool.map(x=>x[f]),opr:pool.map(x=>x.pr),ans:it.p[f]}})};
 }
+function startQuiz(base){if(quizzesToday()>=QMAX){toast('You’ve taken today’s 3 quizzes. New ones unlock tomorrow.');return false}
+  S.qStarts={[today()]:quizzesToday()+1};newQuiz(base);save();return true}
+const qDots=()=>`<div class="qdots" aria-label="${QMAX-quizzesToday()} of ${QMAX} quizzes left today">${Array.from({length:QMAX},(_,i)=>`<i class="${i<quizzesToday()?'on':''}"></i>`).join('')}</div>`;
+function quizStart(){const left=QMAX-quizzesToday(),b=quizBase(),nd=Object.keys(LS().done).filter(i=>+i!==b).length;
+  return `<div class="card" style="margin-top:0;text-align:center"><h2>Today’s quizzes</h2>${qDots()}<p class="sub" style="margin:6px 0 0">${left} of ${QMAX} left today</p>
+  <p class="sub">Each quiz is a fresh mix: ${esc(TOPICS[b].t)}${nd?' plus phrases from '+nd+' earlier lesson'+(nd===1?'':'s')+', weakest first':''}.</p>
+  ${left?`<button class="btn primary" data-act="startQuiz">Start quiz ${quizzesToday()+1}</button>`:`<div class="daylock" style="text-align:left"><b>${untilTomorrow()}</b><span class="sub">until new quizzes. Meanwhile, revise with your cards.</span></div><button class="btn primary" style="margin-top:12px" data-act="lmode" data-m="cards">Revise cards</button>`}</div>`}
 function viewLearn(){
-  const m=[['lesson','Lesson'],['quiz','Quiz'],['history','History'],['cards','Cards']];
+  const m=[['lesson','Lesson'],['cards','Revise'],['quiz','Quiz'],['history','History']];
   const opts=Object.entries(LANGS).map(([k,l])=>`<option value="${k}" ${S.lang===k?'selected':''}>${l.n} · ${nDone(k)} of ${TOPICS.length} lessons</option>`).join('');
   const lb=`<div class="langbar"><label class="sub" for="langSel">Learning</label><select id="langSel">${opts}</select></div>`;
   const seg='<div class="seg" role="group" aria-label="Learn sections">'+m.map(([k,n])=>`<button data-act="lmode" data-m="${k}" aria-pressed="${lmode===k}">${n}${k==='cards'&&due().length?' ('+due().length+')':''}</button>`).join('')+'</div>';
@@ -611,14 +816,14 @@ function viewLesson(){
   <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="finishLesson" data-i="${c}">Mark lesson complete</button><button class="btn" data-act="lmode" data-m="quiz">Quiz me first</button></div></div>`;
 }
 function viewQuiz(){
-  if(!quiz||quiz.lang!==S.lang){newQuiz();quiz.lang=S.lang}
+  if(!quiz||quiz.lang!==S.lang)return quizStart();
   if(quiz.i>=quiz.qs.length){
     if(!quiz.saved){quiz.saved=true;S.quizLog.push({date:today(),lang:S.lang,score:quiz.score,total:quiz.qs.length});save()}
     const a=quiz.qs.filter(q=>!q.from),b=quiz.qs.filter(q=>q.from),ok=l=>l.filter(q=>!quiz.wrong.includes(q)).length;
     return `<div class="card" style="margin-top:0;text-align:center"><h2>${quiz.score} of ${quiz.qs.length} correct</h2>
     <p class="sub">${TOPICS[quiz.base].t}: ${ok(a)} of ${a.length}${b.length?` · Earlier lessons: ${ok(b)} of ${b.length}`:''}</p>
     ${quiz.wrong.length?`<div style="text-align:left;margin-top:8px"><h3>Worth another look</h3>${quiz.wrong.map(q=>`<div class="row"><button class="spk" data-act="speak" data-say="${esc(q.p.tx)}" aria-label="Hear ${esc(q.p.tx)}">${SPK}</button><div class="grow"><strong>${esc(q.p.tx)}</strong> · ${esc(q.p.en)}<div class="sub">${esc(q.p.pr)}</div></div></div>`).join('')}<p class="sub">These phrases will come up more often in future quizzes.</p></div>`:'<p class="sub">Perfect score. Your Mind star is glowing.</p>'}
-    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px"><button class="btn primary" data-act="startQuiz">New quiz</button><button class="btn" data-act="lmode" data-m="history">See history</button></div></div>`}
+    ${qDots()}<p class="sub" style="margin:4px 0 0">${QMAX-quizzesToday()} of ${QMAX} quizzes left today</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px">${quizzesToday()<QMAX?'<button class="btn primary" data-act="startQuiz">New quiz</button>':''}<button class="btn" data-act="lmode" data-m="cards">Revise cards</button><button class="btn" data-act="lmode" data-m="history">See history</button></div></div>`}
   const q=quiz.qs[quiz.i],LN=LANGS[S.lang].n;
   const src=q.from?`<span class="tag">Review · ${esc(q.from)}</span>`:`<span class="tag">${esc(TOPICS[quiz.base].t)}</span>`;
   const prompt=q.t==='listen'?`<div style="text-align:center;margin:14px 0"><button class="spk big" data-act="speak" data-say="${esc(q.p.tx)}" aria-label="Play phrase">${SPK}</button><div class="sub" style="margin-top:8px">Listen, then choose the meaning</div></div>`:`<div class="fc" dir="auto" style="min-height:90px">${esc(q.t==='l2en'?q.p.tx:q.p.en)}</div>${q.t==='l2en'&&LANGS[S.lang].rom?'<div class="sub" style="text-align:center">'+esc(q.p.pr)+'</div>':''}<div class="sub" style="text-align:center">${q.t==='l2en'?'What does this mean?':'How do you say this in '+LN+'?'}</div>`;
@@ -903,7 +1108,7 @@ const SUG={body:[['Strength workout',3,'deep'],['10-minute walk',5,'light'],['St
  money:[['Log spending',3,'light'],['Review budget',1,'light'],['Move money to savings',1,'light']],
  joy:[['Play music',3,'light'],['Time outdoors',3,'light'],['Hobby time',3,'light']]};
 const WTS={Groceries:30,Dining:14,Transport:16,Fun:14,Health:10,Other:16};
-const newOb=()=>({step:0,name:'My first season',sel:{},income:'',rent:'',sv:'20',bud:null,err:'',lang:S&&S.lang||'es'});
+const newOb=()=>({step:0,uname:S&&S.profile&&S.profile.name||'',dob:S&&S.profile&&S.profile.dob||'',name:'My first season',sel:{},income:'',rent:'',sv:'20',bud:null,err:'',lang:S&&S.lang||'es'});
 let ob=null;
 function suggestBud(){const I=+ob.income||0,R=+ob.rent||0,sv=+ob.sv||0,Dd=Math.max(0,I*(1-sv/100)-R),b={};
   Object.entries(WTS).forEach(([c,w])=>b[c]=Math.round(Dd*w/100/5)*5);b.Rent=R;return b}
@@ -911,7 +1116,10 @@ function viewOnboard(){
   const nav=(next,label)=>`<div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">${ob.step>0?'<button class="btn" data-act="obBack">Back</button>':''}<button class="btn primary" data-act="${next}">${label}</button></div>`;
   const err=ob.err?`<p class="err" role="alert">${esc(ob.err)}</p>`:'';
   const hd=t=>`<div class="steps" aria-hidden="true">${[0,1,2,3].map(i=>`<i class="${i<=ob.step?'on':''}"></i>`).join('')}</div><div class="sub">${ob.step===0?'Welcome':'Step '+ob.step+' of 3'}</div><h2>${t}</h2>`;
-  if(ob.step===0)return obPrev()+`<div class="card" style="margin-top:0">${hd('Set up your constellation')}<p class="sub" style="margin:0 0 12px">Pick the goals that matter to you, choose a language to learn, set a monthly money plan, and start your first 12-week season.</p>
+  if(ob.step===0)return obPrev()+`<div class="card" style="margin-top:0">${hd('Set up your constellation')}<p class="sub" style="margin:0 0 12px">Your birthday sets your zodiac constellation. Each goal you choose becomes one of its stars, and they light up as you keep your goals.</p>
+    <label class="sub" for="obUname">Your name</label><div class="form" style="margin-top:4px"><input type="text" id="obUname" data-ob="uname" value="${esc(ob.uname)}" maxlength="40" autocomplete="given-name" placeholder="First name"></div>
+    <label class="sub" for="obDob" style="display:block;margin-top:12px">Date of birth</label><div class="form" style="margin-top:4px"><input type="date" id="obDob" data-ob="dob" value="${esc(ob.dob)}" max="${today()}" min="1900-01-01">${ob.dob&&signOf(ob.dob)?`<span class="tag" style="align-self:center">${ZOD[signOf(ob.dob)].n} · ${ZOD[signOf(ob.dob)].d}</span>`:''}</div>
+    <div style="margin-top:12px"></div>
     <label class="sub" for="obName">Name your first season</label><div class="form" style="margin-top:4px"><input type="text" id="obName" data-ob="name" value="${esc(ob.name)}" maxlength="40"></div>
     <label class="sub" for="obLang" style="display:block;margin-top:12px">Language you want to learn</label><div class="form" style="margin-top:4px"><select id="obLang" data-ob="lang">${Object.entries(LANGS).map(([k,l])=>`<option value="${k}" ${ob.lang===k?'selected':''}>${l.n}</option>`).join('')}</select></div>${nav('obNext','Get started')}
 </div>`;
@@ -939,7 +1147,7 @@ const AFF={
 let af=null,DICT=null,TTS=null,REC=null,dictState=window.claude?'wait':'none';
 const NATIVE=window.claude?null:(window.SpeechRecognition||window.webkitSpeechRecognition||null);
 const needAffirm=()=>!!S.onboarded&&!(S.affirm&&S.affirm.date===today()&&S.affirm.done);
-const canVoice=()=>!!DICT||(!!NATIVE&&!(af&&af.nativeFailed));
+const canVoice=()=>!!NAT&&!(af&&af.nativeFailed)||!!DICT||(!!NATIVE&&!(af&&af.nativeFailed));
 const norm=w=>w.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]/g,'');
 const toks=t=>t.split(/\s+/).map(norm).filter(Boolean);
 function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
@@ -958,35 +1166,35 @@ const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 function afStatus(){
   if(af.passed)return 'Well said.';
   if(af.err)return af.err;
-  if(dictState==='wait'&&!NATIVE)return 'Getting the microphone ready…';
+  if(dictState==='wait'&&!NATIVE&&!NAT)return 'Getting the microphone ready…';
   if(!canVoice())return 'Voice input is not available in this view. Type the affirmation to continue.';
   return af.listening?'Listening… say it now.':'Tap the microphone and say it out loud.'}
 function gateHTML(){
   const h=new Date().getHours(),greet=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
-  const bg=skySVG(S.goals,{mini:true,prefix:'g'}).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ');
+  const bg=skyBox('gate',S.goals,{mini:true,prefix:'g'}),nm=firstName();
   const dots=af.set.map((_,i)=>`<i class="${i<af.i||af.done?'on':''}"></i>`).join('');
   if(af.done)return `<div class="sky gate"><div class="gbg" aria-hidden="true">${bg}</div><div class="gin">
     <div class="afstars" aria-hidden="true">${dots}</div><h2 style="color:#fff;margin:6px 0 6px">All three said</h2>
     <p class="sub" style="color:#c4c8ee;margin:0 0 18px">Your sky is waiting.</p><button class="btn primary" data-act="afOpen">Open my sky</button></div></div>`;
-  const c=af.set[af.i],voice=canVoice(),showType=af.type||(!voice&&!(dictState==='wait'&&!NATIVE));
+  const c=af.set[af.i],voice=canVoice(),showType=af.type||(!voice&&!(dictState==='wait'&&!NATIVE&&!NAT));
   return `<div class="sky gate"><div class="gbg" aria-hidden="true">${bg}</div><div class="gin">
-    <div class="sub" style="color:#aab0dd">${greet}</div>
+    <div class="sub" style="color:#aab0dd">${greet}${nm?', '+esc(nm):''}</div>
     <h2 style="color:#fff;margin:2px 0 4px">Say today’s affirmations out loud</h2>
     <div class="sub" style="color:#aab0dd">${af.i+1} of ${af.set.length} · ${AREAS[c.area].n}</div>
     <div class="afstars" aria-hidden="true">${dots}</div>
     <p class="aff" id="afText">${c.text.split(/\s+/).map(w=>`<span class="w">${esc(w)}</span>`).join(' ')}</p>
-    ${voice?`<button class="mic${af.listening?' on':''}${af.passed?' ok':''}" id="afMic" data-act="afMic" aria-pressed="${af.listening}" aria-label="${af.listening?'Stop listening':'Start speaking'}" ${(af.passed||(dictState==='wait'&&!DICT))?'disabled':''}>${MIC}</button>`:''}
+    ${voice?`<button class="mic${af.listening?' on':''}${af.passed?' ok':''}" id="afMic" data-act="afMic" aria-pressed="${af.listening}" aria-label="${af.listening?'Stop listening':'Start speaking'}" ${(af.passed||(dictState==='wait'&&!DICT&&!NAT))?'disabled':''}>${MIC}</button>`:''}
     <div class="st" id="afSt" role="status">${esc(afStatus())}</div>
     <div class="heard" id="afHeard"></div>
     ${showType?`<div class="form" style="justify-content:center;margin-top:6px"><input type="text" id="afIn" placeholder="Type the affirmation" aria-label="Type the affirmation" autocomplete="off" style="max-width:420px;flex:1 1 240px"><button class="btn primary" data-act="afTypeGo">Check</button></div>`:''}
-    <div class="aflinks">${TTS?'<button class="lnk" data-act="afHear">Hear it first</button>':''}${voice?`<button class="lnk" data-act="afType">${af.type?'Use the microphone':'Type it instead'}</button>`:''}</div>
+    <div class="aflinks">${TTS||NAT?'<button class="lnk" data-act="afHear">Hear it first</button>':''}${voice?`<button class="lnk" data-act="afType">${af.type?'Use the microphone':'Type it instead'}</button>`:''}</div>
     <div class="lock">Your sky opens once all three are said.</div>
   </div></div>`}
 function renderGate(){
   if(!af)initAf();
   document.getElementById('tabs').innerHTML='';
   document.getElementById('seasonLine').textContent='Daily affirmations';
-  document.getElementById('view').innerHTML=gateHTML();
+  document.getElementById('view').innerHTML=gateHTML();mountSkies();
   const m=document.getElementById('afIn');if(m&&af.heard&&af.type)m.value=af.heard}
 function afUpd(){
   if(!af||af.done)return;
@@ -997,6 +1205,7 @@ function afUpd(){
   return r}
 function afPass(){
   buzz([15,60,15]);af.passed=true;af.listening=false;af.err='';
+  if(NAT)NAT.stopListening();
   if(DICT)DICT.stop().catch(()=>{});
   if(REC){try{REC.stop()}catch(e){}}
   document.querySelectorAll('#afText .w').forEach(el=>el.classList.add('on'));
@@ -1007,8 +1216,9 @@ function afPass(){
     af.passed=false;af.heard='';af.partial='';af.err='';af.listening=false;renderGate()},1100)}
 function afMic(){
   if(!af||af.passed)return;
-  if(af.listening){if(DICT)DICT.stop().catch(()=>{});if(REC){try{REC.stop()}catch(e){}}af.listening=false;renderGate();return}
+  if(af.listening){if(NAT)NAT.stopListening();if(DICT)DICT.stop().catch(()=>{});if(REC){try{REC.stop()}catch(e){}}af.listening=false;renderGate();return}
   af.err='';af.heard='';af.partial='';afUpd();
+  if(NAT){NAT.listen('en-US');af.listening=true;renderGate();return}
   if(DICT){
     DICT.start().catch(e=>{const c=e&&e.code;af.listening=false;
       if(c==='not_granted'){af.err='Microphone is off for this page. Type the affirmation instead.';af.type=true}
@@ -1024,11 +1234,21 @@ function afNative(){
     REC.onend=()=>{if(af&&af.listening&&!af.passed){af.listening=false;if(needAffirm())renderGate()}};
     REC.start();af.listening=true;renderGate()}
   catch(e){af.nativeFailed=true;af.type=true;af.err='Voice input is not available here. Type the affirmation instead.';renderGate()}}
+window.__nativeSpeech=e=>{if(!af||af.passed||!needAffirm())return;
+  if(e.type==='partial'){af.partial=e.text||'';afUpd()}
+  else if(e.type==='final'){af.heard+=' '+(e.text||'');af.partial='';afUpd()}
+  else if(e.type==='error'){af.listening=false;
+    if(e.code==='not_granted'){af.err='Microphone permission is off. Allow it in Settings, or type the affirmation.';af.type=true}
+    else if(e.code==='unavailable'){af.nativeFailed=true;af.type=true;af.err='Voice input is not available on this phone. Type the affirmation instead.'}
+    else af.err='I could not hear that. Tap the microphone to try again.';
+    if(!af.passed)renderGate()}
+  else if(e.type==='end'){if(af.listening&&!af.passed){af.listening=false;renderGate()}}};
+window.__nativeResume=()=>{if(S&&S.onboarded&&lastDay&&lastDay!==today()){af=null;render()}};
 function afTypeGo(){
   const el=document.getElementById('afIn');if(!el||!af||af.passed)return;
   af.heard=el.value;af.partial='';afUpd();
   if(!af.passed){const st=document.getElementById('afSt');if(st)st.textContent='That is not close enough yet. Type the affirmation as shown.'}}
-function afHear(){if(TTS&&af)TTS.speak(af.set[af.i].text,{language:'en'}).catch(()=>{})}
+function afHear(){if(NAT&&af){NAT.speak(af.set[af.i].text,'en-US',.95);return}if(TTS&&af)TTS.speak(af.set[af.i].text,{language:'en'}).catch(()=>{})}
 function afFinish(){if(!af||!af.done)return;if(TTS)TTS.stop().catch(()=>{});if(DICT)DICT.stop().catch(()=>{});
   S.affirm={date:today(),done:true};S.affLog[today()]=1;af=null;tabAnim=true;save();render();toast('Affirmations done ✦ +1 point')}
 function afCaps(){
@@ -1049,7 +1269,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='afIn'
 let lastDay=null;
 function render(){
   CH=[];tip.classList.remove('on');
-  if(!S.onboarded){if(!ob)ob=newOb();document.getElementById('tabs').innerHTML='';document.getElementById('seasonLine').textContent='Setup';document.getElementById('view').innerHTML=viewOnboard();return}
+  if(!S.onboarded){if(!ob)ob=newOb();document.getElementById('tabs').innerHTML='';document.getElementById('seasonLine').textContent='Setup';document.getElementById('view').innerHTML=viewOnboard();mountSkies();return}
   if(needAffirm()){renderGate();return}
   lastDay=today();
   const T=[['sky','Sky'],['today','Today'],['learn','Learn'],['money','Money'],['review','Review']];
@@ -1057,7 +1277,7 @@ function render(){
   const wkNo=Math.min(12,Math.floor((D(today())-D(S.season.start))/6048e5)+1);
   document.getElementById('seasonLine').textContent=S.season.name+' · week '+wkNo+' of 12'+(saveOK?'':' · progress won’t be saved in this view');
   const v=document.getElementById('view');v.innerHTML={sky:viewSky,today:viewToday,learn:viewLearn,money:viewMoney,review:viewReview}[tab]();pulse=null;
-  drawCharts();
+  drawCharts();mountSkies();
   if(tabAnim){v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');tabAnim=false}
 }
 function setLang(l){if(!LANGS[l])return;S.lang=l;quiz=null;viewIdx=null;lessonFin=null;save();toast('Now learning '+LANGS[l].n+' · '+nDone(l)+' of '+TOPICS.length+' lessons done')}
@@ -1068,22 +1288,30 @@ function act(el){
   else if(a==='focus'){focusArea=focusArea===el.dataset.area?null:el.dataset.area;selected=null}
   else if(a==='logday'){const g=S.goals.find(x=>x.id===id),d=el.dataset.day;g.log=g.log.includes(d)?g.log.filter(x=>x!==d):[...g.log,d];if(g.log.includes(d))pulse=id;save()}
   else if(a==='log')return toggleLog(id);
-  else if(a==='del'){S.goals=S.goals.filter(g=>g.id!==id);selected=null;save()}
+  else if(a==='del'){S.goals=S.goals.filter(g=>g.id!==id);selected=null;save();syncRem()}
   else if(a==='toggleAdd')showAdd=!showAdd;
   else if(a==='addGoal'){const n=document.getElementById('gName').value.trim();if(!n){document.getElementById('gName').focus();return}
-    const nid='g'+Date.now();pulse=nid;selected=nid;S.goals.push({id:nid,area:gArea.value,name:n,target:+gTarget.value,effort:gEffort.value,log:[]});showAdd=false;save()}
+    const nid='g'+Date.now(),tm=document.getElementById('gTime').value;pulse=nid;selected=nid;S.goals.push({id:nid,area:gArea.value,name:n,target:+gTarget.value,effort:gEffort.value,log:[],rem:tm?{on:true,time:tm,days:[0,1,2,3,4,5,6],date:''}:undefined});showAdd=false;save();syncRem();setTimeout(()=>skyBurst('main',2),300)}
   else if(a==='energy'){S.checkins[today()]=+el.dataset.v;save()}
-  else if(a==='reveal')revealed=true;
-  else if(a==='lmode'){lmode=el.dataset.m;if(lmode==='quiz'&&(!quiz||quiz.i>=quiz.qs.length||quiz.lang!==S.lang)){newQuiz();quiz.lang=S.lang}render();return autoPlay()}
+  else if(a==='reveal'){revealed=true;const c=due()[0];if(c&&LSR()[c.k]&&LSR()[c.k].box%2===1)setTimeout(()=>speak(c.tx),150)}
+  else if(a==='saveProfile'){const n=pName.value.trim(),d=pDob.value;if(!n){pName.focus();return}if(!(d&&d>='1900-01-01'&&d<=today())){pDob.focus();toast('Add your date of birth');return}
+    S.profile={name:n,dob:d,sign:signOf(d)};intro=true;save();toast('Welcome, '+n+'. Your sky is '+ZOD[S.profile.sign].n+' ✦');setTimeout(()=>skyBurst('main',6),500)}
+  else if(a==='remOnOff'){const g=S.goals.find(x=>x.id===id);g.rem=g.rem||{time:'08:00',days:[0,1,2,3,4,5,6],date:''};g.rem.on=!g.rem.on;save();syncRem();toast(g.rem.on?'Reminder on: '+remText(g):'Reminder off for '+g.name);
+    if(g.rem.on&&NAT&&NAT.notificationsAllowed&&!NAT.notificationsAllowed()&&NAT.setReminder){const[t0,o0]=NAT.getReminder().split('|');const[h0,m0]=t0.split(':').map(Number);NAT.setReminder(h0,m0,o0==='1')}}
+  else if(a==='remDay'){const g=S.goals.find(x=>x.id===id),i=+el.dataset.d;let ds=g.rem.days&&g.rem.days.length?[...g.rem.days]:[0,1,2,3,4,5,6];ds=ds.includes(i)?ds.filter(x=>x!==i):[...ds,i].sort();if(!ds.length){toast('Keep at least one day, or turn the reminder off');return}g.rem.days=ds;save();syncRem()}
+  else if(a==='remWeekly'){const g=S.goals.find(x=>x.id===id);g.rem.date='';save();syncRem()}
+  else if(a==='remIcs'){const g=S.goals.find(x=>x.id===id);if(g&&remOn(g))remIcs(g);return}
+  else if(a==='notifPerm'){try{Notification.requestPermission().then(()=>render())}catch(e){}return}
+  else if(a==='lmode'){lmode=el.dataset.m;revealed=false;if(lmode==='quiz'&&quiz&&quiz.lang!==S.lang)quiz=null;render();return autoPlay()}
   else if(a==='speak')return speak(el.dataset.say,el.dataset.slow);
-  else if(a==='finishLesson'){const i=+el.dataset.i;if(lessonToday()){toast('You’ve already done today’s lesson. The next one unlocks tomorrow.');render();return}buzz(20);LS().done[i]=today();lessonFin=i;quiz=null;
+  else if(a==='finishLesson'){setTimeout(()=>skyBurst('main',4),400);const i=+el.dataset.i;if(lessonToday()){toast('You’ve already done today’s lesson. The next one unlocks tomorrow.');render();return}buzz(20);LS().done[i]=today();lessonFin=i;quiz=null;
     const sg=S.goals.find(x=>LANGRX.test(x.name));if(sg&&!sg.log.includes(today()))sg.log.push(today());save();toast(TOPICS[i].t+' complete ✦ +1 point')}
   else if(a==='replayToday'){lessonFin=null;viewIdx=null}
   else if(a==='backToday'){viewIdx=null;lessonFin=null;lmode='lesson'}
   else if(a==='openLesson'){viewIdx=+el.dataset.i;lessonFin=null;lmode='lesson';scrollTo(0,0)}
-  else if(a==='histQuiz'){newQuiz(+el.dataset.i);quiz.lang=S.lang;lmode='quiz';render();return autoPlay()}
+  else if(a==='histQuiz'){lmode='quiz';if(!startQuiz(+el.dataset.i)){render();return}render();return autoPlay()}
   else if(a==='setLang'){setLang(el.dataset.l);lmode='lesson'}
-  else if(a==='startQuiz'){newQuiz();quiz.lang=S.lang;render();return autoPlay()}
+  else if(a==='startQuiz'){if(!startQuiz())return render();render();return autoPlay()}
   else if(a==='answer'){const q=quiz.qs[quiz.i];if(quiz.pick!==null)return;quiz.pick=q.opts[+el.dataset.k];const ms=LS().miss;
     if(quiz.pick===q.ans){quiz.score++;if(ms[q.p.k])ms[q.p.k]--}else{quiz.wrong.push(q);ms[q.p.k]=(ms[q.p.k]||0)+1}save()}
   else if(a==='nextQ'){quiz.i++;quiz.pick=null;render();return autoPlay()}
@@ -1099,7 +1327,7 @@ function act(el){
     const ty=mType.value,dt=mDate.value||today();
     S.tx.push({id:'t'+Date.now(),type:ty,cat:ty==='in'?'Income':mCat.value,amt:Math.round(v*100)/100,date:dt,note:mNote.value.trim().slice(0,40)});
     if(ty==='out'&&dt===today()){const sg=S.goals.find(x=>/spend/i.test(x.name));if(sg&&!sg.log.includes(dt))sg.log.push(dt)}save()}
-  else if(a==='grade')return grade(id,el.dataset.g==='1');
+  else if(a==='grade')return grade(id,+el.dataset.g);
   else if(a==='toggleCard')showCardAdd=!showCardAdd;
   else if(a==='addCard'){const q=cQ.value.trim(),an=cA.value.trim();if(!q||!an){(q?cA:cQ).focus();return}
     S.cards.push({id:'c'+Date.now(),q,a:an,box:1,due:today()});showCardAdd=false;save()}
@@ -1115,12 +1343,14 @@ function act(el){
   else if(a==='saveB'){const B=BUD();Object.keys(B).forEach(c=>{const v=parseFloat(document.getElementById('bd_'+c).value);B[c]=v>=0?v:0});editB=false;save()}
   else if(a==='obBack'){ob.err='';ob.step--}
   else if(a==='obNext'){
-    if(ob.step===1&&!Object.values(ob.sel).some(Boolean))ob.err='Pick at least one goal to start.';
+    if(ob.step===0&&!ob.uname.trim())ob.err='Tell me your name to set up your sky.';
+    else if(ob.step===0&&!(ob.dob&&ob.dob>='1900-01-01'&&ob.dob<=today()))ob.err='Add your date of birth to find your constellation.';
+    else if(ob.step===1&&!Object.values(ob.sel).some(Boolean))ob.err='Pick at least one goal to start.';
     else if(ob.step===2&&!(+ob.income>0))ob.err='Enter your monthly income so we can suggest budgets.';
     else{ob.err='';if(ob.step===2)ob.bud=suggestBud();ob.step++}}
   else if(a==='obFinish'){
     const gs=[];Object.entries(SUG).forEach(([k,l])=>l.forEach((s,i)=>{if(ob.sel[k+'|'+i])gs.push({id:'g'+Date.now()+'_'+gs.length,area:k,name:s[0],target:s[1],effort:s[2],log:[]})}));
-    S.goals=gs;S.season={name:ob.name.trim()||'My first season',start:today()};S.budgets=ob.bud;S.tx=[];S.checkins={};S.lang=ob.lang||'es';S.L={};S.quizLog=[];S.cards=[];const affT=S.affLog&&S.affLog[today()];S.affLog={};if(affT)S.affLog[today()]=1;lessonFin=null;viewIdx=null;
+    S.profile={name:ob.uname.trim(),dob:ob.dob,sign:signOf(ob.dob)};S.srs={};S.qStarts={};S.lastQ=[];S.goals=gs;S.season={name:ob.name.trim()||'My first season',start:today()};S.budgets=ob.bud;S.tx=[];S.checkins={};S.lang=ob.lang||'es';S.L={};S.quizLog=[];S.cards=[];const affT=S.affLog&&S.affLog[today()];S.affLog={};if(affT)S.affLog[today()]=1;lessonFin=null;viewIdx=null;
     const I=+ob.income;if(I>0){const d=new Date();S.tx.push({id:'in'+Date.now(),type:'in',cat:'Income',amt:I,date:d.getFullYear()+'-'+pad(d.getMonth()+1)+'-01',note:'Monthly income'})}
     S.onboarded=true;tab='sky';selected=null;focusArea=null;intro=true;tabAnim=true;quiz=null;save();toast('Your constellation is ready ✦')}
   render();
@@ -1133,7 +1363,9 @@ document.addEventListener('change',e=>{const t=e.target;
   else if(t.id==='vSel'){S.voices[S.lang]=t.value==='auto'?null:t.value;save();speak(lessonOf(0).p[0].tx)}
   else if(t.id==='langSel'){setLang(t.value);render()}
   else if(t.id==='goalSel'){S.dailyGoal=+t.value;save();render();toast('Daily goal set to '+t.value+' points')}
-  else if(t.id==='cmpSel'){pcmp=t.value;render()}});
+  else if(t.id==='cmpSel'){pcmp=t.value;render()}
+  else if(t.dataset.rem){const g=S.goals.find(x=>x.id===t.dataset.id);if(!g||!g.rem)return;if(t.dataset.rem==='time'&&t.value)g.rem.time=t.value;if(t.dataset.rem==='date')g.rem.date=t.value||'';save();syncRem();render();toast(remText(g))}
+  else if(t.id==='obDob'){ob.dob=t.value;render()}});
 document.addEventListener('pointermove',e=>{const sk=e.target.closest&&e.target.closest('.sky');if(!sk)return;const r=sk.getBoundingClientRect();
   sk.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));sk.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3))});
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(el&&!el.disabled)act(el)});
@@ -1150,7 +1382,7 @@ document.addEventListener('touchend',e=>{if(!sel)return;const dx=e.changedTouche
 /* A new day brings new affirmations, even if the page stayed open overnight. */
 setInterval(()=>{if(S&&S.onboarded&&lastDay&&lastDay!==today()&&needAffirm()){af=null;render()}},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S&&S.onboarded&&lastDay&&lastDay!==today()){af=null;render()}});
-load();ob=newOb();render();afCaps();
+load();ob=newOb();render();afCaps();syncRem();
 </script>
 <script>
 /* Offline support for the installed app. */
