@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Constellation</title>
+<meta name="theme-color" content="#f3f1f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1124" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<meta name="claude:search" content="Constellation is a goal and habit app where every goal is a star in a personal night sky. Each day opens with affirmations you say out loud before the app unlocks. Then you check in with your energy, follow an adaptive plan, learn Spanish, French, German, Italian or Portuguese with one audio lesson a day, a lesson history and mixed review quizzes, track spending, and review progress on a star calendar with weekly, monthly, seasonal and yearly charts and comparisons. Similar to a habit tracker, language app and life planner.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Constellation">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f1f8;--panel:#fff;--text:#1d2040;--muted:#5d6185;--line:#dcd9ea;--accent:#3b3f9e;--accentText:#fff;--soft:#e8e6f5;--gold:#c9961a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1124;--panel:#171b38;--text:#ecebf7;--muted:#9a9fc4;--line:#2a2f58;--accent:#f0dfa4;--accentText:#1a1c38;--soft:#222752;--gold:#f0dfa4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1124;--panel:#171b38;--text:#ecebf7;--muted:#9a9fc4;--line:#2a2f58;--accent:#f0dfa4;--accentText:#1a1c38;--soft:#222752;--gold:#f0dfa4;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
+button,select,input,summary,.star,.alab{touch-action:manipulation}
+button{-webkit-user-select:none;user-select:none}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.swipe{touch-action:pan-y}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px}
+h1{font:700 30px/1.1 Fraunces,Georgia,serif;margin:0}
+h2{font:700 21px/1.2 Fraunces,Georgia,serif;margin:0 0 8px}
+h3{font:600 16px Figtree,sans-serif;margin:0 0 6px}
+.sub{color:var(--muted);font-size:14px}
+nav{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:14px;margin-bottom:16px}
+nav:empty{display:none}
+nav button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;color:var(--muted);font:500 15px Figtree,sans-serif;padding:9px 4px;border-radius:10px;cursor:pointer;transition:background .2s,color .2s;position:relative}
+nav button svg{width:18px;height:18px;flex:none}
+nav button:hover{color:var(--text)}
+nav button[aria-selected="true"]{background:var(--panel);color:var(--text);box-shadow:0 1px 3px rgba(20,20,60,.18)}
+nav .bd{font-size:11px;font-weight:600;background:var(--accent);color:var(--accentText);border-radius:10px;padding:0 6px;line-height:16px}
+.logo{display:flex;align-items:center;gap:10px}.logo svg{width:30px;height:30px;color:var(--accent);flex:none}
+.iconbtn{width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:50%}.iconbtn svg{width:20px;height:20px}
+@media (max-width:640px){nav{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;border-radius:18px 18px 0 0;background:var(--panel);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(10,10,40,.15)}
+ nav button{flex-direction:column;gap:2px;font-size:12px;padding:6px 2px}nav .bd{position:absolute;top:2px;left:calc(50% + 6px);min-width:16px;text-align:center;padding:0 4px}nav button[aria-selected="true"]{background:var(--soft);box-shadow:none}.wrap{padding-bottom:100px}#toast{bottom:84px!important}}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sky{position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% -10%,#2b3175 0%,#141838 55%,#0b0e22 100%);border:1px solid #2a2f58;color:#dfe1ff;--px:0;--py:0}
+.sky svg{display:block;width:100%;height:auto}
+.sky.mini svg{max-height:210px}
+.hud{display:flex;align-items:baseline;gap:12px;padding:14px 16px 0}
+.hud .big{font:700 34px/1 Fraunces,Georgia,serif;color:#fff8dc}
+.hud .t{font-size:13px;color:#aab0dd;line-height:1.3}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 12px 14px}
+.chip{display:flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#dfe1ff;font:500 13px Figtree,sans-serif;padding:5px 10px;border-radius:20px;cursor:pointer;transition:background .2s,border-color .2s,transform .12s}
+.chip:hover{background:rgba(255,255,255,.13)}.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.5)}
+.chip:focus-visible,.alab:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.star:focus-visible .hit{stroke:#fff;stroke-width:1.5}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;pointer-events:none;padding:16px}
+.ov strong{font:700 20px Fraunces,Georgia,serif;color:#fff}.ov span{font-size:14px;color:#c4c8ee}
+.star{cursor:pointer;outline:none}
+.star .glw,.star .core,.rip{transform-box:fill-box;transform-origin:center}
+.star .glw{transition:transform .3s,opacity .3s}
+.star:hover .glw,.star:focus-visible .glw,.star.sel .glw{transform:scale(1.4);opacity:1}
+.star .core{transition:transform .25s}.star:hover .core{transform:scale(1.25)}
+.lbl{opacity:0;transition:opacity .2s;pointer-events:none;fill:#fff;stroke:#0b0e22;stroke-width:3px;paint-order:stroke;font-family:Figtree,sans-serif;font-weight:500}
+.star:hover .lbl,.star:focus-visible .lbl,.star.sel .lbl{opacity:1}
+.star.sel .hit{stroke:#fff;stroke-opacity:.7;stroke-width:1.2;stroke-dasharray:3 3}
+.alab{cursor:pointer;outline:none}.alab:hover{text-decoration:underline}
+.area{transition:opacity .35s}
+.bgl{transform:translate(calc(var(--px)*-7px),calc(var(--py)*-7px));transition:transform .3s ease-out}
+.nbl{transform:translate(calc(var(--px)*-14px),calc(var(--py)*-14px));transition:transform .3s ease-out}
+.tw{opacity:var(--o);animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:calc(var(--o) * .3)}}
+.shoot{opacity:0;animation:shoot 18s linear 5s infinite}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0)}1%{opacity:.9}5%,100%{opacity:0;transform:translate(210px,95px)}}
+.rip{animation:rip .9s ease-out forwards}
+@keyframes rip{from{opacity:.9;transform:scale(.6)}to{opacity:0;transform:scale(5)}}
+.in .star .core{animation:pop .7s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:var(--d)}
+.in .star .glw{animation:fadein .9s ease-out backwards;animation-delay:var(--d)}
+.in .ln{stroke-dasharray:400;animation:draw 1.4s ease-out backwards;animation-delay:var(--d)}
+@keyframes pop{from{opacity:0;transform:scale(.1)}}
+@keyframes fadein{from{opacity:0}}
+@keyframes draw{from{stroke-dashoffset:400}}
+.days{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.dayb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--muted);font:500 13px Figtree,sans-serif;cursor:pointer;transition:background .2s,transform .15s}
+.dayb:active{transform:scale(.92)}
+.dayb[aria-pressed="true"]{background:var(--dc,var(--accent));color:#14163a;border-color:transparent}
+.dayb.td{outline:1.5px dashed var(--muted);outline-offset:2px}
+.steps{display:flex;gap:6px;margin-bottom:12px}.steps i{height:4px;flex:1;border-radius:3px;background:var(--soft);transition:background .3s}.steps i.on{background:var(--accent)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:12px;font:500 14px Figtree,sans-serif;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:30;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}}
+#view.enter{animation:enter .28s ease-out}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;box-shadow:0 1px 2px rgba(30,30,80,.05)}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .grow{flex:1;min-width:0}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);font:500 14px Figtree,sans-serif;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:44px}
+.btn.primary{background:var(--accent);color:var(--accentText);border-color:var(--accent)}
+.btn.done{background:var(--soft);color:var(--muted)}
+.btn.done::before{content:"✓ "}
+.btn:disabled{opacity:.45;cursor:default}
+.btn,.opt{transition:transform .12s,background .2s,border-color .2s}
+.btn:hover{border-color:var(--muted)}.btn:active{transform:scale(.97)}
+.energy{display:flex;gap:8px;flex-wrap:wrap}
+.energy .btn[aria-pressed="true"]{background:var(--accent);color:var(--accentText);border-color:var(--accent)}
+.seg{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:12px;margin-bottom:14px;flex-wrap:wrap}
+.seg button{flex:1 1 auto;border:0;background:none;color:var(--muted);font:500 14px Figtree,sans-serif;padding:8px 10px;border-radius:9px;cursor:pointer;min-height:44px;white-space:nowrap;transition:background .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--panel);color:var(--text);box-shadow:0 1px 3px rgba(20,20,60,.15)}
+input,select{font:400 16px Figtree,sans-serif;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);min-width:0}
+.form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.form input[type=text]{flex:1 1 200px}
+.bar{height:8px;border-radius:5px;background:var(--soft);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;transition:width .5s}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none;padding:0}
+.err{color:#d4564e;font-size:14px;margin:10px 0 0}
+.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.fc{text-align:center;padding:34px 16px;font:500 22px/1.3 Fraunces,Georgia,serif;min-height:130px;display:flex;align-items:center;justify-content:center}
+.insight{padding:10px 0;border-top:1px solid var(--line)}
+.insight:first-of-type{border-top:0}
+.spk{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--text);display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.spk.big{width:72px;height:72px}.spk svg{width:55%;height:55%}
+.opt{display:block;width:100%;text-align:left;margin-top:8px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:500 16px Figtree,sans-serif;cursor:pointer}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:#2e9e6b;background:rgba(46,158,107,.18)}
+.opt.no{border-color:#d4564e;background:rgba(212,86,78,.16)}
+.langbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.langbar select{flex:1 1 220px}
+.path{display:flex;gap:6px;margin:4px 0 2px}.path i{flex:1;height:6px;border-radius:4px;background:var(--soft)}.path i.on{background:var(--accent)}.path i.cur{background:var(--accent);opacity:.4}
+.lrow .num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:600 14px Figtree,sans-serif;background:var(--soft);color:var(--muted);flex:none}
+.lrow.dn .num{background:var(--accent);color:var(--accentText)}
+.lrow.lk{opacity:.55}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font:700 26px/1.15 Fraunces,Georgia,serif}
+.kpi .dl{font-size:13px;color:var(--muted)}
+.dl.up{color:#2e9e6b}.dl.dn{color:#d4564e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dl.up{color:#7fd6a8}:root:not([data-theme="light"]) .dl.dn{color:#f08a83}}
+:root[data-theme="dark"] .dl.up{color:#7fd6a8}:root[data-theme="dark"] .dl.dn{color:#f08a83}
+.chart{width:100%;min-height:190px}
+.chart svg{display:block;width:100%}
+#tip{position:fixed;z-index:40;pointer-events:none;background:var(--text);color:var(--bg);font:500 13px/1.4 Figtree,sans-serif;padding:7px 10px;border-radius:8px;opacity:0;transition:opacity .12s;max-width:220px}
+#tip.on{opacity:1}
+.lgd{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:2px 0 6px}
+.lgd span{display:flex;align-items:center;gap:6px}
+.lgd .sw{width:14px;height:10px;border-radius:3px;background:var(--accent)}
+.lgd .sw.pv{background:none;border-top:2px dashed var(--muted);height:0;border-radius:0}
+.lgd .sw.gl{background:none;border-top:1.5px dashed var(--text);opacity:.5;height:0;border-radius:0}
+details summary{cursor:pointer;color:var(--muted);font-size:14px;margin-top:8px;min-height:32px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:500}
+.scroll{overflow-x:auto}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px}
+.cal .wd{text-align:center;font-size:12px;color:var(--muted);padding-bottom:2px}
+.cd{position:relative;aspect-ratio:1/1.05;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:4px 2px 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font:500 13px Figtree,sans-serif;overflow:hidden;transition:transform .12s,border-color .2s}
+.cd:hover{border-color:var(--muted)}.cd:active{transform:scale(.95)}
+.cd .st{display:flex;gap:0;font-size:12px;line-height:1;letter-spacing:-1px;color:var(--line)}
+.cd .st i{font-style:normal}.cd .st i.on{color:var(--gold)}
+.cd .fl{position:absolute;left:0;right:0;bottom:0;background:var(--accent);opacity:.14;transition:height .4s}
+.cd.gm{border-color:var(--gold)}
+.cd.td{outline:2px solid var(--accent);outline-offset:1px}
+.cd.sl{background:var(--soft)}
+.cd.ft{opacity:.4;cursor:default}
+.cd .n{position:relative}
+.cd .st{position:relative;padding-bottom:5px}
+@media (max-width:420px){.cd .st{font-size:10px}}
+.pnav{display:flex;align-items:center;gap:8px;margin:2px 0 10px}
+.pnav h2{margin:0;flex:1;text-align:center;font-size:19px}
+.hbar{margin-top:11px}
+.hbar .hd{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.gate{text-align:center;min-height:440px;display:flex}
+.gate .gbg{position:absolute;inset:0;opacity:.3;pointer-events:none}
+.gate .gbg svg{width:100%;height:100%;max-height:none}
+.gate .gbg .alab,.gate .gbg .lbl{display:none}
+.gin{position:relative;width:100%;padding:26px 18px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.afstars{display:flex;justify-content:center;gap:12px;margin:12px 0 4px}
+.afstars i{width:12px;height:12px;border-radius:50%;background:#3a3f78;transition:background .4s,box-shadow .4s}
+.afstars i.on{background:#fff8dc;box-shadow:0 0 14px 2px rgba(240,223,164,.7)}
+.aff{display:flex;flex-wrap:wrap;justify-content:center;gap:0 .32em;font:600 28px/1.3 Fraunces,Georgia,serif;margin:14px auto 4px;max-width:20em;min-height:3.9em;align-content:center}
+.aff .w{color:#7077b8;transition:color .25s,text-shadow .25s}
+.aff .w.on{color:#fff8dc;text-shadow:0 0 14px rgba(240,223,164,.55)}
+.mic{width:84px;height:84px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;cursor:pointer;margin:12px auto 8px;position:relative;transition:background .25s,color .25s,transform .12s}
+.mic svg{width:34px;height:34px}.mic:active{transform:scale(.95)}
+.mic.on{background:#f0dfa4;color:#1a1c38}
+.mic.on::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #f0dfa4;animation:micp 1.4s ease-out infinite}
+@keyframes micp{from{opacity:.8;transform:scale(.9)}to{opacity:0;transform:scale(1.35)}}
+.mic.ok{background:#7fd6a8;color:#10301f}.mic:disabled{opacity:.6;cursor:default}
+.mic:focus-visible,.gate .lnk:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.gate .st{min-height:22px;font-size:14px;color:#c4c8ee;max-width:30em}
+.gate .heard{font-size:14px;font-style:italic;color:#aab0dd;min-height:21px;margin-top:2px;max-width:30em}
+.gate input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#fff}
+.gate input::placeholder{color:#9aa0d0}
+.aflinks{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;margin-top:10px}
+.gate .lnk{background:none;border:0;color:#aab0dd;text-decoration:underline;font:500 14px Figtree,sans-serif;cursor:pointer;padding:8px}
+.gate .lock{font-size:13px;color:#8d93c4;margin-top:8px}
+@media (max-width:640px){.aff{font-size:25px}.gate{min-height:calc(100vh - 170px);min-height:calc(100dvh - 170px)}
+ h1{font-size:25px}.logo svg{width:26px;height:26px}header{margin-bottom:10px}.wrap{padding-top:max(12px,env(safe-area-inset-top,0px))}
+ .card{padding:14px;border-radius:16px}.kpi b{font-size:22px}.slowb{padding:8px 10px}.lrow .btn{padding:8px 10px}
+ nav button{min-height:52px}#tip{max-width:200px}}
+.daylock{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:12px}
+.daylock b{font:700 20px Fraunces,Georgia,serif;white-space:nowrap;flex:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 22l7-11 8 6 7-12" stroke-opacity=".6"/><circle cx="5" cy="22" r="2.4" fill="currentColor"/><circle cx="12" cy="11" r="2" fill="currentColor"/><circle cx="20" cy="17" r="2.8" fill="currentColor"/><circle cx="27" cy="5" r="2" fill="currentColor"/></svg><div><h1>Constellation</h1><div class="sub" id="seasonLine"></div></div></div>
+    <button class="btn iconbtn" id="themeBtn" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg></button>
+  </header>
+  <nav role="tablist" id="tabs"></nav>
+  <main id="view"></main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="tip" aria-hidden="true"></div>
+<script>
+const AREAS={body:{n:'Body',c:'#8fd6b0',x:105,y:105},mind:{n:'Mind',c:'#9db4ff',x:300,y:72},craft:{n:'Craft',c:'#ffb58a',x:495,y:105},people:{n:'Relationships',c:'#f4a3c4',x:115,y:315},money:{n:'Finances',c:'#e6d27a',x:305,y:345},joy:{n:'Joy',c:'#c3a3ff',x:495,y:305}};
+const INT=[0,1,3,7,14,30];
+const pad=n=>String(n).padStart(2,'0');
+const fmt=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return fmt(d)};
+const today=()=>fmt(new Date());
+const D=s=>new Date(s+'T12:00');
+const addD=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return fmt(d)};
+const shortDate=s=>D(s).toLocaleDateString('en-CA',{month:'short',day:'numeric'});
+const longDate=s=>D(s).toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S=null,tab='sky',selected=null,showAdd=false,showCardAdd=false,revealed=false,saveOK=true,VER=0;
+
+/* ---------- Languages ---------- */
+const TOPICS=[
+ {t:'Greetings',en:['Good morning','How are you?','Nice to meet you','See you later']},
+ {t:'At the café',en:['I would like a coffee','The check, please','How much does it cost?','It’s delicious']},
+ {t:'Getting around',en:['Where is the station?','Turn right','I’m going downtown','I need a taxi']},
+ {t:'How you feel',en:['I’m tired','I’m hungry','I love it','I don’t understand']},
+ {t:'Making plans',en:['What are you doing today?','See you tomorrow','I have to leave','Let’s go to the beach']},
+ {t:'Numbers and time',en:['What time is it?','It’s three o’clock','One, two, three','Today is Monday']},
+ {t:'Shopping',en:['Do you have this in another size?','I’m just looking','Can I pay by card?','It’s too expensive']},
+ {t:'Polite essentials',en:['Thank you very much','You’re welcome','Excuse me','Can you repeat that, please?']}];
+const LANGS={
+ es:{n:'Spanish',tts:'es-ES',tips:['The letter h is silent, and j sounds like a throaty h.','“Por favor” goes a long way. The r in “cuenta” is a quick tap.','Stress usually falls on the second-to-last syllable.','“Estoy” is for feelings that change. Hunger uses “tengo” (I have).','“Vamos a” plus a place means “let’s go to”.','Hours are plural: “son las tres”, except “es la una”.','“Talla” is for clothes; shoes use “número”.','“Perdón” gets attention and also says sorry.'],
+  p:['Buenos días|BWEH-nohs DEE-ahs;¿Cómo estás?|KOH-moh ehs-TAHS;Mucho gusto|MOO-choh GOOS-toh;Hasta luego|AHS-tah LWEH-goh',
+  'Quisiera un café|kee-SYEH-rah oon kah-FEH;La cuenta, por favor|lah KWEN-tah por fah-VOR;¿Cuánto cuesta?|KWAHN-toh KWEHS-tah;Está delicioso|ehs-TAH deh-lee-SYOH-soh',
+  '¿Dónde está la estación?|DOHN-deh ehs-TAH lah ehs-tah-SYOHN;Gire a la derecha|HEE-reh ah lah deh-REH-chah;Voy al centro|boy ahl SEHN-troh;Necesito un taxi|neh-seh-SEE-toh oon TAHK-see',
+  'Estoy cansado|ehs-TOY kahn-SAH-doh;Tengo hambre|TEHN-goh AHM-breh;Me encanta|meh ehn-KAHN-tah;No entiendo|noh ehn-TYEHN-doh',
+  '¿Qué haces hoy?|keh AH-sehs oy;Nos vemos mañana|nohs VEH-mohs mah-NYAH-nah;Tengo que irme|TEHN-goh keh EER-meh;Vamos a la playa|BAH-mohs ah lah PLAH-yah',
+  '¿Qué hora es?|keh OH-rah ehs;Son las tres|sohn lahs trehs;Uno, dos, tres|OO-noh, dohs, trehs;Hoy es lunes|oy ehs LOO-nehs',
+  '¿Lo tiene en otra talla?|loh TYEH-neh ehn OH-trah TAH-yah;Solo estoy mirando|SOH-loh ehs-TOY mee-RAHN-doh;¿Puedo pagar con tarjeta?|PWEH-doh pah-GAR kohn tar-HEH-tah;Es demasiado caro|ehs deh-mah-SYAH-doh KAH-roh',
+  'Muchas gracias|MOO-chahs GRAH-syahs;De nada|deh NAH-dah;Perdón|pehr-DOHN;¿Puede repetirlo, por favor?|PWEH-deh reh-peh-TEER-loh por fah-VOR']},
+ fr:{n:'French',tts:'fr-FR',tips:['Final consonants are usually silent. “Bonjour” works until evening.','“Je voudrais” is the polite way to order.','Nasal vowels like “on” come through the nose.','Hunger uses “avoir” (to have): j’ai faim.','“À demain” literally means “until tomorrow”.','“Il est” means “it is” when telling the time.','“Taille” is for clothes; shoes use “pointure”.','“Excusez-moi” gets attention; “pardon” is for bumping into someone.'],
+  p:['Bonjour|bohn-ZHOOR;Comment ça va ?|koh-mahn sah VAH;Enchanté|ahn-shahn-TAY;À plus tard|ah plew TAR',
+  'Je voudrais un café|zhuh voo-DRAY uhn kah-FAY;L’addition, s’il vous plaît|lah-dee-SYOHN seel voo PLAY;Combien ça coûte ?|kohm-BYAN sah KOOT;C’est délicieux|say day-lee-SYUH',
+  'Où est la gare ?|oo ay lah GAR;Tournez à droite|toor-NAY ah DRWAHT;Je vais au centre-ville|zhuh vay oh sahn-truh-VEEL;J’ai besoin d’un taxi|zhay buh-ZWAN duhn tahk-SEE',
+  'Je suis fatigué|zhuh swee fah-tee-GAY;J’ai faim|zhay FAN;J’adore ça|zhah-DOR sah;Je ne comprends pas|zhuh nuh kohm-PRAHN pah',
+  'Qu’est-ce que tu fais aujourd’hui ?|KESS-kuh tew fay oh-zhoor-DWEE;À demain|ah duh-MAN;Je dois partir|zhuh dwah par-TEER;Allons à la plage|ah-LOHN ah lah PLAHZH',
+  'Quelle heure est-il ?|kel UR ay-TEEL;Il est trois heures|eel ay trwah ZUR;Un, deux, trois|uhn, duh, trwah;Aujourd’hui, c’est lundi|oh-zhoor-DWEE say luhn-DEE',
+  'Vous l’avez dans une autre taille ?|voo lah-VAY dahn zewn OH-truh TIE;Je regarde seulement|zhuh ruh-GARD suhl-MAHN;Je peux payer par carte ?|zhuh puh pay-YAY par KART;C’est trop cher|say troh SHAIR',
+  'Merci beaucoup|mair-SEE boh-KOO;De rien|duh RYAN;Excusez-moi|ex-kew-zay-MWAH;Vous pouvez répéter, s’il vous plaît ?|voo poo-VAY ray-pay-TAY seel voo PLAY']},
+ de:{n:'German',tts:'de-DE',tips:['Every noun is capitalised, and w sounds like an English v.','“Ich hätte gern” is the polite way to order.','The verb sits second in a normal sentence.','Hunger uses “haben” (to have): Ich habe Hunger.','“Bis” plus a time word means “see you then”.','Days of the week are masculine: der Montag.','ß sounds like ss. “Größe” means size.','“Bitte” means both please and you’re welcome.'],
+  p:['Guten Morgen|GOO-ten MOR-gen;Wie geht’s?|vee GAYTS;Freut mich|FROYT mikh;Bis später|bis SHPAY-ter',
+  'Ich hätte gern einen Kaffee|ikh HET-uh gern EYE-nen KAH-fay;Die Rechnung, bitte|dee REKH-noong BIT-uh;Wie viel kostet das?|vee FEEL KOS-tet das;Es ist lecker|es ist LEK-er',
+  'Wo ist der Bahnhof?|voh ist dair BAHN-hohf;Biegen Sie rechts ab|BEE-gen zee REKHTS ap;Ich fahre in die Stadt|ikh FAH-ruh in dee SHTAT;Ich brauche ein Taxi|ikh BROW-khuh ine TAHK-see',
+  'Ich bin müde|ikh bin MEW-duh;Ich habe Hunger|ikh HAH-buh HOONG-er;Ich liebe es|ikh LEE-buh es;Ich verstehe nicht|ikh fair-SHTAY-uh nikht',
+  'Was machst du heute?|vas MAKHST doo HOY-tuh;Bis morgen|bis MOR-gen;Ich muss gehen|ikh moos GAY-en;Lass uns an den Strand gehen|lahs oons ahn dain SHTRAHNT GAY-en',
+  'Wie spät ist es?|vee SHPAYT ist es;Es ist drei Uhr|es ist DRY oor;Eins, zwei, drei|eyns, tsvy, dry;Heute ist Montag|HOY-tuh ist MOHN-tahk',
+  'Haben Sie das in einer anderen Größe?|HAH-ben zee das in EYE-ner AHN-deh-ren GRUR-suh;Ich schaue nur|ikh SHOW-uh noor;Kann ich mit Karte zahlen?|kahn ikh mit KAR-tuh TSAH-len;Das ist zu teuer|das ist tsoo TOY-er',
+  'Vielen Dank|FEE-len DAHNK;Bitte schön|BIT-uh shurn;Entschuldigung|ent-SHOOL-dee-goong;Können Sie das wiederholen, bitte?|KURN-en zee das vee-der-HOH-len BIT-uh']},
+ it:{n:'Italian',tts:'it-IT',tips:['Every letter is said, and double consonants are held a little longer.','“Vorrei” (I would like) is the polite way to order.','c before e or i sounds like the ch in “church”.','Hunger uses “avere” (to have): ho fame.','“Ci vediamo” means “we’ll see each other”.','Hours are plural: “sono le tre”, except “è l’una”.','“Taglia” is for clothes; shoes use “numero”.','“Prego” means you’re welcome, and also “go ahead”.'],
+  p:['Buongiorno|bwon-JOR-noh;Come stai?|KOH-meh STY;Piacere|pyah-CHEH-reh;A dopo|ah DOH-poh',
+  'Vorrei un caffè|vor-RAY oon kahf-FEH;Il conto, per favore|eel KOHN-toh pehr fah-VOH-reh;Quanto costa?|KWAHN-toh KOH-stah;È delizioso|eh deh-lee-TSYOH-zoh',
+  'Dov’è la stazione?|doh-VEH lah stah-TSYOH-neh;Giri a destra|JEE-ree ah DEH-strah;Vado in centro|VAH-doh een CHEN-troh;Ho bisogno di un taxi|oh bee-ZOH-nyoh dee oon TAHK-see',
+  'Sono stanco|SOH-noh STAHN-koh;Ho fame|oh FAH-meh;Lo adoro|loh ah-DOH-roh;Non capisco|nohn kah-PEE-skoh',
+  'Cosa fai oggi?|KOH-zah fy OHJ-jee;Ci vediamo domani|chee veh-DYAH-moh doh-MAH-nee;Devo andare|DEH-voh ahn-DAH-reh;Andiamo al mare|ahn-DYAH-moh ahl MAH-reh',
+  'Che ore sono?|keh OH-reh SOH-noh;Sono le tre|SOH-noh leh treh;Uno, due, tre|OO-noh, DOO-eh, treh;Oggi è lunedì|OHJ-jee eh loo-neh-DEE',
+  'Ce l’ha in un’altra taglia?|cheh LAH een oo-NAHL-trah TAH-lyah;Sto solo guardando|stoh SOH-loh gwar-DAHN-doh;Posso pagare con la carta?|POHS-soh pah-GAH-reh kohn lah KAR-tah;È troppo caro|eh TROHP-poh KAH-roh',
+  'Grazie mille|GRAH-tsyeh MEEL-leh;Prego|PREH-goh;Mi scusi|mee SKOO-zee;Può ripetere, per favore?|pwoh ree-PEH-teh-reh pehr fah-VOH-reh']},
+ pt:{n:'Portuguese',tts:'pt-BR',tips:['This course uses Brazilian Portuguese. d before i sounds like j.','“Eu queria” is softer and more polite than “eu quero”.','A final o sounds like oo.','Hunger uses “estar com”: estou com fome.','“Você” is the everyday “you” in Brazil.','Weekdays count from Sunday, so Monday is “segunda-feira”.','“Tamanho” means size for most things.','Men say “obrigado”, women say “obrigada”.'],
+  p:['Bom dia|bohn JEE-ah;Tudo bem?|TOO-doo BEYN;Prazer em conhecer|prah-ZEHR eyn koh-nyeh-SEHR;Até logo|ah-TEH LOH-goo',
+  'Eu queria um café|EH-oo keh-REE-ah oong kah-FEH;A conta, por favor|ah KOHN-tah poor fah-VOHR;Quanto custa?|KWAHN-too KOOS-tah;Está delicioso|ehs-TAH deh-lee-see-OH-zoo',
+  'Onde fica a estação?|OHN-jee FEE-kah ah ehs-tah-SOWN;Vire à direita|VEE-ree ah jee-RAY-tah;Vou ao centro|voh ow SEHN-troo;Preciso de um táxi|preh-SEE-zoo jee oong TAHK-see',
+  'Estou cansado|ehs-TOH kahn-SAH-doo;Estou com fome|ehs-TOH kohn FOH-mee;Eu adoro|EH-oo ah-DOH-roo;Não entendo|nown eyn-TEHN-doo',
+  'O que você vai fazer hoje?|oo kee voh-SEH vy fah-ZEHR OH-zhee;Até amanhã|ah-TEH ah-mah-NYAH;Tenho que ir|TEH-nyoo kee EER;Vamos à praia|VAH-moos ah PRY-ah',
+  'Que horas são?|kee OH-rahs SOWN;São três horas|sown TREHS OH-rahs;Um, dois, três|oong, doys, trehs;Hoje é segunda-feira|OH-zhee eh seh-GOON-dah FAY-rah',
+  'Tem em outro tamanho?|teyn eyn OH-troo tah-MAH-nyoo;Só estou olhando|soh ehs-TOH oh-LYAHN-doo;Posso pagar com cartão?|POH-soo pah-GAHR kohn kar-TOWN;Está muito caro|ehs-TAH MOON-too KAH-roo',
+  'Muito obrigado|MOON-too oh-bree-GAH-doo;De nada|jee NAH-dah;Com licença|kohn lee-SEHN-sah;Pode repetir, por favor?|POH-jee heh-peh-CHEER poor fah-VOHR']},
+ hi:{n:'Hindi',tts:'hi-IN',rom:1,tips:['Many people simply say “namaste” at any time of day.','“Chahiye” means “is needed”, a common polite way to ask for things.','The verb comes at the end of the sentence.','Hunger “strikes” you: mujhe bhookh lagi hai. Women say “thaki hui hoon” and “samjhi nahin”.','“Kal” means both yesterday and tomorrow; context tells you which.','“Baje” means o’clock, literally “struck”.','Women say “rahi hoon” and “sakti hoon” instead of “raha” and “sakta”.','“Shukriya” is a common, slightly more casual thank you.'],
+  p:['सुप्रभात|su-pra-BHAAT;आप कैसे हैं?|aap KAI-se hain;आपसे मिलकर ख़ुशी हुई|aap-se MIL-kar khu-SHEE hu-ee;फिर मिलेंगे|phir mi-LEN-ge',
+  'मुझे एक कॉफ़ी चाहिए|mu-JHE ek KAA-fee CHAA-hi-ye;बिल दीजिए|bil DEE-ji-ye;यह कितने का है?|yeh KIT-ne kaa hai;यह बहुत स्वादिष्ट है|yeh ba-HUT SVAA-disht hai',
+  'स्टेशन कहाँ है?|STAY-shan ka-HAAN hai;दाएँ मुड़िए|DAA-en MU-ri-ye;मैं शहर जा रहा हूँ|main sha-HAR jaa ra-HAA hoon;मुझे टैक्सी चाहिए|mu-JHE TAIK-see CHAA-hi-ye',
+  'मैं थका हुआ हूँ|main tha-KAA hu-aa hoon;मुझे भूख लगी है|mu-JHE bhookh la-GEE hai;मुझे यह बहुत पसंद है|mu-JHE yeh ba-HUT pa-SAND hai;मैं समझा नहीं|main SAM-jhaa na-HEEN',
+  'आज आप क्या कर रहे हैं?|aaj aap kyaa kar ra-HE hain;कल मिलते हैं|kal MIL-te hain;मुझे जाना है|mu-JHE JAA-naa hai;चलो समुद्र तट चलें|CHA-lo sa-MUD-ra tat cha-LEN',
+  'कितने बजे हैं?|KIT-ne BA-je hain;तीन बजे हैं|teen BA-je hain;एक, दो, तीन|ek, do, teen;आज सोमवार है|aaj SOM-vaar hai',
+  'क्या यह दूसरे साइज़ में है?|kyaa yeh DOOS-re saa-iz mein hai;मैं बस देख रहा हूँ|main bas dekh ra-HAA hoon;क्या मैं कार्ड से पैसे दे सकता हूँ?|kyaa main kaard se PAI-se de SAK-taa hoon;यह बहुत महँगा है|yeh ba-HUT ma-HAN-gaa hai',
+  'बहुत-बहुत धन्यवाद|ba-HUT ba-HUT DHAN-ya-vaad;कोई बात नहीं|ko-ee baat na-HEEN;माफ़ कीजिए|maaf KEE-ji-ye;कृपया दोबारा कहिए|KRIP-yaa do-BAA-raa KA-hi-ye']},
+ ur:{n:'Urdu',tts:'ur-PK',rom:1,tips:['“Assalam o alaikum” is the everyday greeting at any time of day.','Urdu is written right to left. “Chahiye” means “is needed”.','The verb comes at the end of the sentence.','Hunger “strikes” you: mujhe bhook lagi hai. Women say “thaki hui hoon”.','“Kal” means both yesterday and tomorrow; context tells you which.','Monday is “peer”. “Baje” means o’clock.','Women say “rahi hoon” and “sakti hoon” instead of “raha” and “sakta”.','Spoken Urdu and Hindi are very close; the scripts differ.'],
+  p:['صبح بخیر|SUBH ba-KHAIR;آپ کیسے ہیں؟|aap KAI-se hain;آپ سے مل کر خوشی ہوئی|aap se MIL kar khu-SHEE hu-ee;پھر ملیں گے|phir mi-LEN-ge',
+  'مجھے ایک کافی چاہیے|mu-JHE ek KAA-fee CHAA-hi-ye;بل دے دیجیے|bil de DEE-ji-ye;یہ کتنے کا ہے؟|yeh KIT-ne kaa hai;یہ بہت مزیدار ہے|yeh ba-HUT ma-zay-DAAR hai',
+  'اسٹیشن کہاں ہے؟|STAY-shan ka-HAAN hai;دائیں مڑیے|DAA-en MU-ri-ye;میں شہر جا رہا ہوں|main sha-HAR jaa ra-HAA hoon;مجھے ٹیکسی چاہیے|mu-JHE TAIK-see CHAA-hi-ye',
+  'میں تھکا ہوا ہوں|main tha-KAA hu-aa hoon;مجھے بھوک لگی ہے|mu-JHE bhook la-GEE hai;مجھے یہ بہت پسند ہے|mu-JHE yeh ba-HUT pa-SAND hai;میں سمجھا نہیں|main SAM-jhaa na-HEEN',
+  'آج آپ کیا کر رہے ہیں؟|aaj aap kyaa kar ra-HE hain;کل ملتے ہیں|kal MIL-te hain;مجھے جانا ہے|mu-JHE JAA-naa hai;چلو ساحل پر چلیں|CHA-lo SAA-hil par cha-LEN',
+  'کیا وقت ہوا ہے؟|kyaa waqt hu-AA hai;تین بجے ہیں|teen BA-je hain;ایک، دو، تین|ek, do, teen;آج پیر ہے|aaj peer hai',
+  'کیا یہ دوسرے سائز میں ہے؟|kyaa yeh DOOS-re saa-iz mein hai;میں بس دیکھ رہا ہوں|main bas dekh ra-HAA hoon;کیا میں کارڈ سے ادائیگی کر سکتا ہوں؟|kyaa main kaard se a-daa-ee-GEE kar SAK-taa hoon;یہ بہت مہنگا ہے|yeh ba-HUT MEH-ngaa hai',
+  'بہت شکریہ|ba-HUT SHUK-ri-yaa;کوئی بات نہیں|ko-ee baat na-HEEN;معاف کیجیے|maaf KEE-ji-ye;براہِ مہربانی دوبارہ کہیے|ba-RAA-e meh-er-BAA-nee do-BAA-raa KA-hi-ye']},
+ ar:{n:'Arabic',tts:'ar-SA',rom:1,tips:['Arabic is written right to left. This course uses Modern Standard Arabic.','“Min fadlak” (please) becomes “min fadlik” when speaking to a woman.','The ’ mark stands for a sound from the throat, the letter ‘ayn.','Women say “mut‘aba” (tired) and “jaa’i‘a” (hungry).','“Ghadan” means tomorrow; “al-yawm” means today.','The week starts on Sunday, so Monday, “al-ithnayn”, means “the second”.','“Maqaas” is the word for size.','“‘Afwan” means both you’re welcome and pardon me.'],
+  p:['صباح الخير|sa-BAAH al-KHAYR;كيف حالك؟|KAY-fa HAA-luk;تشرفنا|ta-shar-RAF-naa;أراك لاحقاً|a-RAA-ka LAA-hi-qan',
+  'أريد قهوة|u-REE-du QAH-wa;الحساب من فضلك|al-hi-SAAB min FAD-lak;كم سعره؟|kam SI’-ruh;إنه لذيذ|IN-na-hu la-DHEEDH',
+  'أين المحطة؟|AY-na al-ma-HAT-ta;انعطف يميناً|in-’A-tif ya-MEE-nan;أنا ذاهب إلى وسط المدينة|A-naa DHAA-hib i-laa WA-sat al-ma-DEE-na;أحتاج إلى سيارة أجرة|ah-TAA-ju i-laa sa-YYAA-rat UJ-ra',
+  'أنا متعب|A-naa MUT-’ab;أنا جائع|A-naa JAA-i’;أحب ذلك|u-HIBB DHAA-lik;لا أفهم|laa AF-ham',
+  'ماذا تفعل اليوم؟|MAA-dhaa TAF-’al al-YAWM;أراك غداً|a-RAA-ka GHA-dan;يجب أن أذهب|YA-jib an ADH-hab;لنذهب إلى الشاطئ|li-NADH-hab i-laa ash-SHAA-ti’',
+  'كم الساعة؟|kam as-SAA-’a;الساعة الثالثة|as-SAA-’a ath-THAA-li-tha;واحد، اثنان، ثلاثة|WAA-hid, ith-NAAN, tha-LAA-tha;اليوم هو الاثنين|al-YAWM hu-wa al-ith-NAYN',
+  'هل عندك مقاس آخر؟|hal ’IN-dak ma-QAAS AA-khar;أنا أتفرج فقط|A-naa a-ta-FAR-raj FA-qat;هل يمكنني الدفع بالبطاقة؟|hal yum-KI-nu-nee ad-DAF’ bil-bi-TAA-qa;إنه غالٍ جداً|IN-na-hu GHAA-lin JID-dan',
+  'شكراً جزيلاً|SHUK-ran ja-ZEE-lan;عفواً|’AF-wan;لو سمحت|law sa-MAHT;هل يمكنك أن تعيد ذلك من فضلك؟|hal yum-KI-nu-ka an tu-’EED DHAA-lik min FAD-lak']},
+ zh:{n:'Mandarin Chinese',tts:'zh-CN',rom:1,tips:['The marks in pinyin show four tones, and the tone changes the meaning.','“Yì bēi” means one cup; Chinese puts a measure word before nouns.','The place comes before the verb: huǒ chē zhàn zài nǎ lǐ.','“Le” at the end shows a change, like “I’ve become hungry”.','“Ba” at the end turns a sentence into a suggestion.','Weekdays are numbered: Monday is “week one”, xīng qī yī.','“Shuā kǎ” literally means “swipe card”.','“Bù hǎo yì si” works for excuse me and for a light sorry.'],
+  p:['早上好|zǎo shang hǎo;你好吗？|nǐ hǎo ma;很高兴认识你|hěn gāo xìng rèn shi nǐ;回头见|huí tóu jiàn',
+  '我想要一杯咖啡|wǒ xiǎng yào yì bēi kā fēi;请买单|qǐng mǎi dān;多少钱？|duō shao qián;很好吃|hěn hǎo chī',
+  '火车站在哪里？|huǒ chē zhàn zài nǎ lǐ;向右转|xiàng yòu zhuǎn;我去市中心|wǒ qù shì zhōng xīn;我需要一辆出租车|wǒ xū yào yí liàng chū zū chē',
+  '我很累|wǒ hěn lèi;我饿了|wǒ è le;我很喜欢|wǒ hěn xǐ huan;我不明白|wǒ bù míng bai',
+  '你今天做什么？|nǐ jīn tiān zuò shén me;明天见|míng tiān jiàn;我得走了|wǒ děi zǒu le;我们去海滩吧|wǒ men qù hǎi tān ba',
+  '现在几点？|xiàn zài jǐ diǎn;三点了|sān diǎn le;一、二、三|yī, èr, sān;今天星期一|jīn tiān xīng qī yī',
+  '这个有别的尺码吗？|zhè ge yǒu bié de chǐ mǎ ma;我只是看看|wǒ zhǐ shì kàn kan;可以刷卡吗？|kě yǐ shuā kǎ ma;太贵了|tài guì le',
+  '非常感谢|fēi cháng gǎn xiè;不客气|bú kè qi;不好意思|bù hǎo yì si;请再说一遍|qǐng zài shuō yí biàn']},
+ ja:{n:'Japanese',tts:'ja-JP',rom:1,tips:['The u in “desu” and “masu” is barely said.','“Onegai shimasu” is the all-purpose polite please.','The verb comes last; little words like “wa” and “ni” mark each word’s role.','Hunger is literally “my stomach has become empty”.','“~mashō” turns a verb into “let’s”.','Add “ji” to a number for the hour: san-ji is three o’clock.','“~sugimasu” means “too much”: takasugimasu, too expensive.','“Sumimasen” means excuse me, sorry, and sometimes thank you.'],
+  p:['おはようございます|o-ha-yō go-zai-mas;お元気ですか？|o-gen-ki des ka;はじめまして|ha-ji-me-mash-te;またあとで|ma-ta a-to-de',
+  'コーヒーをお願いします|kō-hī o o-ne-gai shi-mas;お会計をお願いします|o-kai-kei o o-ne-gai shi-mas;いくらですか？|i-ku-ra des ka;おいしいです|oi-shī des',
+  '駅はどこですか？|e-ki wa do-ko des ka;右に曲がってください|mi-gi ni ma-gat-te ku-da-sai;街に行きます|ma-chi ni i-ki-mas;タクシーが必要です|ta-ku-shī ga hi-tsu-yō des',
+  '疲れました|tsu-ka-re-mash-ta;お腹が空きました|o-na-ka ga su-ki-mash-ta;大好きです|dai-su-ki des;わかりません|wa-ka-ri-ma-sen',
+  '今日は何をしますか？|kyō wa na-ni o shi-mas ka;また明日|ma-ta ash-ta;もう行かなければなりません|mō i-ka-na-ke-re-ba na-ri-ma-sen;海に行きましょう|u-mi ni i-ki-mashō',
+  '今何時ですか？|i-ma nan-ji des ka;三時です|san-ji des;いち、に、さん|i-chi, ni, san;今日は月曜日です|kyō wa ge-tsu-yō-bi des',
+  '別のサイズはありますか？|be-tsu no sai-zu wa a-ri-mas ka;見ているだけです|mi-te i-ru da-ke des;カードで払えますか？|kā-do de ha-ra-e-mas ka;高すぎます|ta-ka-su-gi-mas',
+  'どうもありがとうございます|dō-mo a-ri-ga-tō go-zai-mas;どういたしまして|dō i-ta-shi-mash-te;すみません|su-mi-ma-sen;もう一度お願いします|mō i-chi-do o-ne-gai shi-mas']},
+ ru:{n:'Russian',tts:'ru-RU',rom:1,tips:['An unstressed o sounds like a, so “dobroye” is said DOB-ra-ye.','Women say “ya by khotela”. “Pozhaluysta” means please.','Russian has no word for “the” or “a”.','Women say “ustala” (tired) and “golodna” (hungry).','Use “ty” with friends and “vy” with strangers or elders.','“Chas” means hour; after 2, 3 and 4 it becomes “chasa”.','“Mozhno” (is it possible?) is a handy way to ask for anything.','“Pozhaluysta” means both please and you’re welcome.'],
+  p:['Доброе утро|DOB-ra-ye OO-tra;Как дела?|kak di-LA;Приятно познакомиться|pri-YAT-na paz-na-KO-mit-sa;До встречи|da FSTRE-chi',
+  'Я бы хотел кофе|ya by kha-TEL KO-fe;Счёт, пожалуйста|shchyot, pa-ZHAL-sta;Сколько это стоит?|SKOL-ka E-ta STO-it;Очень вкусно|O-chen FKOOS-na',
+  'Где вокзал?|gde vag-ZAL;Поверните направо|pa-ver-NI-te na-PRA-va;Я еду в центр|ya YE-doo f tsentr;Мне нужно такси|mne NOOZH-na tak-SI',
+  'Я устал|ya oo-STAL;Я голоден|ya GO-la-den;Мне очень нравится|mne O-chen NRA-vit-sa;Я не понимаю|ya ne pa-ni-MA-yu',
+  'Что ты делаешь сегодня?|shto ty DE-la-yesh si-VOD-nya;До завтра|da ZAF-tra;Мне нужно идти|mne NOOZH-na it-TI;Пойдём на пляж|pa-DYOM na plyazh',
+  'Который час?|ka-TO-ry chas;Три часа|tri cha-SA;Один, два, три|a-DIN, dva, tri;Сегодня понедельник|si-VOD-nya pa-ne-DEL-nik',
+  'У вас есть другой размер?|u vas yest dru-GOY raz-MER;Я просто смотрю|ya PROS-ta smat-RYU;Можно оплатить картой?|MOZH-na a-pla-TIT KAR-toy;Это слишком дорого|E-ta SLISH-kam DO-ra-ga',
+  'Большое спасибо|bal-SHO-ye spa-SI-ba;Пожалуйста|pa-ZHAL-sta;Извините|iz-vi-NI-te;Повторите, пожалуйста|paf-ta-RI-te, pa-ZHAL-sta']},
+ sw:{n:'Swahili',tts:'sw-KE',tips:['Stress almost always falls on the second-to-last syllable. Answer “Habari?” with “Nzuri” (good).','“Ningependa” (I would like) is politer than “nataka” (I want).','“Wapi” means where and comes at the end of the question.','“Nina njaa” is literally “I have hunger”.','“Twende” means “let’s go”, one of the most useful words there is.','Swahili time counts from sunrise, so “saa tisa” (hour nine) is 3 o’clock.','“Mno” means “too much”.','“Karibu” means both welcome and you’re welcome.'],
+  p:['Habari za asubuhi|ha-BA-ri za a-su-BU-hi;Habari yako?|ha-BA-ri YA-ko;Nafurahi kukutana nawe|na-fu-RA-hi ku-ku-TA-na NA-we;Tutaonana baadaye|tu-ta-o-NA-na ba-a-DA-ye',
+  'Ningependa kahawa|nin-ge-PEN-da ka-HA-wa;Lete bili, tafadhali|LE-te BI-li, ta-fa-DHA-li;Ni bei gani?|ni BE-i GA-ni;Ni tamu sana|ni TA-mu SA-na',
+  'Kituo cha treni kiko wapi?|ki-TU-o cha TRE-ni KI-ko WA-pi;Geuka kulia|ge-U-ka ku-LI-a;Ninaenda mjini|ni-na-EN-da m-JI-ni;Nahitaji teksi|na-hi-TA-ji TEK-si',
+  'Nimechoka|ni-me-CHO-ka;Nina njaa|NI-na N-JA-a;Ninaipenda|ni-na-i-PEN-da;Sielewi|si-e-LE-wi',
+  'Unafanya nini leo?|u-na-FA-nya NI-ni LE-o;Tuonane kesho|tu-o-NA-ne KE-sho;Lazima niondoke|la-ZI-ma ni-on-DO-ke;Twende pwani|TWEN-de PWA-ni',
+  'Ni saa ngapi?|ni SA-a NGA-pi;Ni saa tisa|ni SA-a TI-sa;Moja, mbili, tatu|MO-ja, MBI-li, TA-tu;Leo ni Jumatatu|LE-o ni ju-ma-TA-tu',
+  'Una saizi nyingine?|U-na SA-i-zi nyi-NGI-ne;Ninaangalia tu|ni-na-a-nga-LI-a tu;Naweza kulipa kwa kadi?|na-WE-za ku-LI-pa kwa KA-di;Ni ghali mno|ni GHA-li M-no',
+  'Asante sana|a-SAN-te SA-na;Karibu|ka-RI-bu;Samahani|sa-ma-HA-ni;Tafadhali rudia|ta-fa-DHA-li ru-DI-a']},
+ zu:{n:'Zulu',tts:'zu-ZA',tips:['“Sawubona” works at any time of day; reply “Yebo, sawubona”.','“Ngicela” means “I ask for”, the polite way to order. The c is a soft click made with the tongue behind the front teeth.','Right is “kwesokudla” and left is “kwesokunxele”.','The q is a sharp pop made with the tongue on the roof of the mouth.','“Asiye” means “let’s go”.','Many people also tell the time using English numbers.','“Nje” means “just” or “only”.','The x is a click made at the side of the mouth, like urging on a horse.'],
+  p:['Sawubona|sa-wu-BO-na;Unjani?|un-JA-ni;Ngiyajabula ukukwazi|ngi-ya-JA-bu-la u-ku-KWA-zi;Sizobonana|si-zo-bo-NA-na',
+  'Ngicela ikhofi|ngi-CE-la i-KHO-fi;Ngicela i-bill|ngi-CE-la i-BIL;Kubiza malini?|ku-BI-za ma-LI-ni;Kumnandi|kum-NA-ndi',
+  'Siphi isiteshi?|SI-phi i-si-TE-shi;Jikela kwesokudla|ji-KE-la kwe-so-KU-dla;Ngiya edolobheni|NGI-ya e-do-lo-BHE-ni;Ngidinga itekisi|ngi-DI-nga i-te-KI-si',
+  'Ngikhathele|ngi-kha-THE-le;Ngilambile|ngi-la-MBI-le;Ngiyayithanda|ngi-ya-yi-THA-nda;Angiqondi|a-ngi-QO-ndi',
+  'Wenzani namuhla?|we-NZA-ni na-MU-hla;Sobonana kusasa|so-bo-NA-na ku-SA-sa;Kumele ngihambe|ku-ME-le ngi-HA-mbe;Asiye olwandle|a-SI-ye o-LWA-ndle',
+  'Yisikhathi sini?|yi-si-KHA-thi SI-ni;Kuyihora lesithathu|ku-yi-HO-ra le-si-THA-thu;Kunye, kubili, kuthathu|KU-nye, ku-BI-li, ku-THA-thu;Namuhla uMsombuluko|na-MU-hla u-m-so-mbu-LU-ko',
+  'Ninalo usayizi omunye?|ni-NA-lo u-sa-YI-zi o-MU-nye;Ngiyabuka nje|ngi-ya-BU-ka nje;Ngingakhokha ngekhadi?|ngi-nga-KHO-kha nge-KHA-di;Kuyabiza kakhulu|ku-ya-BI-za ka-KHU-lu',
+  'Ngiyabonga kakhulu|ngi-ya-BO-nga ka-KHU-lu;Wamukelekile|wa-mu-ke-le-KI-le;Uxolo|u-XO-lo;Ngicela uphinde|ngi-CE-la u-PHI-nde']}};
+const lessonOf=(i,c=S.lang)=>{const L=LANGS[c],ps=L.p[i].split(';');return{i,c,t:TOPICS[i].t,n:L.tips[i],p:ps.map((s,j)=>{const[tx,pr]=s.split('|');return{k:i+'-'+j,i,tx,pr,en:TOPICS[i].en[j]}})}};
+const LS=(c=S.lang)=>S.L[c]||(S.L[c]={done:{},miss:{}});
+const nDone=c=>Object.keys(LS(c).done).length;
+const curIdx=()=>{const d=LS().done;for(let i=0;i<TOPICS.length;i++)if(!(i in d))return i;return null};
+/* One new lesson a day, across all languages. Reviews and quizzes stay open. */
+const lessonToday=()=>{for(const[c,o]of Object.entries(S.L||{}))for(const[i,d]of Object.entries(o.done))if(d===today())return{c,i:+i};return null};
+function untilTomorrow(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const mins=Math.max(1,Math.round((m-n)/6e4));return (mins>=60?Math.floor(mins/60)+'h ':'')+(mins%60)+'m'}
+const LANGRX=/spanish|french|german|italian|portuguese|language/i;
+
+/* ---------- State ---------- */
+function rng(s){return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function seed(){
+  const R=rng(11),N=760;
+  const g=(area,name,target,effort,p,k)=>{const log=[];for(let d=1;d<N;d++){const wd=D(ago(d)).getDay(),we=wd===0||wd===6;
+    const trend=.6+.4*(1-d/N),wk=we?(area==='joy'||area==='people'?1.35:.7):1;if(R()<p*trend*wk)log.push(ago(d))}return{id:'g'+k,area,name,target,effort,log}};
+  const c=(q,a,box)=>({id:'c'+Math.random().toString(36).slice(2,8),q,a,box,due:ago(0)});
+  const checkins={};for(let d=1;d<120;d++)if(R()<.6)checkins[ago(d)]=1+Math.floor(R()*3);
+  const affLog={};for(let d=1;d<N;d++)if(R()<.45+.45*(1-d/N))affLog[ago(d)]=1;
+  const quizLog=[];for(let d=1;d<=68;d++)if(R()<.4){const s=Math.max(3,Math.min(8,Math.round(8*(.55+.35*(1-d/68)+R()*.12))));quizLog.push({date:ago(d),lang:'es',score:s,total:8})}
+  for(let d=186;d<=210;d+=6)quizLog.push({date:ago(d),lang:'fr',score:4+Math.floor(R()*3),total:6});
+  quizLog.sort((a,b)=>a.date.localeCompare(b.date));
+  return{season:{name:'Season of strength',start:ago(23)},
+   goals:[g('body','Strength workout',3,'deep',.45,1),g('body','10-minute walk',5,'light',.72,2),
+    g('mind','Language study session',4,'deep',.55,3),g('mind','Read 20 pages',5,'light',.6,4),
+    g('craft','Work on side project',3,'deep',.4,5),g('people','Call a friend or family',2,'light',.25,6),
+    g('money','Log spending',3,'light',.45,7),g('joy','Play guitar',3,'light',.4,8)],
+   cards:[c('How do you say “I would like” (polite)?','Me gustaría',1),c('Spanish: “to wake up”','Despertarse',1),c('Past tense of “ir”, yo form','Fui',2),c('Spanish: “the neighbourhood”','El barrio',1),c('Spanish: “I have to leave”','Tengo que irme',3)],
+   checkins,tx:seedTx(),affLog,quizLog,lang:'es',dailyGoal:4,voices:{},
+   L:{es:{done:{0:ago(70),1:ago(58),2:ago(44),3:ago(30),4:ago(16),5:ago(5)},miss:{'2-1':2,'4-2':1,'3-0':1}},fr:{done:{0:ago(212),1:ago(195)},miss:{}}}};
+}
+function migrate(){
+  if(!S.L){S.L={};const ds=Object.keys(S.lessonDone||{}).sort();S.L.es={done:{},miss:{}};ds.slice(0,TOPICS.length).forEach((d,i)=>S.L.es.done[i]=d)}
+  if(!S.lang||!LANGS[S.lang])S.lang='es';
+  if(!S.quizLog)S.quizLog=[];
+  if(!S.affLog){S.affLog={};if(S.affirm&&S.affirm.done)S.affLog[S.affirm.date]=1}
+  if(!S.dailyGoal)S.dailyGoal=4;
+  if(!S.voices)S.voices={};if(S.voice){S.voices.es=S.voice;delete S.voice}
+  if(!S.checkins)S.checkins={};if(!S.tx)S.tx=seedTx();if(!S.cards)S.cards=[];
+}
+function load(){try{const r=localStorage.getItem('constellation-v1');if(r)S=JSON.parse(r)}catch(e){saveOK=false}
+  if(!S||!S.goals)S=seed();migrate()}
+function save(){VER++;try{localStorage.setItem('constellation-v1',JSON.stringify(S))}catch(e){saveOK=false}}
+
+const wk=g=>g.log.filter(d=>d>ago(7)).length;
+const prog=g=>Math.min(1,wk(g)/g.target);
+const doneToday=g=>g.log.includes(today());
+function areaRatio(a){const gs=S.goals.filter(g=>g.area===a);if(!gs.length)return null;
+  return gs.reduce((s,g)=>s+Math.min(g.target,wk(g)),0)/gs.reduce((s,g)=>s+g.target,0)}
+function toggleLog(id){const g=S.goals.find(x=>x.id===id);const t=today(),had=g.log.includes(t);
+  g.log=had?g.log.filter(d=>d!==t):[...g.log,t];if(!had){pulse=id;buzz(12)}save();render();
+  toast(had?'Removed today’s log for '+g.name:wk(g)>=g.target?g.name+': weekly target reached ✦':g.name+' logged · '+AREAS[g.area].n+' '+Math.round((areaRatio(g.area)||0)*100)+'% lit')}
+const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+
+let intro=true,pulse=null,focusArea=null,tabAnim=false,tt=null;
+const IC=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON={
+  sky:IC('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/>'),
+  today:IC('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>'),
+  learn:IC('<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>'),
+  money:IC('<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1.2-1.7 2.5-1.7s2.5.7 2.5 1.7-1.2 1.5-2.5 2-2.5 1-2.5 2 1.2 1.7 2.5 1.7 2.5-.7 2.5-1.7"/>'),
+  review:IC('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>')};
+
+/* ---------- Sky ---------- */
+function skySVG(goals,o={}){
+  const P=o.prefix||'s';
+  const ratio=k=>{const gs=goals.filter(g=>g.area===k);if(!gs.length)return null;
+    return o.preview?.7:gs.reduce((s,g)=>s+Math.min(g.target,wk(g)),0)/gs.reduce((s,g)=>s+g.target,0)};
+  let s=`<svg class="${o.intro?'in':''}" viewBox="0 0 600 420" role="img" aria-label="Your goals as stars grouped by life area"><defs>`;
+  Object.entries(AREAS).forEach(([k,a])=>{s+=`<radialGradient id="${P}n${k}"><stop offset="0" stop-color="${a.c}" stop-opacity=".45"/><stop offset="1" stop-color="${a.c}" stop-opacity="0"/></radialGradient>`});
+  s+='</defs><g class="nbl">';
+  Object.entries(AREAS).forEach(([k,a])=>{const r=ratio(k);if(r===null)return;
+    s+=`<circle cx="${a.x}" cy="${a.y}" r="85" fill="url(#${P}n${k})" opacity="${(.25+.75*r).toFixed(2)}"/>`});
+  s+='</g><g class="bgl">';
+  for(let i=0;i<90;i++){const x=(i*173)%600,y=(i*97+i*i*13)%420,op=(.2+(i%5)*.07).toFixed(2);
+    s+=i%3===0?`<circle class="tw" cx="${x}" cy="${y}" r="${i%4===0?1.2:.8}" fill="#fff" style="--o:${op};animation-duration:${3+i%4}s;animation-delay:-${i%6}s"/>`
+      :`<circle cx="${x}" cy="${y}" r="${i%4===0?1.2:.7}" fill="#fff" opacity="${op}"/>`}
+  if(!o.mini)s+='<line class="shoot" x1="70" y1="36" x2="118" y2="58" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>';
+  s+='</g>';
+  let idx=0;
+  Object.entries(AREAS).forEach(([k,a])=>{
+    const gs=goals.filter(g=>g.area===k),r=ratio(k);
+    const pts=gs.map((g,i)=>{const ang=gs.length===1?-1:(i/gs.length)*6.283-1.2,rad=gs.length===1?0:34+(i%2)*16;return[a.x+Math.cos(ang)*rad,a.y+Math.sin(ang)*rad*.8,g]});
+    const faded=o.focus&&o.focus!==k;
+    s+=`<g class="area" style="opacity:${faded?.18:1}">`;
+    if(pts.length>1)s+=`<polyline class="ln" style="--d:${(idx*.12).toFixed(2)}s" points="${pts.map(p=>p[0].toFixed(0)+','+p[1].toFixed(0)).join(' ')}" fill="none" stroke="${a.c}" stroke-opacity="${(.3+.4*(r||0)).toFixed(2)}" stroke-width="1.2" stroke-linejoin="round"/>`;
+    pts.forEach(([x,y,g])=>{
+      const p=o.preview?.7:prog(g),sel=o.sel===g.id,d=(idx++*.12+.2).toFixed(2),R=3+p*4.5,done=!o.preview&&doneToday(g);
+      const lx=Math.min(540,Math.max(60,x)),ly=y+R+17,X=x.toFixed(1),Y=y.toFixed(1);
+      const spark=p>=1?`<path d="M${X} ${y-R*2.6}L${x+R*.5} ${y-R*.5}L${x+R*2.6} ${Y}L${x+R*.5} ${y+R*.5}L${X} ${y+R*2.6}L${x-R*.5} ${y+R*.5}L${x-R*2.6} ${Y}L${x-R*.5} ${y-R*.5}Z" fill="#fff8dc" opacity=".85" pointer-events="none"/>`:'';
+      s+=`<g class="star${sel?' sel':''}" style="--d:${d}s" data-act="pick" data-id="${g.id}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="${esc(g.name)}, ${wk(g)} of ${g.target} this week">
+      <circle class="glw" cx="${X}" cy="${Y}" r="${(14+p*18).toFixed(1)}" fill="url(#${P}n${k})" opacity="${(.4+p*.6).toFixed(2)}"/>
+      <circle class="core" cx="${X}" cy="${Y}" r="${R.toFixed(1)}" fill="${p>0?'#fff8dc':a.c}" opacity="${(.55+p*.45).toFixed(2)}"/>${spark}
+      ${done?`<circle cx="${X}" cy="${Y}" r="${(R+5).toFixed(1)}" fill="none" stroke="#f0dfa4" stroke-width="1.2" stroke-dasharray="2 3" pointer-events="none"/>`:''}
+      ${o.pulse===g.id?`<circle class="rip" cx="${X}" cy="${Y}" r="8" fill="none" stroke="${a.c}" stroke-width="2" pointer-events="none"/>`:''}
+      <circle class="hit" cx="${X}" cy="${Y}" r="20" fill="transparent"/>
+      <text class="lbl" x="${lx.toFixed(0)}" y="${ly.toFixed(0)}" text-anchor="middle" font-size="13">${esc(g.name)}</text></g>`});
+    const ay=a.y+(k==='money'?56:k==='people'||k==='joy'?58:k==='mind'?-48:60);
+    const pct=(r===null||o.preview||o.mini)?'':' '+Math.round(r*100)+'%';
+    s+=`<text class="alab" ${o.mini?'':`data-act="focus" data-area="${k}" tabindex="0" role="button"`} x="${a.x}" y="${ay}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="${o.mini?19:17}" fill="${a.c}" opacity="${r===null?.4:(.65+.35*r).toFixed(2)}">${a.n}${pct}</text></g>`;
+  });
+  return s+'</svg>';
+}
+function skyStats(){const t=S.goals.reduce((s,g)=>s+g.target,0)||1,l=S.goals.reduce((s,g)=>s+Math.min(g.target,wk(g)),0);
+  return{pct:Math.round(l/t*100),on:S.goals.filter(g=>wk(g)>=g.target).length,n:S.goals.length}}
+function viewSky(){
+  const IN=intro;intro=false;
+  const g=S.goals.find(x=>x.id===selected),st=skyStats();
+  const svg=skySVG(S.goals,{intro:IN,pulse,focus:focusArea,sel:selected});
+  const hud=`<div class="hud"><div class="big">${st.pct}%</div><div class="t">sky brightness<br>${st.on} of ${st.n} goals on track this week</div></div>`;
+  const chips=Object.entries(AREAS).map(([k,a])=>{const r=areaRatio(k);return `<button class="chip" data-act="focus" data-area="${k}" aria-pressed="${focusArea===k}"><i class="dot" style="background:${a.c}"></i>${a.n}${r===null?'':' '+Math.round(r*100)+'%'}</button>`}).join('');
+  let d;
+  if(g){
+    const a=AREAS[g.area],p=prog(g);
+    const ring=`<svg width="56" height="56" viewBox="0 0 36 36" role="img" aria-label="${wk(g)} of ${g.target} this week" style="flex:none"><circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--soft)" stroke-width="3"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="${a.c}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(p*97.4).toFixed(1)} 97.4" transform="rotate(-90 18 18)" style="transition:stroke-dasharray .5s"/><text x="18" y="21.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="currentColor">${wk(g)}/${g.target}</text></svg>`;
+    const days=[6,5,4,3,2,1,0].map(i=>{const dt=ago(i),on=g.log.includes(dt),wd=D(dt);
+      return `<button class="dayb${i===0?' td':''}" style="--dc:${a.c}" data-act="logday" data-id="${g.id}" data-day="${dt}" aria-pressed="${on}" aria-label="${wd.toLocaleDateString('en',{weekday:'long'})}, ${on?'logged':'not logged'}">${wd.toLocaleDateString('en',{weekday:'narrow'})}</button>`}).join('');
+    d=`<div class="card"><div class="row" style="border:0;padding:0">${ring}<div class="grow"><strong>${esc(g.name)}</strong><div class="sub">${a.n} · ${g.effort==='deep'?'Deep focus':'Light'}</div></div>
+      <button class="btn ${doneToday(g)?'done':'primary'}" data-act="log" data-id="${g.id}">${doneToday(g)?'Logged today':'Log today'}</button></div>
+      <div class="days" role="group" aria-label="Last 7 days">${days}</div><div class="sub" style="margin-top:8px">Tap a day to log it or undo it.</div>
+      <div style="margin-top:10px"><button class="btn" data-act="del" data-id="${g.id}">Remove goal</button></div></div>`;
+  }else if(focusArea){
+    const a=AREAS[focusArea],gs=S.goals.filter(x=>x.area===focusArea),r=areaRatio(focusArea);
+    d=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h2 style="margin:0">${a.n}</h2><span class="sub">${r===null?'No goals yet':Math.round(r*100)+'% lit this week'}</span></div>`+
+      (gs.length?gs.map(x=>`<div class="row"><span class="dot" style="background:${a.c}"></span><div class="grow"><div>${esc(x.name)}</div><div class="sub">${wk(x)} of ${x.target} this week</div><div class="bar"><i style="width:${prog(x)*100}%;background:${a.c}"></i></div></div><button class="btn ${doneToday(x)?'done':'primary'}" data-act="log" data-id="${x.id}">${doneToday(x)?'Done':'Log'}</button></div>`).join('')
+        :'<p class="sub">No goals here yet. Add one to light a star in this area.</p>')+'</div>';
+  }else d=`<div class="card sub">${S.goals.length?'Tap a star to see its week and log today. Tap an area name or chip to focus on it.':'No stars yet. Add a goal to light your first one.'}</div>`;
+  const add=showAdd?`<div class="card"><h2>New goal</h2><div class="form">
+    <input type="text" id="gName" placeholder="What will you do?" aria-label="Goal name" maxlength="60">
+    <select id="gArea" aria-label="Life area">${Object.entries(AREAS).map(([k,a])=>`<option value="${k}" ${focusArea===k?'selected':''}>${a.n}</option>`).join('')}</select>
+    <select id="gTarget" aria-label="Times per week">${[1,2,3,4,5,6,7].map(n=>`<option value="${n}" ${n===3?'selected':''}>${n}× a week</option>`).join('')}</select>
+    <select id="gEffort" aria-label="Effort"><option value="light">Light effort</option><option value="deep">Deep focus</option></select>
+    <button class="btn primary" data-act="addGoal">Add star</button></div></div>`:'';
+  return `<div class="sky" id="sky">${hud}${svg}<div class="chips" role="group" aria-label="Focus on a life area">${chips}</div></div>${d}${add}<div style="margin-top:14px"><button class="btn" data-act="toggleAdd">${showAdd?'Cancel':'Add a goal'}</button></div>`;
+}
+function previewGoals(){const o=[];Object.entries(SUG).forEach(([k,l])=>l.forEach((s,i)=>{if(ob.sel[k+'|'+i])o.push({id:'pv'+k+'|'+i,area:k,name:s[0],target:s[1],effort:s[2],log:[]})}));return o}
+function pvInner(){const n=previewGoals().length;
+  return skySVG(previewGoals(),{mini:true,preview:true,prefix:'p',pulse})+(n?'':'<div class="ov"><strong>Your sky is empty</strong><span>Every goal you choose becomes a star.</span></div>')}
+function obPrev(){return `<div class="sky mini" id="obPreview" style="margin-bottom:14px${ob.step===1?';position:sticky;top:8px;z-index:6':''}">${pvInner()}</div>`}
+function updPrev(key){const el=document.getElementById('obPreview');if(!el)return;pulse=ob.sel[key]?'pv'+key:null;el.innerHTML=pvInner();pulse=null}
+
+/* ---------- Today ---------- */
+const EN=[['Drained',1],['Steady',2],['Sharp',3]];
+function viewToday(){
+  const e=S.checkins[today()];
+  let list='';
+  if(!e){list='<p class="sub">Tell me how you feel and I’ll build a realistic plan for today.</p>'}
+  else{
+    const open=S.goals.filter(g=>wk(g)<g.target||doneToday(g));
+    const score=g=>{const need=g.effort==='deep'?2:1;const fit=e>=need?0:5;const gap=(g.target-wk(g))/g.target;return fit-gap-(doneToday(g)?9:0)};
+    let plan=[...open].sort((a,b)=>score(a)-score(b));
+    if(e===1)plan=plan.filter(g=>g.effort==='light'||doneToday(g));
+    if(e===2)plan=plan.slice(0,5);
+    if(e===3)plan=plan.sort((a,b)=>(b.effort==='deep')-(a.effort==='deep')||score(a)-score(b)).slice(0,6);
+    const msg=e===1?'Low energy: only light actions today. Rest counts.':e===2?'Steady day: a balanced mix.':'You’re sharp: deep-focus work goes first.';
+    list=`<p class="sub">${msg}</p>`+(plan.length?plan.map(g=>{const a=AREAS[g.area];
+      return `<div class="row"><span class="dot" style="background:${a.c}"></span><div class="grow">${esc(g.name)}<span class="tag">${g.effort==='deep'?'Deep focus':'Light'}</span><div class="sub">${a.n} · ${wk(g)} of ${g.target} this week</div></div>
+      <button class="btn ${doneToday(g)?'done':'primary'}" data-act="log" data-id="${g.id}">${doneToday(g)?'Done':'Mark done'}</button></div>`}).join(''):'<p>Every goal is on track this week. Take the evening off.</p>');
+  }
+  const di=day(today()),G=S.dailyGoal;
+  return `<div class="card" style="margin-top:0"><h2>How’s your energy?</h2><div class="energy">${EN.map(([n,v])=>`<button class="btn" data-act="energy" data-v="${v}" aria-pressed="${e===v}">${n}</button>`).join('')}</div></div>
+  <div class="card"><h2>Today’s plan</h2>${list}</div>
+  <div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h3 style="margin:0">Daily goal</h3><span class="sub">${di.pts} of ${G} points · ${starTxt(di.stars)}</span></div><div class="bar"><i style="width:${Math.min(100,di.pts/G*100)}%;background:var(--accent)"></i></div>
+  <p class="sub" style="margin:8px 0 0">Each goal action, lesson and your affirmations earn a point. Momentum: ${momentum()} of the last 14 days had at least one action. Missing a day never resets anything.</p></div>`;
+}
+function momentum(){let n=0;for(let d=0;d<14;d++)if(S.goals.some(g=>g.log.includes(ago(d))))n++;return n}
+
+/* ---------- Cards ---------- */
+const due=()=>S.cards.filter(c=>c.due<=today());
+function viewCards(){
+  const dq=due();const c=dq[0];
+  let body;
+  if(c){body=`<div class="card" style="margin-top:0"><div class="sub">${dq.length} card${dq.length===1?'':'s'} due today</div><div class="fc">${esc(revealed?c.a:c.q)}</div>
+    <div style="display:flex;gap:8px;justify-content:center">${revealed?`<button class="btn" data-act="grade" data-g="0" data-id="${c.id}">Again</button><button class="btn primary" data-act="grade" data-g="1" data-id="${c.id}">Got it</button>`:`<button class="btn primary" data-act="reveal">Show answer</button>`}</div></div>`}
+  else body='<div class="card" style="margin-top:0"><h2>All caught up</h2><p class="sub">No cards are due. Cards you know well come back after longer gaps.</p></div>';
+  const add=showCardAdd?`<div class="card"><div class="form"><input type="text" id="cQ" placeholder="Front (question)" aria-label="Front" maxlength="120"><input type="text" id="cA" placeholder="Back (answer)" aria-label="Back" maxlength="120"><button class="btn primary" data-act="addCard">Add card</button></div></div>`:'';
+  return body+add+`<div style="margin-top:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn" data-act="toggleCard">${showCardAdd?'Cancel':'Add a card'}</button><span class="sub">${S.cards.length} cards in your deck</span></div>`;
+}
+function grade(id,ok){const c=S.cards.find(x=>x.id===id);c.box=ok?Math.min(INT.length-1,c.box+1):1;
+  const d=new Date();d.setDate(d.getDate()+(ok?INT[c.box]:0));c.due=ok?fmt(d):today();
+  if(!ok){S.cards=S.cards.filter(x=>x!==c);S.cards.push(c)}
+  revealed=false;save();render()}
+
+/* ---------- Learn ---------- */
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+let lmode='lesson',quiz=null,viewIdx=null,lessonFin=null;
+let VOICES=[];
+function loadV(){try{const p=LANGS[S.lang].tts.slice(0,2);VOICES=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(p))}catch(e){VOICES=[]}}
+const FEM=/(female|mujer|femme|frau|donna|mulher|monica|mónica|paulina|helena|sabina|elvira|dalia|elena|lucia|lucía|marisol|soledad|carmen|laura|isabela|esperanza|salome|paloma|ximena|camila|valentina|catalina|marta|lola|amelie|amélie|audrey|aurelie|marie|julie|celine|denise|anna|petra|katja|marlene|vicky|hedda|alice|federica|elsa|isabella|luciana|joana|francisca|fernanda|vitoria|vitória|raquel|google)/i;
+const MALE=/(jorge|diego|juan|pablo|carlos|enrique|alvaro|álvaro|raul|raúl|tomas|tomás|andres|andrés|miguel|luis|thomas|daniel|nicolas|henri|markus|yannick|hans|stefan|conrad|luca|cosimo|diego|felipe|ricardo|antonio|duarte|male|hombre)/i;
+function vScore(v){const n=v.name,f=FEM.test(n),m=!f&&MALE.test(n);return(/natural|neural|online|enhanced|premium|siri/i.test(n)?50:0)+(f?30:0)-(m?100:0)+(v.lang.replace('_','-')===LANGS[S.lang].tts?10:0)}
+function pickVoice(){loadV();const want=S.voices[S.lang];if(want){const v=VOICES.find(x=>x.voiceURI===want);if(v)return v}return [...VOICES].sort((a,b)=>vScore(b)-vScore(a))[0]}
+function speak(t,slow){try{const u=new SpeechSynthesisUtterance(t);const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang=LANGS[S.lang].tts;u.rate=slow?.6:.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function voicePicker(){if(!('speechSynthesis' in window))return '<p class="sub">Audio isn’t supported in this browser.</p>';loadV();
+  if(!VOICES.length)return `<p class="sub" style="margin:6px 0 10px">No ${LANGS[S.lang].n} voice found on this device yet. If audio stays silent, add one in your device’s speech settings.</p>`;
+  const cur=S.voices[S.lang]||'auto';
+  return `<div class="form" style="margin:6px 0 10px;align-items:center"><label class="sub" for="vSel">Voice</label><select id="vSel" style="flex:1 1 180px"><option value="auto">Auto: best female voice</option>${VOICES.map(v=>`<option value="${esc(v.voiceURI)}" ${cur===v.voiceURI?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select></div>`}
+function autoPlay(){const q=quiz&&quiz.qs[quiz.i];if(lmode==='quiz'&&q&&q.t==='listen'&&quiz.pick===null)speak(q.p.tx)}
+const sh=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+function quizBase(){
+  if(lessonFin!==null)return lessonFin;
+  const d=LS().done,t=Object.keys(d).filter(i=>d[i]===today()).map(Number);
+  if(t.length)return Math.max(...t);
+  const c=curIdx();return c===null?TOPICS.length-1:c}
+/* Today's lesson plus phrases from earlier lessons, weakest phrases first. */
+function newQuiz(base){
+  const b=base==null?quizBase():base,miss=LS().miss,done=Object.keys(LS().done).map(Number).filter(i=>i!==b);
+  const all=TOPICS.flatMap((_,i)=>lessonOf(i).p);
+  const main=sh(lessonOf(b).p).map(p=>({p,from:null}));
+  const old=sh(done.flatMap(i=>lessonOf(i).p)).sort((x,y)=>(miss[y.k]||0)-(miss[x.k]||0)).slice(0,4).map(p=>({p,from:TOPICS[p.i].t}));
+  const items=sh([...main,...old]),types=['listen','l2en','en2l'];
+  quiz={base:b,i:0,score:0,pick:null,saved:false,wrong:[],qs:items.map((it,k)=>{const t=types[k%3],f=t==='en2l'?'tx':'en';
+    const pool=sh([it.p,...sh(all.filter(x=>x[f]!==it.p[f])).slice(0,3)]);
+    return{t,p:it.p,from:it.from,opts:pool.map(x=>x[f]),opr:pool.map(x=>x.pr),ans:it.p[f]}})};
+}
+function viewLearn(){
+  const m=[['lesson','Lesson'],['quiz','Quiz'],['history','History'],['cards','Cards']];
+  const opts=Object.entries(LANGS).map(([k,l])=>`<option value="${k}" ${S.lang===k?'selected':''}>${l.n} · ${nDone(k)} of ${TOPICS.length} lessons</option>`).join('');
+  const lb=`<div class="langbar"><label class="sub" for="langSel">Learning</label><select id="langSel">${opts}</select></div>`;
+  const seg='<div class="seg" role="group" aria-label="Learn sections">'+m.map(([k,n])=>`<button data-act="lmode" data-m="${k}" aria-pressed="${lmode===k}">${n}${k==='cards'&&due().length?' ('+due().length+')':''}</button>`).join('')+'</div>';
+  return lb+seg+(lmode==='lesson'?viewLesson():lmode==='quiz'?viewQuiz():lmode==='history'?viewHistory():viewCards());
+}
+function pathBar(){const d=LS().done,c=curIdx();return `<div class="path" aria-hidden="true">${TOPICS.map((_,i)=>`<i class="${i in d?'on':i===c?'cur':''}"></i>`).join('')}</div>`}
+function lessonBody(l){return l.p.map(p=>`<div class="row"><button class="spk" data-act="speak" data-say="${esc(p.tx)}" aria-label="Hear ${esc(p.tx)}">${SPK}</button><div class="grow"><div dir="auto" style="font:500 19px Fraunces,Georgia,serif">${esc(p.tx)}</div><div>${esc(p.en)}</div><div class="sub">Say it: ${esc(p.pr)}</div></div><button class="btn slowb" data-act="speak" data-say="${esc(p.tx)}" data-slow="1" aria-label="Hear ${esc(p.tx)} slowly">Slow</button></div>`).join('')}
+function viewLesson(){
+  const LN=LANGS[S.lang].n,d=LS().done;
+  if(viewIdx!==null){const l=lessonOf(viewIdx);
+    return `<div class="card" style="margin-top:0"><div class="sub">Reviewing · lesson ${l.i+1} · completed ${shortDate(d[l.i])}</div><h2>${l.t}</h2><p class="sub" style="margin:0 0 6px">${l.n}</p>${voicePicker()}${lessonBody(l)}
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="histQuiz" data-i="${l.i}">Quiz me on this lesson</button><button class="btn" data-act="backToday">Back to today’s lesson</button></div></div>`}
+  if(lessonFin!==null){const nx=curIdx();
+    return `<div class="card" style="margin-top:0;text-align:center"><div class="afstars" aria-hidden="true">${[0,1,2].map(()=>'<i class="on" style="background:var(--gold);box-shadow:none"></i>').join('')}</div><h2>${TOPICS[lessonFin].t} complete</h2>${pathBar()}
+    <p class="sub">${nDone(S.lang)} of ${TOPICS.length} ${LN} lessons done. ${nx===null?'You’ve finished the course.':'Next up tomorrow: '+TOPICS[nx].t+'.'}</p>
+    ${nx===null?'':`<div class="daylock" style="text-align:left"><b>${untilTomorrow()}</b><span class="sub">until your next lesson, ${TOPICS[nx].t}. One new lesson a day keeps it sticking.</span></div>`}
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px"><button class="btn primary" data-act="lmode" data-m="quiz">Take the quiz</button><button class="btn" data-act="replayToday">Replay this lesson</button><button class="btn" data-act="lmode" data-m="history">See history</button></div></div>`}
+  const c=curIdx(),lt=lessonToday();
+  if(lt&&lt.c===S.lang){const l=lessonOf(lt.i);
+    return `<div class="card" style="margin-top:0"><div class="sub">Today’s lesson · ${LN} · done ✓</div>${pathBar()}<h2 style="margin-top:8px">${l.t}</h2><p class="sub" style="margin:0 0 6px">${l.n}</p>${voicePicker()}${lessonBody(l)}
+    ${c===null?'':`<div class="daylock"><b>${untilTomorrow()}</b><span class="sub">until lesson ${c+1}, ${TOPICS[c].t}, unlocks. Replay today’s phrases or take a quiz meanwhile.</span></div>`}
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="lmode" data-m="quiz">Take the quiz</button><button class="btn" data-act="lmode" data-m="history">History</button></div></div>`}
+  if(lt&&c!==null)return `<div class="card" style="margin-top:0"><div class="sub">${LN} · lesson ${c+1} of ${TOPICS.length}</div>${pathBar()}<h2 style="margin-top:8px">Today’s lesson is done</h2>
+    <p class="sub" style="margin:0">You finished ${TOPICS[lt.i].t} in ${LANGS[lt.c].n} today. Your next ${LN} lesson, ${TOPICS[c].t}, unlocks tomorrow.</p>
+    <div class="daylock"><b>${untilTomorrow()}</b><span class="sub">to go. You can still review any finished ${LN} lesson or take a quiz.</span></div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="setLang" data-l="${lt.c}">Back to ${LANGS[lt.c].n}</button>${nDone(S.lang)?'<button class="btn" data-act="lmode" data-m="quiz">Quiz</button>':''}<button class="btn" data-act="lmode" data-m="history">History</button></div></div>`;
+  if(c===null)return `<div class="card" style="margin-top:0"><h2>${LN} course complete</h2>${pathBar()}<p class="sub">All ${TOPICS.length} lessons done. Keep them fresh with the mixed quiz, reopen any lesson from History, or start another language.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="lmode" data-m="quiz">Mixed review quiz</button><button class="btn" data-act="lmode" data-m="history">History</button></div></div>`;
+  const l=lessonOf(c);
+  return `<div class="card" style="margin-top:0"><div class="sub">Today’s lesson · ${LN} · lesson ${c+1} of ${TOPICS.length}</div>${pathBar()}<h2 style="margin-top:8px">${l.t}</h2><p class="sub" style="margin:0 0 6px">${l.n}</p>${voicePicker()}${lessonBody(l)}
+  <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="finishLesson" data-i="${c}">Mark lesson complete</button><button class="btn" data-act="lmode" data-m="quiz">Quiz me first</button></div></div>`;
+}
+function viewQuiz(){
+  if(!quiz||quiz.lang!==S.lang){newQuiz();quiz.lang=S.lang}
+  if(quiz.i>=quiz.qs.length){
+    if(!quiz.saved){quiz.saved=true;S.quizLog.push({date:today(),lang:S.lang,score:quiz.score,total:quiz.qs.length});save()}
+    const a=quiz.qs.filter(q=>!q.from),b=quiz.qs.filter(q=>q.from),ok=l=>l.filter(q=>!quiz.wrong.includes(q)).length;
+    return `<div class="card" style="margin-top:0;text-align:center"><h2>${quiz.score} of ${quiz.qs.length} correct</h2>
+    <p class="sub">${TOPICS[quiz.base].t}: ${ok(a)} of ${a.length}${b.length?` · Earlier lessons: ${ok(b)} of ${b.length}`:''}</p>
+    ${quiz.wrong.length?`<div style="text-align:left;margin-top:8px"><h3>Worth another look</h3>${quiz.wrong.map(q=>`<div class="row"><button class="spk" data-act="speak" data-say="${esc(q.p.tx)}" aria-label="Hear ${esc(q.p.tx)}">${SPK}</button><div class="grow"><strong>${esc(q.p.tx)}</strong> · ${esc(q.p.en)}<div class="sub">${esc(q.p.pr)}</div></div></div>`).join('')}<p class="sub">These phrases will come up more often in future quizzes.</p></div>`:'<p class="sub">Perfect score. Your Mind star is glowing.</p>'}
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px"><button class="btn primary" data-act="startQuiz">New quiz</button><button class="btn" data-act="lmode" data-m="history">See history</button></div></div>`}
+  const q=quiz.qs[quiz.i],LN=LANGS[S.lang].n;
+  const src=q.from?`<span class="tag">Review · ${esc(q.from)}</span>`:`<span class="tag">${esc(TOPICS[quiz.base].t)}</span>`;
+  const prompt=q.t==='listen'?`<div style="text-align:center;margin:14px 0"><button class="spk big" data-act="speak" data-say="${esc(q.p.tx)}" aria-label="Play phrase">${SPK}</button><div class="sub" style="margin-top:8px">Listen, then choose the meaning</div></div>`:`<div class="fc" dir="auto" style="min-height:90px">${esc(q.t==='l2en'?q.p.tx:q.p.en)}</div>${q.t==='l2en'&&LANGS[S.lang].rom?'<div class="sub" style="text-align:center">'+esc(q.p.pr)+'</div>':''}<div class="sub" style="text-align:center">${q.t==='l2en'?'What does this mean?':'How do you say this in '+LN+'?'}</div>`;
+  const opts=q.opts.map((o,k)=>{const st=quiz.pick===null?'':o===q.ans?' ok':(o===quiz.pick?' no':'');return `<button class="opt${st}" data-act="answer" data-k="${k}" ${quiz.pick!==null?'disabled':''}><span dir="auto">${esc(o)}</span>${q.t==='en2l'&&LANGS[S.lang].rom&&q.opr?'<span class="sub"> · '+esc(q.opr[k])+'</span>':''}</button>`}).join('');
+  const fb=quiz.pick===null?'':`<p style="margin:12px 0 0"><strong>${quiz.pick===q.ans?'Correct.':'Not quite.'}</strong> ${esc(q.p.tx)} means “${esc(q.p.en)}” (${esc(q.p.pr)}).</p><button class="btn primary" style="margin-top:10px" data-act="nextQ">${quiz.i+1<quiz.qs.length?'Next question':'See score'}</button>`;
+  const prog=`<div class="path" aria-hidden="true">${quiz.qs.map((_,i)=>`<i class="${i<quiz.i?'on':i===quiz.i?'cur':''}"></i>`).join('')}</div>`;
+  return `<div class="card" style="margin-top:0"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="sub">Question ${quiz.i+1} of ${quiz.qs.length}</span>${src}</div>${prog}${prompt}${opts}${fb}</div>`;
+}
+function viewHistory(){
+  const d=LS().done,c=curIdx(),LN=LANGS[S.lang].n;
+  const rows=TOPICS.map((t,i)=>{const dn=i in d,cur=i===c;
+    return `<div class="row lrow ${dn?'dn':cur?'':'lk'}"><span class="num">${dn?'✓':i+1}</span><div class="grow"><strong>${t.t}</strong><div class="sub">${dn?'Completed '+longDate(d[i]):cur?(lessonToday()?'Unlocks tomorrow':'Ready today'):'Unlocks after lesson '+i}</div></div>
+    ${dn?`<button class="btn" data-act="openLesson" data-i="${i}">Open</button><button class="btn" data-act="histQuiz" data-i="${i}">Quiz</button>`:cur&&!lessonToday()?`<button class="btn primary" data-act="backToday">Start</button>`:''}</div>`}).join('');
+  const ql=S.quizLog.filter(q=>q.lang===S.lang).slice(-8).reverse();
+  const qs=ql.length?ql.map(q=>`<div class="hbar"><div class="hd"><span>${shortDate(q.date)}</span><span class="sub">${q.score} of ${q.total} · ${Math.round(q.score/q.total*100)}%</span></div><div class="bar"><i style="width:${q.score/q.total*100}%;background:var(--accent)"></i></div></div>`).join(''):'<p class="sub">No quizzes yet in '+LN+'.</p>';
+  const others=Object.entries(LANGS).filter(([k])=>k!==S.lang).map(([k,l])=>`<div class="row"><div class="grow">${l.n}<div class="bar"><i style="width:${nDone(k)/TOPICS.length*100}%;background:var(--muted)"></i></div></div><span class="sub">${nDone(k)}/${TOPICS.length}</span><button class="btn" data-act="setLang" data-l="${k}">Switch</button></div>`).join('');
+  return `<div class="card" style="margin-top:0"><h2>${LN} lessons</h2>${pathBar()}<p class="sub" style="margin:4px 0 0">${nDone(S.lang)} of ${TOPICS.length} complete · one new lesson a day. Open any finished lesson to replay its audio, or quiz yourself on it.</p>${rows}</div>
+  <div class="card"><h2>Recent quiz scores</h2>${qs}</div><div class="card"><h2>Other languages</h2>${others}</div>`;
+}
+
+/* ---------- Daily index ---------- */
+let IXC=null,IXV=-1;
+function IX(){if(IXV===VER&&IXC)return IXC;const a={},ar={},ls={},lt={},qz={};
+  S.goals.forEach(g=>g.log.forEach(d=>{a[d]=(a[d]||0)+1;(ar[d]||(ar[d]={}))[g.area]=(ar[d][g.area]||0)+1}));
+  Object.entries(S.L).forEach(([c,o])=>Object.entries(o.done).forEach(([i,d])=>{ls[d]=(ls[d]||0)+1;(lt[d]||(lt[d]=[])).push([c,+i])}));
+  S.quizLog.forEach(q=>(qz[q.date]||(qz[q.date]=[])).push(q));
+  IXC={a,ar,ls,lt,qz};IXV=VER;return IXC}
+function day(d){const X=IX(),acts=X.a[d]||0,les=X.ls[d]||0,aff=!!S.affLog[d],qz=X.qz[d]||[],pts=acts+les+(aff?1:0),G=S.dailyGoal;
+  const stars=pts===0&&!qz.length?0:(pts>=G&&aff&&(les||qz.length))?3:pts>=G?2:1;
+  return{acts,les,aff,qz,pts,stars,area:X.ar[d]||{},met:pts>=G}}
+const starTxt=n=>n?n+' star'+(n>1?'s':''):'no stars yet';
+const STARS=n=>[0,1,2].map(j=>`<i class="${j<n?'on':''}">★</i>`).join('');
+
+/* ---------- Review ---------- */
+let rmode='cal',cmo=0,selDay=null,ptype='month',poff=0,pcmp='prev';
+function viewReview(){
+  const m=[['cal','Calendar'],['perf','Performance'],['season','Season']];
+  return '<div class="seg" role="group" aria-label="Review sections">'+m.map(([k,n])=>`<button data-act="rmode" data-m="${k}" aria-pressed="${rmode===k}">${n}</button>`).join('')+'</div>'+(rmode==='cal'?viewCal():rmode==='perf'?viewPerf():viewSeason());
+}
+function metrics(days,cut){
+  const T=today(),ds=days.filter(d=>d<=T).slice(0,cut==null?undefined:cut);
+  const o={qN:0,n:ds.length,pts:0,acts:0,active:0,goal:0,stars:0,les:0,qS:0,qT:0,aff:0,area:{},wd:[0,0,0,0,0,0,0],wdn:[0,0,0,0,0,0,0],dist:[0,0,0,0],best:0,en:{1:[],2:[],3:[]},spend:0};
+  let run=0;const dset=new Set(ds);
+  ds.forEach(d=>{const x=day(d);o.pts+=x.pts;o.acts+=x.acts;o.les+=x.les;o.stars+=x.stars;o.dist[x.stars]++;
+    if(x.stars){o.active++;run++;o.best=Math.max(o.best,run)}else run=0;if(x.met)o.goal++;if(x.aff)o.aff++;
+    x.qz.forEach(q=>{o.qN++;o.qS+=q.score;o.qT+=q.total});Object.entries(x.area).forEach(([k,v])=>o.area[k]=(o.area[k]||0)+v);
+    const w=(D(d).getDay()+6)%7;o.wd[w]+=x.pts;o.wdn[w]++;const e=S.checkins[d];if(e)o.en[e].push(x.pts)});
+  S.tx.forEach(t=>{if(t.type==='out'&&dset.has(t.date))o.spend+=t.amt});
+  return o}
+function streakNow(){let n=0,d=today();if(!day(d).stars)d=addD(d,-1);while(day(d).stars&&n<2000){n++;d=addD(d,-1)}return n}
+function viewCal(){
+  const base=new Date();base.setDate(1);base.setMonth(base.getMonth()-cmo);
+  const y=base.getFullYear(),m=base.getMonth(),dim=new Date(y,m+1,0).getDate(),lead=(new Date(y,m,1).getDay()+6)%7,T=today(),G=S.dailyGoal;
+  const days=Array.from({length:dim},(_,i)=>fmt(new Date(y,m,i+1)));
+  if(!selDay||!selDay.startsWith(days[0].slice(0,7)))selDay=days.includes(T)?T:days.filter(d=>d<=T).pop()||days[0];
+  const M=metrics(days);
+  const cells=Array(lead).fill('<span></span>').join('')+days.map(d=>{const ft=d>T,x=ft?null:day(d),n=+d.slice(8);
+    return `<button class="cd${d===T?' td':''}${d===selDay?' sl':''}${ft?' ft':''}${x&&x.met?' gm':''}" ${ft?'disabled':`data-act="day" data-day="${d}"`} aria-pressed="${d===selDay}" aria-label="${longDate(d)}${x?': '+starTxt(x.stars)+', '+x.pts+' points':''}">${x?`<span class="fl" style="height:${Math.min(100,x.pts/G*100)}%"></span>`:''}<span class="n">${n}</span><span class="st">${x?STARS(x.stars):''}</span></button>`}).join('');
+  const wd=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>`<div class="wd">${w}</div>`).join('');
+  return `<div class="card" style="margin-top:0"><div class="pnav"><button class="btn" data-act="cmo" data-d="1" aria-label="Earlier month">‹</button><h2>${base.toLocaleString('en-CA',{month:'long',year:'numeric'})}</h2><button class="btn" data-act="cmo" data-d="-1" aria-label="Later month" ${cmo===0?'disabled':''}>›</button></div>
+  <div class="kpis">${kpi('Stars earned',M.stars,'of '+M.n*3+' possible')}${kpi('Daily goal met',M.goal+' days',M.n?Math.round(M.goal/M.n*100)+'% of days':'')}${kpi('Active days',M.active,'best run '+M.best+' days')}${kpi('Current streak',streakNow()+' days','days in a row with a star')}</div>
+  <div class="cal swipe" data-swipe="cmo" role="group" aria-label="Days of the month">${wd}${cells}</div>
+  <div class="lgd" style="margin-top:10px"><span><b style="color:var(--gold)">★</b> some activity</span><span><b style="color:var(--gold)">★★</b> daily goal met</span><span><b style="color:var(--gold)">★★★</b> goal + affirmations + a lesson or quiz</span><span>Shading shows progress to your goal. Swipe the calendar to change month.</span></div></div>
+  ${dayDetail(selDay)}
+  <div class="card"><div class="form" style="margin-top:0;align-items:center"><label for="goalSel" class="grow"><h3 style="margin:0">Daily goal</h3><span class="sub">Each goal action, lesson and your affirmations earn one point.</span></label><select id="goalSel">${[1,2,3,4,5,6,7,8,10,12].map(n=>`<option value="${n}" ${n===G?'selected':''}>${n} point${n>1?'s':''} a day</option>`).join('')}</select></div></div>`;
+}
+function dayDetail(d){
+  const x=day(d),X=IX(),gs=S.goals.filter(g=>g.log.includes(d)),e=S.checkins[d],sp=S.tx.filter(t=>t.date===d&&t.type==='out').reduce((s,t)=>s+t.amt,0);
+  const items=[...gs.map(g=>`<div class="row"><span class="dot" style="background:${AREAS[g.area].c}"></span><div class="grow">${esc(g.name)}<div class="sub">${AREAS[g.area].n}</div></div><span class="sub">+1</span></div>`),
+    ...(X.lt[d]||[]).map(([c,i])=>`<div class="row"><span class="dot" style="background:var(--accent)"></span><div class="grow">Lesson: ${TOPICS[i].t}<div class="sub">${LANGS[c].n}</div></div><span class="sub">+1</span></div>`),
+    ...x.qz.map(q=>`<div class="row"><span class="dot" style="background:var(--muted)"></span><div class="grow">${LANGS[q.lang]?LANGS[q.lang].n:''} quiz<div class="sub">${q.score} of ${q.total} correct</div></div></div>`)];
+  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><h2 style="margin:0">${longDate(d)}</h2><span style="color:var(--gold);font-size:20px;letter-spacing:2px" aria-label="${starTxt(x.stars)}">${[0,1,2].map(j=>j<x.stars?'★':'☆').join('')}</span></div>
+  <div class="sub">${x.pts} of ${S.dailyGoal} points${x.met?' · daily goal met':''} · affirmations ${x.aff?'said':'not done'}${e?' · energy '+EN[e-1][0].toLowerCase():''}${sp?' · spent '+money(sp):''}</div>
+  <div class="bar"><i style="width:${Math.min(100,x.pts/S.dailyGoal*100)}%;background:var(--accent)"></i></div>
+  ${items.length?items.join(''):'<p class="sub">Nothing logged this day.</p>'}</div>`;
+}
+const kpi=(l,v,s,dl)=>`<div class="kpi"><div class="sub">${l}</div><b>${v}</b><div class="dl${dl?' '+dl[1]:''}">${dl?dl[0]:esc(s||'')}</div></div>`;
+
+/* Periods: week (Mon–Sun), month, meteorological season, year. o = how many periods back. */
+const SEAS={11:'Winter',2:'Spring',5:'Summer',8:'Fall'};
+function period(type,o){
+  const t=D(today()),Y=t.getFullYear(),rng2=(a,b)=>{const r=[];for(let d=a;d<=b;d=addD(d,1))r.push(d);return r};
+  let start,end,name,buckets;
+  if(type==='week'){start=addD(today(),-((t.getDay()+6)%7)-7*o);end=addD(start,6);
+    name=o===0?'This week':'Week of '+shortDate(start)+(D(start).getFullYear()!==Y?', '+D(start).getFullYear():'');
+    const ds=rng2(start,end);buckets=ds.map(d=>({l:D(d).toLocaleDateString('en-CA',{weekday:'short'}),f:longDate(d),days:[d]}))}
+  else if(type==='month'){const s=new Date(Y,t.getMonth()-o,1);start=fmt(s);end=fmt(new Date(s.getFullYear(),s.getMonth()+1,0));
+    name=s.toLocaleString('en-CA',{month:'long',year:'numeric'});buckets=rng2(start,end).map(d=>({l:String(+d.slice(8)),f:longDate(d),days:[d]}))}
+  else if(type==='season'){const abs=Y*12+t.getMonth()-((t.getMonth()+1)%3)-3*o,s=new Date(Math.floor(abs/12),abs%12,1);
+    start=fmt(s);end=fmt(new Date(s.getFullYear(),s.getMonth()+3,0));const sy=s.getFullYear();
+    name=SEAS[s.getMonth()]+' '+(s.getMonth()===11?sy+'–'+String(sy+1).slice(2):sy);
+    const ds=rng2(start,end);buckets=[];for(let i=0;i<ds.length;i+=7){const w=ds.slice(i,i+7);buckets.push({l:shortDate(w[0]),f:'Week of '+shortDate(w[0]),days:w,avg:true})}}
+  else{const yy=Y-o;start=yy+'-01-01';end=yy+'-12-31';name=String(yy);
+    buckets=Array.from({length:12},(_,m)=>{const a=fmt(new Date(yy,m,1)),b=fmt(new Date(yy,m+1,0));return{l:new Date(yy,m,1).toLocaleString('en-CA',{month:'short'}),f:new Date(yy,m,1).toLocaleString('en-CA',{month:'long',year:'numeric'}),days:rng2(a,b),avg:true}})}
+  return{type,start,end,name,buckets,days:buckets.flatMap(b=>b.days)}}
+const LYOFF={week:52,month:12,season:4,year:1};
+function bucketVal(b,f){const T=today(),ds=b.days.filter(d=>d<=T);if(!ds.length)return null;const v=ds.reduce((s,d)=>s+f(d),0);return b.avg?v/ds.length:v}
+function bucketQuiz(b){let s=0,t=0;b.days.forEach(d=>(IX().qz[d]||[]).forEach(q=>{s+=q.score;t+=q.total}));return t?s/t*100:null}
+function delta(a,b,unit){if(b==null||a==null)return null;if(b===0&&a===0)return['no change','']; if(b===0)return['new this period','up'];
+  const p=Math.round((a-b)/Math.abs(b)*100);return[(p>0?'▲ ':p<0?'▼ ':'')+(unit==='pt'?Math.abs(Math.round(a-b))+' pts':Math.abs(p)+'%')+' vs '+'compared',p>0?'up':p<0?'dn':'']}
+function viewPerf(){
+  const P=period(ptype,poff),Q=period(ptype,pcmp==='prev'?poff+1:poff+LYOFF[ptype]),T=today();
+  const live=P.start<=T&&P.end>=T,elapsed=P.days.filter(d=>d<=T).length;
+  const A=metrics(P.days),B=metrics(Q.days,live?elapsed:null),cmpName=Q.name;
+  const dl=(a,b,unit)=>{const r=delta(a,b,unit);return r?[r[0].replace('compared',cmpName.replace('This week','this week')),r[1]]:null};
+  const acc=o=>o.qT?o.qS/o.qT*100:null;
+  const types=[['week','Week'],['month','Month'],['season','Season'],['year','Year']];
+  const ctl=`<div class="seg" role="group" aria-label="Period">${types.map(([k,n])=>`<button data-act="ptype" data-t="${k}" aria-pressed="${ptype===k}">${n}</button>`).join('')}</div>`;
+  const nav=`<div class="pnav"><button class="btn" data-act="poff" data-d="1" aria-label="Earlier period">‹</button><h2>${P.name}</h2><button class="btn" data-act="poff" data-d="-1" aria-label="Later period" ${poff===0?'disabled':''}>›</button></div>
+  <div class="form" style="margin:0 0 4px;justify-content:center;align-items:center"><label class="sub" for="cmpSel">Compare with</label><select id="cmpSel"><option value="prev" ${pcmp==='prev'?'selected':''}>Previous ${ptype}</option>${ptype==='year'?'':`<option value="ly" ${pcmp==='ly'?'selected':''}>Same ${ptype} last year</option>`}</select></div>
+  <p class="sub" style="text-align:center;margin:4px 0 0">${cmpName}${live?` · first ${elapsed} day${elapsed>1?'s':''} of each, so the comparison is fair`:''}</p>`;
+  if(!A.n)return ctl+`<div class="card" style="margin-top:0">${nav}<p class="sub">This period hasn’t started yet.</p></div>`;
+  const aA=acc(A),aB=acc(B);
+  const kp=`<div class="kpis">${kpi('Stars earned',A.stars,'',dl(A.stars,B.stars))}${kpi('Daily goal met',Math.round(A.goal/A.n*100)+'%','',B.n?dl(A.goal/A.n*100,B.goal/B.n*100,'pt'):null)}${kpi('Goal actions',A.acts,'',dl(A.acts,B.acts))}${kpi('Lessons done',A.les,'',dl(A.les,B.les))}${kpi('Quiz accuracy',aA==null?'–':Math.round(aA)+'%',aA==null?'no quizzes':'nothing to compare',aA!=null&&aB!=null?dl(aA,aB,'pt'):null)}${kpi('Affirmation days',A.aff+' of '+A.n,'',dl(A.aff,B.aff))}</div>`;
+  const per=P.buckets.some(b=>b.avg)?'Average points per day':'Points per day';
+  const ptsF=d=>day(d).pts;
+  const c1={kind:'bar',labels:P.buckets.map(b=>b.l),full:P.buckets.map(b=>b.f),cur:P.buckets.map(b=>bucketVal(b,ptsF)),prev:Q.buckets.map(b=>bucketVal(b,ptsF)).slice(0,P.buckets.length),goal:S.dailyGoal,curName:P.name,prevName:cmpName,f:v=>v==null?'–':(Math.round(v*10)/10)+' pts'};
+  const c2={kind:'line',labels:c1.labels,full:c1.full,cur:P.buckets.map(bucketQuiz),prev:Q.buckets.map(bucketQuiz).slice(0,P.buckets.length),max:100,curName:P.name,prevName:cmpName,f:v=>v==null?'no quiz':Math.round(v)+'%'};
+  const hasQ=c2.cur.some(v=>v!=null)||c2.prev.some(v=>v!=null);
+  const lg=`<div class="lgd"><span><i class="sw"></i>${esc(P.name)}</span><span><i class="sw pv"></i>${esc(cmpName)}</span>${c1.goal?'<span><i class="sw gl"></i>Daily goal</span>':''}</div>`;
+  const amx=Math.max(1,...Object.keys(AREAS).flatMap(k=>[A.area[k]||0,B.area[k]||0]));
+  const areas=Object.entries(AREAS).filter(([k])=>A.area[k]||B.area[k]).map(([k,a])=>{const x=A.area[k]||0,y=B.area[k]||0,p=y?Math.round((x-y)/y*100):null;
+    return `<div class="hbar"><div class="hd"><span><i class="dot" style="background:${a.c};display:inline-block;margin-right:8px"></i>${a.n}</span><span class="sub">${x} vs ${y}${p===null?'':` (${p>0?'+':''}${p}%)`}</span></div><div class="bar"><i style="width:${x/amx*100}%;background:${a.c}"></i></div><div class="bar" style="height:4px;margin-top:3px"><i style="width:${y/amx*100}%;background:var(--muted);opacity:.55"></i></div></div>`}).join('')||'<p class="sub">No goal actions in either period.</p>';
+  const wdN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],wav=A.wd.map((v,i)=>A.wdn[i]?v/A.wdn[i]:0),wmx=Math.max(.1,...wav);
+  const wdr=wav.map((v,i)=>`<div class="hbar"><div class="hd"><span>${wdN[i]}</span><span class="sub">${A.wdn[i]?v.toFixed(1)+' pts/day':'–'}</span></div><div class="bar"><i style="width:${v/wmx*100}%;background:var(--accent)"></i></div></div>`).join('');
+  const dist=[3,2,1,0].map(n=>`<div class="hbar"><div class="hd"><span style="color:var(--gold)">${n?'★'.repeat(n):'<span class="sub">No stars</span>'}</span><span class="sub">${A.dist[n]} day${A.dist[n]===1?'':'s'}</span></div><div class="bar"><i style="width:${A.dist[n]/A.n*100}%;background:${n?'var(--gold)':'var(--muted)'}"></i></div></div>`).join('');
+  const tbl=`<details><summary>Show as a table</summary><div class="scroll"><table><thead><tr><th>Period</th><th>${esc(P.name)}</th><th>${esc(cmpName)}</th><th>Quiz %</th></tr></thead><tbody>${c1.labels.map((l,i)=>`<tr><td>${esc(c1.full[i])}</td><td>${c1.f(c1.cur[i])}</td><td>${c1.f(c1.prev[i])}</td><td>${c2.f(c2.cur[i])}</td></tr>`).join('')}</tbody></table></div></details>`;
+  return ctl+`<div class="card swipe" data-swipe="poff" style="margin-top:0">${nav}</div><div class="card">${kp}</div>
+  <div class="card"><h2>${per}</h2>${lg}${chartSlot(c1)}${tbl}</div>
+  <div class="card"><h2>Insights</h2>${perfInsights(A,B,P,cmpName).map(t=>`<div class="insight">${t}</div>`).join('')}</div>
+  <div class="card"><h2>Goal actions by area</h2><div class="sub">Coloured bar: ${esc(P.name)}. Thin grey bar: ${esc(cmpName)}.</div>${areas}</div>
+  ${hasQ?`<div class="card"><h2>Quiz accuracy</h2>${lg.replace(/<span><i class="sw gl"><\/i>Daily goal<\/span>/,'')}${chartSlot(c2)}<p class="sub" style="margin:6px 0 0">${A.les} lesson${A.les===1?'':'s'} completed this period, ${B.les} in ${esc(cmpName)}.</p></div>`:''}
+  <div class="card"><h2>Weekly rhythm</h2><div class="sub">Average points by day of the week, ${esc(P.name)}.</div>${wdr}</div>
+  <div class="card"><h2>Star days</h2>${dist}</div>`;
+}
+function perfInsights(A,B,P,cn){
+  const o=[],pc=(a,b)=>b?Math.round((a-b)/b*100):null,low=s=>s.replace('This week','this week');
+  const d=pc(A.pts,B.pts);
+  if(d!==null)o.push(`You earned <strong>${A.pts} points</strong> in ${low(P.name)}, ${d>=0?'up':'down'} ${Math.abs(d)}% on ${low(cn)} (${B.pts}).`);
+  else o.push(`You earned <strong>${A.pts} points</strong> in ${low(P.name)}. There’s no earlier data to compare with yet.`);
+  if(B.n){const a=Math.round(A.goal/A.n*100),b=Math.round(B.goal/B.n*100);o.push(a>=b?`Consistency improved: you met your daily goal on ${a}% of days, against ${b}% before.`:`You met your daily goal on ${a}% of days, down from ${b}%. A lighter daily goal might suit this stretch.`)}
+  const ch=Object.keys(AREAS).map(k=>[k,(A.area[k]||0)-(B.area[k]||0)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+  if(ch.length&&ch[0][1]>0)o.push(`<strong>${AREAS[ch[0][0]].n}</strong> grew the most, with ${ch[0][1]} more actions.`);
+  if(ch.length&&ch[ch.length-1][1]<0){const w=ch[ch.length-1];o.push(`<strong>${AREAS[w[0]].n}</strong> slipped, with ${-w[1]} fewer actions. One small step there would rebalance your sky.`)}
+  if(A.n>=7){const av=A.wd.map((v,i)=>A.wdn[i]?v/A.wdn[i]:-1),bi=av.indexOf(Math.max(...av)),wi=av.indexOf(Math.min(...av.filter(x=>x>=0)));
+    const N=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];if(bi!==wi)o.push(`${N[bi]}s are your strongest day (${av[bi].toFixed(1)} pts), ${N[wi]}s your quietest (${av[wi].toFixed(1)}).`)}
+  const aA=A.qT?A.qS/A.qT*100:null,aB=B.qT?B.qS/B.qT*100:null;
+  if(aA!=null&&aB!=null)o.push(`Quiz accuracy ${aA>=aB?'rose':'fell'} from ${Math.round(aB)}% to ${Math.round(aA)}%.${aA<aB?' The mixed quizzes bring back your weakest phrases, so keep at it.':''}`);
+  else if(aA!=null)o.push(`Quiz accuracy is ${Math.round(aA)}% across ${A.qN} quiz${A.qN===1?'':'zes'}.`);
+  if(A.n>=5)o.push(`You said your affirmations on ${A.aff} of ${A.n} days.`);
+  const av=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null,hi=av(A.en[3]),lo=av(A.en[1]);
+  if(A.en[3].length>=2&&A.en[1].length>=2)o.push(`On sharp-energy days you averaged ${hi.toFixed(1)} points, against ${lo.toFixed(1)} on drained days.`);
+  if(A.best>=3)o.push(`Your longest run of active days was ${A.best} in a row.`);
+  return o}
+
+function viewSeason(){
+  const wkNo=Math.min(12,Math.floor((D(today())-D(S.season.start))/6048e5)+1);
+  const bars=Object.entries(AREAS).map(([k,a])=>{const r=areaRatio(k);return r===null?'':`<div class="hbar"><div class="hd"><span>${a.n}</span><span class="sub">${Math.round(r*100)}%</span></div><div class="bar"><i style="width:${r*100}%;background:${a.c}"></i></div></div>`}).join('');
+  return `<div class="card" style="margin-top:0"><h2>Your season</h2><div class="form" style="margin-top:0"><input type="text" id="sName" value="${esc(S.season.name)}" aria-label="Season theme" maxlength="40"><button class="btn" data-act="rename">Save theme</button></div>
+  <div class="sub" style="margin-top:8px">Week ${wkNo} of 12</div><div class="bar"><i style="width:${wkNo/12*100}%;background:var(--accent)"></i></div></div>
+  <div class="card"><h2>This week by area</h2><div class="sub">Share of weekly targets completed in the last 7 days.</div>${bars}</div>
+  <div class="card"><h2>What the sky shows</h2>${insights().map(t=>`<div class="insight">${t}</div>`).join('')||'<div class="sub">Log a few actions and insights will appear here.</div>'}</div>
+  <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="afAgain">Do today’s affirmations again</button><button class="btn" data-act="redo">Redo setup (starts fresh)</button></div>`;
+}
+function insights(){
+  const out=[];
+  const rs=Object.keys(AREAS).map(k=>[k,areaRatio(k)]).filter(x=>x[1]!==null).sort((a,b)=>a[1]-b[1]);
+  if(rs.length){const[w,best]=[rs[0],rs[rs.length-1]];
+    out.push(`<strong>${AREAS[w[0]].n}</strong> got the least light this week (${Math.round(w[1]*100)}% of target). One small action tomorrow would help.`);
+    if(best[1]>0)out.push(`<strong>${AREAS[best[0]].n}</strong> is your brightest area at ${Math.round(best[1]*100)}% of target.`)}
+  let wDays=0,wSum=0,nDays=0,nSum=0;
+  for(let d=0;d<14;d++){const t=ago(d);const b=S.goals.some(g=>g.area==='body'&&g.log.includes(t));const m=S.goals.filter(g=>g.area==='mind'&&g.log.includes(t)).length;
+    if(b){wDays++;wSum+=m}else{nDays++;nSum+=m}}
+  if(wDays>=3&&nDays>=3){const a=wSum/wDays,b=nSum/nDays;
+    out.push(a>b?`On days you moved your body, you averaged ${a.toFixed(1)} Mind actions versus ${b.toFixed(1)} on other days. Movement may be helping your focus.`:`Your Mind actions don’t seem tied to workouts so far (${a.toFixed(1)} vs ${b.toFixed(1)} per day). Worth watching.`)}
+  const ce=Object.entries(S.checkins).filter(([d])=>d>ago(7)).map(x=>x[1]);
+  if(ce.length>=3){const av=ce.reduce((a,b)=>a+b,0)/ce.length;out.push(av<1.8?'Energy has run low lately, so plans lean on lighter actions. Consider easing your weekly targets.':'Your energy check-ins look healthy this week.')}
+  return out;
+}
+
+/* ---------- Charts (drawn at the container's width) ---------- */
+let CH=[];
+const chartSlot=s=>{CH.push(s);return `<div class="chart" id="ch${CH.length-1}" role="img" aria-label="${esc(s.curName)} compared with ${esc(s.prevName)}"></div>`};
+function chartSVG(s,W,ci){
+  const H=200,L=40,R=8,T=12,B=26,n=s.labels.length,iw=W-L-R,ih=H-T-B;
+  const vals=[...s.cur,...s.prev].filter(v=>v!=null),max=s.max||Math.max(1,(s.goal||0)*1.15,...vals.map(v=>v*1.12));
+  const x=i=>L+iw*(i+.5)/n,y=v=>T+ih-v/max*ih,bw=Math.max(3,Math.min(26,iw/n*.62)),r=Math.min(4,bw/2);
+  let g='';
+  [0,.5,1].forEach(f=>{const v=max*f,yy=y(v).toFixed(1);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--line)" stroke-width="1"/><text x="${L-6}" y="${(+yy+4)}" text-anchor="end" font-size="12" fill="var(--muted)">${s.max?Math.round(v)+'%':Math.round(v*10)/10}</text>`});
+  if(s.kind==='bar')s.cur.forEach((v,i)=>{if(!v)return;const X=x(i)-bw/2,Y=y(v),h=T+ih-Y;g+=`<path d="M${X} ${T+ih}V${Y+r}Q${X} ${Y} ${X+r} ${Y}H${X+bw-r}Q${X+bw} ${Y} ${X+bw} ${Y+r}V${T+ih}Z" fill="var(--accent)"/>`});
+  const line=(arr,st)=>{let segs=[],cur=[];arr.forEach((v,i)=>{if(v==null){if(cur.length)segs.push(cur);cur=[]}else cur.push([x(i),y(v)])});if(cur.length)segs.push(cur);
+    return segs.map(sg=>sg.length>1?`<polyline points="${sg.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="none" ${st}/>`:'').join('')};
+  g+=line(s.prev,'stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"');
+  s.prev.forEach((v,i)=>{if(v!=null&&(s.kind==='line'||n<=16))g+=`<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3" fill="var(--panel)" stroke="var(--muted)" stroke-width="1.5"/>`});
+  if(s.kind==='line'){g+=line(s.cur,'stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"');s.cur.forEach((v,i)=>{if(v!=null)g+=`<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="4.5" fill="var(--accent)" stroke="var(--panel)" stroke-width="2"/>`})}
+  if(s.goal){const gy=y(s.goal).toFixed(1);g+=`<line x1="${L}" x2="${W-R}" y1="${gy}" y2="${gy}" stroke="var(--text)" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="2 4"/>`}
+  const step=Math.ceil(n/Math.max(1,Math.floor(iw/44)));
+  s.labels.forEach((l,i)=>{if(i%step===0)g+=`<text x="${x(i).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--muted)">${esc(l)}</text>`});
+  s.labels.forEach((_,i)=>{g+=`<rect x="${(L+iw*i/n).toFixed(1)}" y="${T}" width="${(iw/n).toFixed(1)}" height="${ih}" fill="transparent" data-tip="${ci}:${i}"/>`});
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Figtree,sans-serif">${g}</svg>`}
+function drawCharts(){CH.forEach((s,i)=>{const el=document.getElementById('ch'+i);if(el)el.innerHTML=chartSVG(s,Math.max(260,el.clientWidth||600),i)})}
+const tip=document.getElementById('tip');
+document.addEventListener('pointerover',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(!t){tip.classList.remove('on');return}
+  const[ci,i]=t.dataset.tip.split(':').map(Number),s=CH[ci];if(!s)return;
+  tip.innerHTML=`<strong>${esc(s.full[i])}</strong><br>${esc(s.curName)}: ${esc(s.f(s.cur[i]))}<br>${esc(s.prevName)}: ${esc(s.f(s.prev[i]))}`;
+  const r=t.getBoundingClientRect();tip.style.left=Math.min(innerWidth-230,Math.max(8,r.left+r.width/2-80))+'px';tip.style.top=Math.max(8,r.top-74)+'px';tip.classList.add('on')});
+document.addEventListener('scroll',()=>tip.classList.remove('on'),true);
+
+/* ---------- Money ---------- */
+let mmode='live',rmo=0,editB=false;
+const BEDIT=B=>`<p class='sub' style='margin:10px 0 0'>Set the most you want to spend in each category per month.</p>`+Object.keys(B).map(c=>`<div class='row'><label class='grow' for='bd_${c}'>${c}</label><input type='number' id='bd_${c}' value='${B[c]}' min='0' step='5' inputmode='decimal' style='width:110px'></div>`).join('')+`<div style='margin-top:10px'><button class='btn primary' data-act='saveB'>Save budgets</button></div>`;
+const BUD=()=>S.budgets||(S.budgets={Groceries:500,Dining:200,Transport:150,Rent:1650,Fun:200,Health:120,Other:100});
+const money=n=>(n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-CA',{maximumFractionDigits:Math.abs(n)<100&&n%1?2:0});
+const mkey=o=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-o);return d.getFullYear()+'-'+pad(d.getMonth()+1)};
+const mlabel=k=>new Date(k+'-01T12:00').toLocaleString('en-CA',{month:'long',year:'numeric'});
+const dimOf=k=>{const[a,b]=k.split('-');return new Date(+a,+b,0).getDate()};
+const txm=(k,cut)=>S.tx.filter(t=>t.date.startsWith(k)&&(!cut||+t.date.slice(8)<=cut));
+function sums(l){const o={in:0,out:0,cat:{}};l.forEach(t=>{if(t.type==='in')o.in+=t.amt;else{o.out+=t.amt;o.cat[t.cat]=(o.cat[t.cat]||0)+t.amt}});return o}
+function seedTx(){const t=[];const cats=[['Groceries',58,3],['Dining',34,5],['Transport',22,4],['Fun',41,9],['Health',37,13]];
+  for(let m=0;m<3;m++){const b=new Date();b.setDate(1);b.setMonth(b.getMonth()-m);const y=b.getFullYear(),mo=b.getMonth();
+    const maxD=m===0?new Date().getDate():28;const mk=d=>y+'-'+pad(mo+1)+'-'+pad(d);
+    t.push({id:'i'+m,type:'in',cat:'Income',amt:4200,date:mk(1),note:'Paycheque'},{id:'r'+m,type:'out',cat:'Rent',amt:1650,date:mk(1),note:'Rent'});
+    cats.forEach(([c,a,step],k)=>{for(let d=2+k;d<=maxD;d+=step)t.push({id:c+m+d,type:'out',cat:c,amt:Math.round(a*(0.7+((d*11+m*5+k)%7)/10)),date:mk(d),note:c})})}
+  return t}
+const stat=(l,v)=>`<div><div class='sub'>${l}</div><div style='font:700 22px Fraunces,Georgia,serif'>${v}</div></div>`;
+function viewMoney(){
+  const m=[['live','Live tracker'],['report','Monthly report']];
+  return `<div class='seg'>${m.map(([k,n])=>`<button data-act='mmode' data-m='${k}' aria-pressed='${mmode===k}'>${n}</button>`).join('')}</div>`+(mmode==='live'?viewLive():viewReport());
+}
+function viewLive(){
+  const B=BUD(),s=sums(txm(mkey(0))),tb=Object.values(B).reduce((a,b)=>a+b,0);
+  const now=new Date(),dm=now.getDate(),dim=dimOf(mkey(0)),proj=s.out/dm*dim;
+  const bars=Object.keys(B).map(c=>{const v=s.cat[c]||0,r=v/B[c];return `<div style='margin-top:12px'><div style='display:flex;justify-content:space-between'><span>${c}</span><span class='sub'>${money(v)} of ${money(B[c])}</span></div><div class='bar'><i style='width:${Math.min(100,r*100)}%;background:${r>1?'#d4564e':r>.8?'#e6b34a':'#5fb88a'}'></i></div></div>`}).join('');
+  const recent=S.tx.map((t,i)=>[t,i]).sort((a,b)=>b[0].date.localeCompare(a[0].date)||b[1]-a[1]).slice(0,8).map(x=>x[0]);
+  return `<div class='card' style='margin-top:0'><div class='sub'><span style='color:#2e9e6b'>●</span> Live · ${mlabel(mkey(0))}, day ${dm} of ${dim}</div>
+  <div style='font:700 38px/1.15 Fraunces,Georgia,serif'>${money(s.out)}</div><div class='sub'>spent so far</div>
+  <div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px'>${stat('Income',money(s.in))}${stat('Left over',money(s.in-s.out))}${stat('Month-end pace',money(proj))}</div>
+  <p class='sub' style='margin:12px 0 0'>${proj>tb?`At this pace you’ll finish ${money(proj-tb)} over your ${money(tb)} budget.`:`At this pace you’ll finish ${money(tb-proj)} under your ${money(tb)} budget.`}</p></div>
+  <div class='card'><h2>Add a transaction</h2><div class='form'><input type='number' id='mAmt' placeholder='Amount' step='0.01' min='0' inputmode='decimal' aria-label='Amount' style='width:110px'>
+  <select id='mType' aria-label='Type'><option value='out'>Expense</option><option value='in'>Income</option></select>
+  <select id='mCat' aria-label='Category'>${Object.keys(B).map(c=>`<option>${c}</option>`).join('')}</select>
+  <input type='text' id='mNote' placeholder='Note (optional)' maxlength='40' aria-label='Note'><input type='date' id='mDate' value='${today()}' aria-label='Date'>
+  <button class='btn primary' data-act='addTx'>Add</button></div><p class='sub' style='margin:10px 0 0'>Every total, budget bar and report updates the moment you add one. Bank sync isn’t available here, so log as you spend.</p></div>
+  <div class='card'><div style='display:flex;justify-content:space-between;align-items:center;gap:8px'><h2 style='margin:0'>Budgets this month</h2><button class='btn' data-act='editB'>${editB?'Cancel':'Edit budgets'}</button></div>${editB?BEDIT(B):bars}</div>
+  <div class='card'><h2>Recent activity</h2>${recent.map(t=>`<div class='row'><div class='grow'>${esc(t.note||t.cat)}<div class='sub'>${t.cat} · ${t.date}</div></div><strong style='color:${t.type==='in'?'#2e9e6b':'inherit'}'>${t.type==='in'?'+':'-'}${money(t.amt)}</strong><button class='btn' data-act='delTx' data-id='${t.id}' aria-label='Delete transaction'>✕</button></div>`).join('')||'<p class="sub">No transactions yet.</p>'}</div>`;
+}
+function cum(k,max){const a=[];let t=0;for(let d=1;d<=max;d++){t+=S.tx.filter(x=>x.type==='out'&&x.date===k+'-'+pad(d)).reduce((s,x)=>s+x.amt,0);a.push(t)}return a}
+function chart(k,pk,cut){
+  const A=cum(k,cut||dimOf(k)),P=cum(pk,dimOf(pk));
+  const la=A[A.length-1]||0,lp=P[P.length-1]||0,mx=Math.max(1,la,lp),X=d=>20+d/31*560,Y=v=>140-v/mx*120;
+  const pl=a=>a.map((v,i)=>X(i+1).toFixed(0)+','+Y(v).toFixed(0)).join(' ');
+  return `<svg viewBox='0 0 600 160' style='width:100%;height:auto' role='img' aria-label='Cumulative spending this month versus last month'><polyline points='${pl(P)}' fill='none' stroke='var(--muted)' stroke-opacity='.6' stroke-width='2' stroke-dasharray='5 4'/><polyline points='${pl(A)}' fill='none' stroke='var(--accent)' stroke-width='3'/><text x='${X(P.length)}' y='${Y(lp)-6}' text-anchor='end' font-size='12' fill='var(--muted)'>${money(lp)}</text><text x='${X(A.length)}' y='${Y(la)+16}' text-anchor='end' font-size='12' fill='var(--accent)'>${money(la)}</text></svg><div class='sub'>Solid line: ${mlabel(k)}. Dashed line: ${mlabel(pk)}.</div>`;
+}
+function viewReport(){
+  const k=mkey(rmo),pk=mkey(rmo+1),cut=rmo===0?new Date().getDate():0,B=BUD();
+  const nav=`<div class='pnav'><button class='btn' data-act='rmo' data-d='1' aria-label='Earlier month'>‹</button><h2>${mlabel(k)}</h2><button class='btn' data-act='rmo' data-d='-1' aria-label='Later month' ${rmo===0?'disabled':''}>›</button></div>`;
+  if(!txm(k).length)return nav+`<div class='card'><p class='sub'>No transactions in ${mlabel(k)}.</p></div>`;
+  const A=sums(txm(k)),P=sums(txm(pk,cut)),net=A.in-A.out,sr=A.in?Math.round(net/A.in*100):0;
+  const ch=Object.keys(B).map(c=>({c,a:A.cat[c]||0,p:P.cat[c]||0})).filter(x=>x.a||x.p);
+  const mx=Math.max(1,...ch.flatMap(x=>[x.a,x.p])),pc=(a,b)=>b?Math.round((a-b)/b*100):null;
+  const rows=ch.map(x=>{const d=pc(x.a,x.p);return `<div style='margin-top:12px'><div style='display:flex;justify-content:space-between;gap:8px'><span>${x.c}</span><span class='sub'>${money(x.a)} vs ${money(x.p)}${d===null?'':` (${d>0?'+':''}${d}%)`}</span></div><div class='bar'><i style='width:${x.a/mx*100}%;background:var(--accent)'></i></div><div class='bar' style='height:5px'><i style='width:${x.p/mx*100}%;background:var(--muted);opacity:.5'></i></div></div>`}).join('');
+  const up=[...ch].sort((x,y)=>(y.a-y.p)-(x.a-x.p))[0],dn=[...ch].sort((x,y)=>(x.a-x.p)-(y.a-y.p))[0];
+  const over=Object.keys(B).filter(c=>(A.cat[c]||0)>B[c]);
+  const ins=[];
+  if(up&&up.a>up.p)ins.push(`<strong>${up.c}</strong> rose the most: ${money(up.a)} versus ${money(up.p)} (${money(up.a-up.p)} more).`);
+  if(dn&&dn.a<dn.p)ins.push(`<strong>${dn.c}</strong> fell the most: ${money(dn.a)} versus ${money(dn.p)} (${money(dn.p-dn.a)} less).`);
+  ins.push(over.length?`Over budget in ${over.join(', ')}.`:'Every category is within budget.');
+  ins.push(net>=0?`You kept ${sr}% of your income (${money(net)}).`:`Spending exceeded income by ${money(-net)}.`);
+  const totD=pc(A.out,P.out);
+  return nav+`<div class='sub' style='text-align:center'>${rmo===0?'Month to date':'Month-end report'} · compared with ${mlabel(pk)}${cut?' (same days)':''}</div>
+  <div class='card'><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px'>${stat('Income',money(A.in))}${stat('Spent',money(A.out))}${stat('Saved',money(net))}${stat('Spending vs last',totD===null?'n/a':(totD>0?'+':'')+totD+'%')}</div></div>
+  <div class='card'><h2>Spending over the month</h2>${chart(k,pk,cut)}</div>
+  <div class='card'><h2>By category</h2><div class='sub'>Solid bar: this month. Thin bar: previous month.</div>${rows}</div>
+  <div class='card'><h2>Highlights</h2>${ins.map(t=>`<div class='insight'>${t}</div>`).join('')}</div>`;
+}
+
+/* ---------- Onboarding ---------- */
+const SUG={body:[['Strength workout',3,'deep'],['10-minute walk',5,'light'],['Stretch or yoga',3,'light'],['In bed by 11pm',5,'light']],
+ mind:[['Language study session',4,'deep'],['Read 20 pages',5,'light'],['Meditate',4,'light'],['Online course lesson',3,'deep']],
+ craft:[['Work on side project',3,'deep'],['Practise a skill',4,'light'],['Write for 30 minutes',3,'deep']],
+ people:[['Call a friend or family',2,'light'],['Plan a get-together',1,'light'],['Send a kind message',3,'light']],
+ money:[['Log spending',3,'light'],['Review budget',1,'light'],['Move money to savings',1,'light']],
+ joy:[['Play music',3,'light'],['Time outdoors',3,'light'],['Hobby time',3,'light']]};
+const WTS={Groceries:30,Dining:14,Transport:16,Fun:14,Health:10,Other:16};
+const newOb=()=>({step:0,name:'My first season',sel:{},income:'',rent:'',sv:'20',bud:null,err:'',lang:S&&S.lang||'es'});
+let ob=null;
+function suggestBud(){const I=+ob.income||0,R=+ob.rent||0,sv=+ob.sv||0,Dd=Math.max(0,I*(1-sv/100)-R),b={};
+  Object.entries(WTS).forEach(([c,w])=>b[c]=Math.round(Dd*w/100/5)*5);b.Rent=R;return b}
+function viewOnboard(){
+  const nav=(next,label)=>`<div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">${ob.step>0?'<button class="btn" data-act="obBack">Back</button>':''}<button class="btn primary" data-act="${next}">${label}</button></div>`;
+  const err=ob.err?`<p class="err" role="alert">${esc(ob.err)}</p>`:'';
+  const hd=t=>`<div class="steps" aria-hidden="true">${[0,1,2,3].map(i=>`<i class="${i<=ob.step?'on':''}"></i>`).join('')}</div><div class="sub">${ob.step===0?'Welcome':'Step '+ob.step+' of 3'}</div><h2>${t}</h2>`;
+  if(ob.step===0)return obPrev()+`<div class="card" style="margin-top:0">${hd('Set up your constellation')}<p class="sub" style="margin:0 0 12px">Pick the goals that matter to you, choose a language to learn, set a monthly money plan, and start your first 12-week season.</p>
+    <label class="sub" for="obName">Name your first season</label><div class="form" style="margin-top:4px"><input type="text" id="obName" data-ob="name" value="${esc(ob.name)}" maxlength="40"></div>
+    <label class="sub" for="obLang" style="display:block;margin-top:12px">Language you want to learn</label><div class="form" style="margin-top:4px"><select id="obLang" data-ob="lang">${Object.entries(LANGS).map(([k,l])=>`<option value="${k}" ${ob.lang===k?'selected':''}>${l.n}</option>`).join('')}</select></div>${nav('obNext','Get started')}
+</div>`;
+  if(ob.step===1)return obPrev()+`<div class="card" style="margin-top:0">${hd('What do you want to work on?')}<p class="sub" style="margin:0">Choose a few. You can add or remove goals any time.</p>`+
+    Object.entries(AREAS).map(([k,a])=>`<div style="margin-top:14px"><strong style="color:var(--text)"><i class="dot" style="background:${a.c};display:inline-block;margin-right:8px"></i>${a.n}</strong>`+
+      SUG[k].map((s,i)=>`<label class="row" style="cursor:pointer"><input type="checkbox" data-sel="${k}|${i}" ${ob.sel[k+'|'+i]?'checked':''}><div class="grow">${esc(s[0])}<div class="sub">${s[1]}× a week · ${s[2]==='deep'?'Deep focus':'Light'}</div></div></label>`).join('')+'</div>').join('')+err+nav('obNext','Next: your money')+'</div>';
+  if(ob.step===2)return `<div class="card" style="margin-top:0">${hd('Your money')}<p class="sub" style="margin:0 0 10px">These figures stay on this device. We use them to suggest monthly budgets.</p>
+    <label class="sub" for="obInc">Monthly income after tax</label><div class="form" style="margin:4px 0 12px"><input type="number" id="obInc" data-ob="income" value="${esc(ob.income)}" min="0" inputmode="decimal" placeholder="e.g. 4200"></div>
+    <label class="sub" for="obRent">Rent or mortgage per month</label><div class="form" style="margin:4px 0 12px"><input type="number" id="obRent" data-ob="rent" value="${esc(ob.rent)}" min="0" inputmode="decimal" placeholder="e.g. 1650"></div>
+    <label class="sub" for="obSv">How much of your income do you want to save?</label><div class="form" style="margin:4px 0 0"><select id="obSv" data-ob="sv">${[0,5,10,15,20,25,30].map(n=>`<option value="${n}" ${+ob.sv===n?'selected':''}>${n}%</option>`).join('')}</select></div>${err}${nav('obNext','Next: suggest budgets')}</div>`;
+  const B=ob.bud,tot=Object.values(B).reduce((a,b)=>a+b,0),I=+ob.income,sv=I*(+ob.sv)/100;
+  return `<div class="card" style="margin-top:0">${hd('Your monthly budgets')}<p class="sub" style="margin:0">We split what is left after rent and savings across everyday categories. Change any figure.</p>`+
+    Object.keys(B).map(c=>`<div class="row"><label class="grow" for="ob_${c}">${c}</label><input type="number" id="ob_${c}" data-obb="${c}" value="${B[c]}" min="0" step="5" inputmode="decimal" style="width:110px"></div>`).join('')+
+    `<p class="sub" style="margin:12px 0 0">Budgets total ${money(tot)}. Saving ${money(sv)} leaves ${money(I-tot-sv)} unassigned.</p>${nav('obFinish','Create my constellation')}</div>`;
+}
+
+/* ---------- Daily affirmations gate (cannot be skipped) ---------- */
+const AFF={
+  body:['I take good care of my body today.','Every step I take makes me stronger.','Rest is part of my progress.','I choose energy over excuses.','My body is capable and I trust it.'],
+  mind:['I learn something new every day.','My mind grows with every page I read.','I stay curious and keep going.','Mistakes are how I learn.','I focus on one thing at a time.'],
+  craft:['I show up for my work with care.','Small daily effort builds great things.','I am getting better at what I do.','I finish what I start.','My ideas are worth building.'],
+  people:['I give my time to people I love.','I listen with an open heart.','I am worthy of good friendships.','Reaching out is a strength.','I bring warmth to every conversation.'],
+  money:['I spend with purpose and save with joy.','I am in control of my money.','Every dollar I track gives me clarity.','I build my future one choice at a time.','I make calm and confident financial choices.'],
+  joy:['I make room for joy every day.','I deserve rest and play.','I enjoy the moment I am in.','Fun is part of a good life.','I do things that make me smile.']};
+let af=null,DICT=null,TTS=null,REC=null,dictState=window.claude?'wait':'none';
+const NATIVE=window.claude?null:(window.SpeechRecognition||window.webkitSpeechRecognition||null);
+const needAffirm=()=>!!S.onboarded&&!(S.affirm&&S.affirm.date===today()&&S.affirm.done);
+const canVoice=()=>!!DICT||(!!NATIVE&&!(af&&af.nativeFailed));
+const norm=w=>w.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]/g,'');
+const toks=t=>t.split(/\s+/).map(norm).filter(Boolean);
+function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+const same=(a,b)=>a===b||(a.length>=4&&b.length>=4&&lev(a,b)<=1);
+function lcsMatch(T,U){const n=T.length,m=U.length,d=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=same(T[i],U[j])?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+  const hit=new Array(n).fill(false);let i=0,j=0;
+  while(i<n&&j<m){if(same(T[i],U[j])&&d[i][j]===d[i+1][j+1]+1){hit[i]=true;i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}
+  return{hit,score:n?d[0][0]/n:0}}
+function afSet(){const dd=Math.floor(D(today())/864e5),rs=Object.keys(AREAS).map(k=>[k,areaRatio(k)]);
+  const order=[...rs.filter(x=>x[1]!==null).sort((a,b)=>a[1]-b[1]),...rs.filter(x=>x[1]===null)].map(x=>x[0]).slice(0,3);
+  return order.map((k,i)=>({area:k,text:AFF[k][(dd+i)%AFF[k].length]}))}
+const initAf=()=>{af={set:afSet(),i:0,heard:'',partial:'',listening:false,passed:false,type:false,err:'',done:false,nativeFailed:false}};
+const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+function afStatus(){
+  if(af.passed)return 'Well said.';
+  if(af.err)return af.err;
+  if(dictState==='wait'&&!NATIVE)return 'Getting the microphone ready…';
+  if(!canVoice())return 'Voice input is not available in this view. Type the affirmation to continue.';
+  return af.listening?'Listening… say it now.':'Tap the microphone and say it out loud.'}
+function gateHTML(){
+  const h=new Date().getHours(),greet=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+  const bg=skySVG(S.goals,{mini:true,prefix:'g'}).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ');
+  const dots=af.set.map((_,i)=>`<i class="${i<af.i||af.done?'on':''}"></i>`).join('');
+  if(af.done)return `<div class="sky gate"><div class="gbg" aria-hidden="true">${bg}</div><div class="gin">
+    <div class="afstars" aria-hidden="true">${dots}</div><h2 style="color:#fff;margin:6px 0 6px">All three said</h2>
+    <p class="sub" style="color:#c4c8ee;margin:0 0 18px">Your sky is waiting.</p><button class="btn primary" data-act="afOpen">Open my sky</button></div></div>`;
+  const c=af.set[af.i],voice=canVoice(),showType=af.type||(!voice&&!(dictState==='wait'&&!NATIVE));
+  return `<div class="sky gate"><div class="gbg" aria-hidden="true">${bg}</div><div class="gin">
+    <div class="sub" style="color:#aab0dd">${greet}</div>
+    <h2 style="color:#fff;margin:2px 0 4px">Say today’s affirmations out loud</h2>
+    <div class="sub" style="color:#aab0dd">${af.i+1} of ${af.set.length} · ${AREAS[c.area].n}</div>
+    <div class="afstars" aria-hidden="true">${dots}</div>
+    <p class="aff" id="afText">${c.text.split(/\s+/).map(w=>`<span class="w">${esc(w)}</span>`).join(' ')}</p>
+    ${voice?`<button class="mic${af.listening?' on':''}${af.passed?' ok':''}" id="afMic" data-act="afMic" aria-pressed="${af.listening}" aria-label="${af.listening?'Stop listening':'Start speaking'}" ${(af.passed||(dictState==='wait'&&!DICT))?'disabled':''}>${MIC}</button>`:''}
+    <div class="st" id="afSt" role="status">${esc(afStatus())}</div>
+    <div class="heard" id="afHeard"></div>
+    ${showType?`<div class="form" style="justify-content:center;margin-top:6px"><input type="text" id="afIn" placeholder="Type the affirmation" aria-label="Type the affirmation" autocomplete="off" style="max-width:420px;flex:1 1 240px"><button class="btn primary" data-act="afTypeGo">Check</button></div>`:''}
+    <div class="aflinks">${TTS?'<button class="lnk" data-act="afHear">Hear it first</button>':''}${voice?`<button class="lnk" data-act="afType">${af.type?'Use the microphone':'Type it instead'}</button>`:''}</div>
+    <div class="lock">Your sky opens once all three are said.</div>
+  </div></div>`}
+function renderGate(){
+  if(!af)initAf();
+  document.getElementById('tabs').innerHTML='';
+  document.getElementById('seasonLine').textContent='Daily affirmations';
+  document.getElementById('view').innerHTML=gateHTML();
+  const m=document.getElementById('afIn');if(m&&af.heard&&af.type)m.value=af.heard}
+function afUpd(){
+  if(!af||af.done)return;
+  const c=af.set[af.i],T=c.text.split(/\s+/).map(norm),said=(af.heard+' '+af.partial).trim(),r=lcsMatch(T,toks(said));
+  document.querySelectorAll('#afText .w').forEach((el,i)=>el.classList.toggle('on',!!r.hit[i]||af.passed));
+  const hd=document.getElementById('afHeard');if(hd)hd.textContent=said?'“'+said+'”':'';
+  if(!af.passed&&r.score>=.75)afPass();
+  return r}
+function afPass(){
+  buzz([15,60,15]);af.passed=true;af.listening=false;af.err='';
+  if(DICT)DICT.stop().catch(()=>{});
+  if(REC){try{REC.stop()}catch(e){}}
+  document.querySelectorAll('#afText .w').forEach(el=>el.classList.add('on'));
+  const m=document.getElementById('afMic');if(m){m.classList.remove('on');m.classList.add('ok');m.disabled=true}
+  const st=document.getElementById('afSt');if(st)st.textContent=afStatus();
+  const mine=af;
+  setTimeout(()=>{if(af!==mine)return;if(af.i+1>=af.set.length)af.done=true;else af.i++;
+    af.passed=false;af.heard='';af.partial='';af.err='';af.listening=false;renderGate()},1100)}
+function afMic(){
+  if(!af||af.passed)return;
+  if(af.listening){if(DICT)DICT.stop().catch(()=>{});if(REC){try{REC.stop()}catch(e){}}af.listening=false;renderGate();return}
+  af.err='';af.heard='';af.partial='';afUpd();
+  if(DICT){
+    DICT.start().catch(e=>{const c=e&&e.code;af.listening=false;
+      if(c==='not_granted'){af.err='Microphone is off for this page. Type the affirmation instead.';af.type=true}
+      else if(c!=='stopped'&&c!=='dismissed')af.err='Could not start the microphone. Try again, or type it.';
+      if(af&&needAffirm())renderGate()})}
+  else if(NATIVE)afNative()}
+function afNative(){
+  try{REC=new NATIVE();REC.lang='en-US';REC.interimResults=true;REC.continuous=false;
+    REC.onresult=e=>{let f='',p='';for(let i=0;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)f+=' '+r[0].transcript;else p+=' '+r[0].transcript}af.heard=f;af.partial=p;afUpd()};
+    REC.onerror=e=>{if(!af)return;af.listening=false;const blocked=e.error==='not-allowed'||e.error==='service-not-allowed';
+      af.err=blocked?'Microphone access was blocked. Type the affirmation instead.':'I could not hear that. Tap the microphone to try again.';
+      if(blocked){af.nativeFailed=true;af.type=true}if(needAffirm())renderGate()};
+    REC.onend=()=>{if(af&&af.listening&&!af.passed){af.listening=false;if(needAffirm())renderGate()}};
+    REC.start();af.listening=true;renderGate()}
+  catch(e){af.nativeFailed=true;af.type=true;af.err='Voice input is not available here. Type the affirmation instead.';renderGate()}}
+function afTypeGo(){
+  const el=document.getElementById('afIn');if(!el||!af||af.passed)return;
+  af.heard=el.value;af.partial='';afUpd();
+  if(!af.passed){const st=document.getElementById('afSt');if(st)st.textContent='That is not close enough yet. Type the affirmation as shown.'}}
+function afHear(){if(TTS&&af)TTS.speak(af.set[af.i].text,{language:'en'}).catch(()=>{})}
+function afFinish(){if(!af||!af.done)return;if(TTS)TTS.stop().catch(()=>{});if(DICT)DICT.stop().catch(()=>{});
+  S.affirm={date:today(),done:true};S.affLog[today()]=1;af=null;tabAnim=true;save();render();toast('Affirmations done ✦ +1 point')}
+function afCaps(){
+  if(!(window.claude&&claude.use))return;
+  const again=()=>{if(af&&needAffirm()&&!af.listening)renderGate()};
+  setTimeout(()=>{if(dictState==='wait'){dictState='none';again()}},3500);
+  claude.use('dictation').then(d=>{DICT=d;dictState=d?'ok':'none';
+    if(d){d.onPartial(({text})=>{if(af&&!af.passed){af.partial=text;afUpd()}});
+      d.onFinal(({text})=>{if(af&&!af.passed){af.heard+=text;af.partial='';afUpd()}});
+      d.onState(({state,reason})=>{if(!af||!needAffirm())return;const on=state==='listening'||state==='starting';
+        if(on!==af.listening){af.listening=on;if(!af.passed)renderGate()}
+        if(state==='idle'&&reason==='not_granted'){af.err='Microphone is off for this page. Type the affirmation instead.';af.type=true;renderGate()}})}
+    again()}).catch(()=>{dictState='none';again()});
+  claude.use('tts').then(t=>{TTS=t;again()}).catch(()=>{})}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='afIn'){e.preventDefault();afTypeGo()}});
+
+/* ---------- Render and actions ---------- */
+let lastDay=null;
+function render(){
+  CH=[];tip.classList.remove('on');
+  if(!S.onboarded){if(!ob)ob=newOb();document.getElementById('tabs').innerHTML='';document.getElementById('seasonLine').textContent='Setup';document.getElementById('view').innerHTML=viewOnboard();return}
+  if(needAffirm()){renderGate();return}
+  lastDay=today();
+  const T=[['sky','Sky'],['today','Today'],['learn','Learn'],['money','Money'],['review','Review']];
+  document.getElementById('tabs').innerHTML=T.map(([k,n])=>`<button role="tab" data-act="tab" data-t="${k}" aria-selected="${tab===k}">${ICON[k]}<span>${n}</span>${k==='learn'&&due().length?`<b class="bd" aria-label="${due().length} cards due">${due().length}</b>`:''}</button>`).join('');
+  const wkNo=Math.min(12,Math.floor((D(today())-D(S.season.start))/6048e5)+1);
+  document.getElementById('seasonLine').textContent=S.season.name+' · week '+wkNo+' of 12'+(saveOK?'':' · progress won’t be saved in this view');
+  const v=document.getElementById('view');v.innerHTML={sky:viewSky,today:viewToday,learn:viewLearn,money:viewMoney,review:viewReview}[tab]();pulse=null;
+  drawCharts();
+  if(tabAnim){v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');tabAnim=false}
+}
+function setLang(l){if(!LANGS[l])return;S.lang=l;quiz=null;viewIdx=null;lessonFin=null;save();toast('Now learning '+LANGS[l].n+' · '+nDone(l)+' of '+TOPICS.length+' lessons done')}
+function act(el){
+  const a=el.dataset.act,id=el.dataset.id;
+  if(a==='tab'){tab=el.dataset.t;revealed=false;tabAnim=true}
+  else if(a==='pick')selected=selected===id?null:id;
+  else if(a==='focus'){focusArea=focusArea===el.dataset.area?null:el.dataset.area;selected=null}
+  else if(a==='logday'){const g=S.goals.find(x=>x.id===id),d=el.dataset.day;g.log=g.log.includes(d)?g.log.filter(x=>x!==d):[...g.log,d];if(g.log.includes(d))pulse=id;save()}
+  else if(a==='log')return toggleLog(id);
+  else if(a==='del'){S.goals=S.goals.filter(g=>g.id!==id);selected=null;save()}
+  else if(a==='toggleAdd')showAdd=!showAdd;
+  else if(a==='addGoal'){const n=document.getElementById('gName').value.trim();if(!n){document.getElementById('gName').focus();return}
+    const nid='g'+Date.now();pulse=nid;selected=nid;S.goals.push({id:nid,area:gArea.value,name:n,target:+gTarget.value,effort:gEffort.value,log:[]});showAdd=false;save()}
+  else if(a==='energy'){S.checkins[today()]=+el.dataset.v;save()}
+  else if(a==='reveal')revealed=true;
+  else if(a==='lmode'){lmode=el.dataset.m;if(lmode==='quiz'&&(!quiz||quiz.i>=quiz.qs.length||quiz.lang!==S.lang)){newQuiz();quiz.lang=S.lang}render();return autoPlay()}
+  else if(a==='speak')return speak(el.dataset.say,el.dataset.slow);
+  else if(a==='finishLesson'){const i=+el.dataset.i;if(lessonToday()){toast('You’ve already done today’s lesson. The next one unlocks tomorrow.');render();return}buzz(20);LS().done[i]=today();lessonFin=i;quiz=null;
+    const sg=S.goals.find(x=>LANGRX.test(x.name));if(sg&&!sg.log.includes(today()))sg.log.push(today());save();toast(TOPICS[i].t+' complete ✦ +1 point')}
+  else if(a==='replayToday'){lessonFin=null;viewIdx=null}
+  else if(a==='backToday'){viewIdx=null;lessonFin=null;lmode='lesson'}
+  else if(a==='openLesson'){viewIdx=+el.dataset.i;lessonFin=null;lmode='lesson';scrollTo(0,0)}
+  else if(a==='histQuiz'){newQuiz(+el.dataset.i);quiz.lang=S.lang;lmode='quiz';render();return autoPlay()}
+  else if(a==='setLang'){setLang(el.dataset.l);lmode='lesson'}
+  else if(a==='startQuiz'){newQuiz();quiz.lang=S.lang;render();return autoPlay()}
+  else if(a==='answer'){const q=quiz.qs[quiz.i];if(quiz.pick!==null)return;quiz.pick=q.opts[+el.dataset.k];const ms=LS().miss;
+    if(quiz.pick===q.ans){quiz.score++;if(ms[q.p.k])ms[q.p.k]--}else{quiz.wrong.push(q);ms[q.p.k]=(ms[q.p.k]||0)+1}save()}
+  else if(a==='nextQ'){quiz.i++;quiz.pick=null;render();return autoPlay()}
+  else if(a==='mmode')mmode=el.dataset.m;
+  else if(a==='rmo')rmo=Math.max(0,Math.min(11,rmo+(+el.dataset.d)));
+  else if(a==='rmode'){rmode=el.dataset.m}
+  else if(a==='cmo'){cmo=Math.max(0,cmo+(+el.dataset.d));selDay=null}
+  else if(a==='day')selDay=el.dataset.day;
+  else if(a==='ptype'){ptype=el.dataset.t;poff=0;if(ptype==='year')pcmp='prev'}
+  else if(a==='poff')poff=Math.max(0,poff+(+el.dataset.d));
+  else if(a==='delTx'){S.tx=S.tx.filter(t=>t.id!==id);save()}
+  else if(a==='addTx'){const v=parseFloat(mAmt.value);if(!(v>0)){mAmt.focus();return}
+    const ty=mType.value,dt=mDate.value||today();
+    S.tx.push({id:'t'+Date.now(),type:ty,cat:ty==='in'?'Income':mCat.value,amt:Math.round(v*100)/100,date:dt,note:mNote.value.trim().slice(0,40)});
+    if(ty==='out'&&dt===today()){const sg=S.goals.find(x=>/spend/i.test(x.name));if(sg&&!sg.log.includes(dt))sg.log.push(dt)}save()}
+  else if(a==='grade')return grade(id,el.dataset.g==='1');
+  else if(a==='toggleCard')showCardAdd=!showCardAdd;
+  else if(a==='addCard'){const q=cQ.value.trim(),an=cA.value.trim();if(!q||!an){(q?cA:cQ).focus();return}
+    S.cards.push({id:'c'+Date.now(),q,a:an,box:1,due:today()});showCardAdd=false;save()}
+  else if(a==='rename'){S.season.name=sName.value.trim()||S.season.name;save()}
+  else if(a==='redo'){ob=newOb();S.onboarded=false;save()}
+  else if(a==='afMic')return afMic();
+  else if(a==='afHear')return afHear();
+  else if(a==='afType'){af.type=!af.type;renderGate();return}
+  else if(a==='afTypeGo')return afTypeGo();
+  else if(a==='afOpen')return afFinish();
+  else if(a==='afAgain'){S.affirm=null;af=null;save()}
+  else if(a==='editB')editB=!editB;
+  else if(a==='saveB'){const B=BUD();Object.keys(B).forEach(c=>{const v=parseFloat(document.getElementById('bd_'+c).value);B[c]=v>=0?v:0});editB=false;save()}
+  else if(a==='obBack'){ob.err='';ob.step--}
+  else if(a==='obNext'){
+    if(ob.step===1&&!Object.values(ob.sel).some(Boolean))ob.err='Pick at least one goal to start.';
+    else if(ob.step===2&&!(+ob.income>0))ob.err='Enter your monthly income so we can suggest budgets.';
+    else{ob.err='';if(ob.step===2)ob.bud=suggestBud();ob.step++}}
+  else if(a==='obFinish'){
+    const gs=[];Object.entries(SUG).forEach(([k,l])=>l.forEach((s,i)=>{if(ob.sel[k+'|'+i])gs.push({id:'g'+Date.now()+'_'+gs.length,area:k,name:s[0],target:s[1],effort:s[2],log:[]})}));
+    S.goals=gs;S.season={name:ob.name.trim()||'My first season',start:today()};S.budgets=ob.bud;S.tx=[];S.checkins={};S.lang=ob.lang||'es';S.L={};S.quizLog=[];S.cards=[];const affT=S.affLog&&S.affLog[today()];S.affLog={};if(affT)S.affLog[today()]=1;lessonFin=null;viewIdx=null;
+    const I=+ob.income;if(I>0){const d=new Date();S.tx.push({id:'in'+Date.now(),type:'in',cat:'Income',amt:I,date:d.getFullYear()+'-'+pad(d.getMonth()+1)+'-01',note:'Monthly income'})}
+    S.onboarded=true;tab='sky';selected=null;focusArea=null;intro=true;tabAnim=true;quiz=null;save();toast('Your constellation is ready ✦')}
+  render();
+}
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.ob&&ob)ob[t.dataset.ob]=t.value;
+  if(t.dataset.obb&&ob&&ob.bud)ob.bud[t.dataset.obb]=Math.max(0,parseFloat(t.value)||0)});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.sel){ob.sel[t.dataset.sel]=t.checked;updPrev(t.dataset.sel)}
+  else if(t.id==='vSel'){S.voices[S.lang]=t.value==='auto'?null:t.value;save();speak(lessonOf(0).p[0].tx)}
+  else if(t.id==='langSel'){setLang(t.value);render()}
+  else if(t.id==='goalSel'){S.dailyGoal=+t.value;save();render();toast('Daily goal set to '+t.value+' points')}
+  else if(t.id==='cmpSel'){pcmp=t.value;render()}});
+document.addEventListener('pointermove',e=>{const sk=e.target.closest&&e.target.closest('.sky');if(!sk)return;const r=sk.getBoundingClientRect();
+  sk.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));sk.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3))});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(el&&!el.disabled)act(el)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.star,.alab')){e.preventDefault();act(e.target)}});
+document.getElementById('themeBtn').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark'};
+try{speechSynthesis.onvoiceschanged=()=>{if(tab==='learn'&&lmode==='lesson'&&S.onboarded&&!needAffirm())render()}}catch(e){}
+let rw=0;const ro=new ResizeObserver(es=>{const w=Math.round(es[0].contentRect.width);if(w!==rw){rw=w;drawCharts()}});ro.observe(document.getElementById('view'));
+/* Swipe left or right on the calendar or period header to move through time. */
+let sx=null,sy=null,sel=null;
+document.addEventListener('touchstart',e=>{const t=e.target.closest('[data-swipe]');if(!t){sel=null;return}sel=t.dataset.swipe;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{if(!sel)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy,k=sel;sel=null;
+  if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx)*.7)return;const d=dx>0?1:-1;
+  if(k==='cmo'){if(cmo+d<0)return;cmo+=d;selDay=null}else{if(poff+d<0)return;poff+=d}buzz(8);tabAnim=true;render()},{passive:true});
+/* A new day brings new affirmations, even if the page stayed open overnight. */
+setInterval(()=>{if(S&&S.onboarded&&lastDay&&lastDay!==today()&&needAffirm()){af=null;render()}},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S&&S.onboarded&&lastDay&&lastDay!==today()){af=null;render()}});
+load();ob=newOb();render();afCaps();
+</script>
+<script>
+/* Offline support for the installed app. */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+</script>
+</body>
+</html>
