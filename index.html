@@ -196,6 +196,37 @@ th{color:var(--muted);font-weight:500}
 .qdots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--accent)}
 .qdots i.on{background:var(--accent)}
 #obPreview .ov{z-index:2}
+[hidden]{display:none!important}
+.card.warn{border-color:#d4564e}
+details.more>summary{font-weight:500;color:var(--text)}
+details.more .sub2{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.chip2{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:500 14px Figtree,sans-serif;padding:8px 12px;border-radius:20px;cursor:pointer;min-height:40px}
+.chip2[aria-pressed="true"]{border-color:var(--gold);background:var(--soft);box-shadow:inset 0 0 0 1px var(--gold)}
+.rq{display:block;font-weight:600;margin:14px 0 6px}
+.lastplan{background:var(--soft);border-radius:10px;padding:10px 12px;margin:12px 0 0}
+.pastr summary{font-weight:500}
+.seasonend{border-color:var(--gold)}
+.todaysky{position:relative}.todaysky .hud{display:block;right:0;padding:12px 16px}.todaysky .hrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}.todaysky .skybox{aspect-ratio:600/300}.todaysky .zsvg{position:absolute;inset:-12% 0 auto;height:auto}
+.skyopen{position:absolute;inset:0;background:none;border:0;cursor:pointer;border-radius:20px}
+.skyopen:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.st3 i{font-style:normal;font-size:22px;color:rgba(160,170,220,.35);letter-spacing:1px}.st3 i.on{color:var(--gold)}
+.todaysky .st3 i.on{color:#f0dfa4}
+.ck{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.checklist .ck:first-of-type{border-top:0}
+.cki{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;font-size:14px;font-weight:700;color:var(--accentText)}
+.ck.ok .cki{background:var(--accent);border-color:var(--accent)}
+.ck.ok>.grow>strong{color:var(--muted)}
+.ckx{margin:-4px 0 8px 38px}
+.ckx .row{padding:9px 0}
+.rbtn{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.fchoose{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0 10px}
+.focus{text-align:center}
+.ftimer{position:relative;width:min(220px,60vw);margin:12px auto}
+.ftimer svg{display:block;width:100%}
+.ftime{position:absolute;inset:0;display:grid;place-items:center;font:700 44px Fraunces,Georgia,serif;font-variant-numeric:tabular-nums}
+@media (max-width:420px){.ckx{margin-left:0}.ck .btn{padding:8px 10px}}
+textarea{font:400 15px Figtree,sans-serif;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);resize:vertical}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 .gate{text-align:center;min-height:440px;display:flex}
 .gate .gbg{position:absolute;inset:0;pointer-events:none}
@@ -234,7 +265,7 @@ th{color:var(--muted);font-weight:500}
 <div class="wrap">
   <header>
     <div class="logo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 22l7-11 8 6 7-12" stroke-opacity=".6"/><circle cx="5" cy="22" r="2.4" fill="currentColor"/><circle cx="12" cy="11" r="2" fill="currentColor"/><circle cx="20" cy="17" r="2.8" fill="currentColor"/><circle cx="27" cy="5" r="2" fill="currentColor"/></svg><div><h1>Constellation</h1><div class="sub" id="seasonLine"></div></div></div>
-    <button class="btn iconbtn" id="themeBtn" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg></button>
+    <div style="display:flex;gap:8px"><button class="btn iconbtn" id="setBtn" data-act="tab" data-t="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="btn iconbtn" id="themeBtn" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg></button></div>
   </header>
   <nav role="tablist" id="tabs"></nav>
   <main id="view"></main>
@@ -254,7 +285,7 @@ const addD=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return fmt(d)};
 const shortDate=s=>D(s).toLocaleDateString('en-CA',{month:'short',day:'numeric'});
 const longDate=s=>D(s).toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S=null,tab='sky',selected=null,showAdd=false,showCardAdd=false,revealed=false,saveOK=true,VER=0;
+let S=null,tab='today',selected=null,showAdd=false,showCardAdd=false,revealed=false,saveOK=true,VER=0;
 
 /* ---------- Languages ---------- */
 const TOPICS=[
@@ -384,6 +415,9 @@ const LANGS={
   'Yisikhathi sini?|yi-si-KHA-thi SI-ni;Kuyihora lesithathu|ku-yi-HO-ra le-si-THA-thu;Kunye, kubili, kuthathu|KU-nye, ku-BI-li, ku-THA-thu;Namuhla uMsombuluko|na-MU-hla u-m-so-mbu-LU-ko',
   'Ninalo usayizi omunye?|ni-NA-lo u-sa-YI-zi o-MU-nye;Ngiyabuka nje|ngi-ya-BU-ka nje;Ngingakhokha ngekhadi?|ngi-nga-KHO-kha nge-KHA-di;Kuyabiza kakhulu|ku-ya-BI-za ka-KHU-lu',
   'Ngiyabonga kakhulu|ngi-ya-BO-nga ka-KHU-lu;Wamukelekile|wa-mu-ke-le-KI-le;Uxolo|u-XO-lo;Ngicela uphinde|ngi-CE-la u-PHI-nde']}};
+/* Lessons 9–16 for every language. */
+const MORE={"topics": [{"t": "Family", "en": ["This is my family", "I have a brother and a sister", "My mother is a teacher", "Do you have children?"]}, {"t": "Food and drink", "en": ["I’m vegetarian", "A glass of water, please", "What do you recommend?", "I’m full"]}, {"t": "At work", "en": ["I work in an office", "I have a meeting", "I’m busy today", "Can you help me?"]}, {"t": "Weather", "en": ["It’s hot today", "It’s raining", "It’s cold", "What a beautiful day!"]}, {"t": "At the doctor", "en": ["I feel sick", "My head hurts", "I need a doctor", "Where is the pharmacy?"]}, {"t": "At the hotel", "en": ["I have a reservation", "A room for two nights", "What time is breakfast?", "The key, please"]}, {"t": "Free time", "en": ["I like reading", "Do you play sports?", "I’m going to the cinema", "Let’s go for a walk"]}, {"t": "Small talk", "en": ["Where are you from?", "I’m from Canada", "I speak a little", "What’s your name?"]}], "langs": {"es": {"tips": ["“Tienes” is the friendly you; “tiene” is polite.", "Women say “vegetariana” and “llena”.", "Women say “ocupada”.", "Weather uses “hace” (it makes): hace calor, hace frío.", "“Me duele” means “it hurts me”; the body part follows.", "“Habitación” is a room; “la llave” is the key.", "“Me gusta” literally means “it pleases me”.", "“¿Cómo te llamas?” literally asks “what do you call yourself?”"], "p": ["Esta es mi familia|EHS-tah ehs mee fah-MEE-lyah;Tengo un hermano y una hermana|TEHN-goh oon ehr-MAH-noh ee OO-nah ehr-MAH-nah;Mi madre es profesora|mee MAH-dreh ehs proh-feh-SOH-rah;¿Tienes hijos?|TYEH-nehs EE-hohs", "Soy vegetariano|soy beh-heh-tah-RYAH-noh;Un vaso de agua, por favor|oon BAH-soh deh AH-gwah por fah-VOR;¿Qué me recomienda?|keh meh reh-koh-MYEHN-dah;Estoy lleno|ehs-TOY YEH-noh", "Trabajo en una oficina|trah-BAH-hoh ehn OO-nah oh-fee-SEE-nah;Tengo una reunión|TEHN-goh OO-nah reh-oo-NYOHN;Estoy ocupado hoy|ehs-TOY oh-koo-PAH-doh oy;¿Puede ayudarme?|PWEH-deh ah-yoo-DAR-meh", "Hace calor hoy|AH-seh kah-LOR oy;Está lloviendo|ehs-TAH yoh-BYEHN-doh;Hace frío|AH-seh FREE-oh;¡Qué día tan bonito!|keh DEE-ah tahn boh-NEE-toh", "Me siento mal|meh SYEHN-toh mahl;Me duele la cabeza|meh DWEH-leh lah kah-BEH-sah;Necesito un médico|neh-seh-SEE-toh oon MEH-dee-koh;¿Dónde está la farmacia?|DOHN-deh ehs-TAH lah far-MAH-syah", "Tengo una reserva|TEHN-goh OO-nah reh-SEHR-bah;Una habitación para dos noches|OO-nah ah-bee-tah-SYOHN PAH-rah dohs NOH-chehs;¿A qué hora es el desayuno?|ah keh OH-rah ehs ehl deh-sah-YOO-noh;La llave, por favor|lah YAH-beh por fah-VOR", "Me gusta leer|meh GOOS-tah leh-EHR;¿Practicas algún deporte?|prahk-TEE-kahs ahl-GOON deh-POR-teh;Voy al cine|boy ahl SEE-neh;Vamos a dar un paseo|BAH-mohs ah dar oon pah-SEH-oh", "¿De dónde eres?|deh DOHN-deh EH-rehs;Soy de Canadá|soy deh kah-nah-DAH;Hablo un poco|AH-bloh oon POH-koh;¿Cómo te llamas?|KOH-moh teh YAH-mahs"]}, "fr": {"tips": ["“Voici” points something out: here is.", "Women say “végétarienne”. “J’ai bien mangé” is the polite way to say you’re full.", "Women say “occupée”.", "Weather uses “il fait”: il fait chaud, il fait froid.", "“J’ai mal à” plus a body part says where it hurts.", "“Une chambre” is a room in a hotel or a home.", "“J’aime” plus a verb says what you like doing.", "Use “vous” with strangers and “tu” with friends."], "p": ["Voici ma famille|vwah-SEE mah fah-MEE;J’ai un frère et une sœur|zhay uhn FRAIR ay ewn SUR;Ma mère est professeure|mah MAIR ay proh-feh-SUR;Vous avez des enfants ?|voo zah-VAY day zahn-FAHN", "Je suis végétarien|zhuh swee vay-zhay-tah-RYAN;Un verre d’eau, s’il vous plaît|uhn VAIR doh seel voo PLAY;Qu’est-ce que vous me conseillez ?|KESS-kuh voo muh kohn-say-YAY;J’ai bien mangé|zhay byan mahn-ZHAY", "Je travaille dans un bureau|zhuh trah-VYE dahn zuhn bew-ROH;J’ai une réunion|zhay ewn ray-ew-NYOHN;Je suis occupé aujourd’hui|zhuh swee zoh-kew-PAY oh-zhoor-DWEE;Vous pouvez m’aider ?|voo poo-VAY may-DAY", "Il fait chaud aujourd’hui|eel fay SHOH oh-zhoor-DWEE;Il pleut|eel PLUH;Il fait froid|eel fay FRWAH;Quelle belle journée !|kel bel zhoor-NAY", "Je me sens mal|zhuh muh sahn MAL;J’ai mal à la tête|zhay mal ah lah TET;J’ai besoin d’un médecin|zhay buh-ZWAN duhn mayd-SAN;Où est la pharmacie ?|oo ay lah far-mah-SEE", "J’ai une réservation|zhay ewn ray-zair-vah-SYOHN;Une chambre pour deux nuits|ewn SHAHM-bruh poor duh NWEE;Le petit-déjeuner est à quelle heure ?|luh puh-TEE day-zhuh-NAY ay tah kel UR;La clé, s’il vous plaît|lah KLAY seel voo PLAY", "J’aime lire|zhem LEER;Vous faites du sport ?|voo FET dew SPOR;Je vais au cinéma|zhuh vay oh see-nay-MAH;Allons nous promener|ah-LOHN noo prohm-NAY", "Vous venez d’où ?|voo vuh-NAY DOO;Je viens du Canada|zhuh vyan dew kah-nah-DAH;Je parle un peu|zhuh parl uhn PUH;Comment vous appelez-vous ?|koh-MAHN voo zah-PLAY VOO"]}, "de": {"tips": ["A female teacher is “Lehrerin”, a male one “Lehrer”.", "Women say “Vegetarierin”. “Satt” means full.", "“Sie” with a capital S is the polite you.", "Weather starts with “es”: es regnet, es ist kalt.", "“Mir ist schlecht” literally means “to me it is bad”.", "“Zimmer” is a room; “Schlüssel” is a key.", "Add “gern” after a verb to say you like doing it.", "Use “Sie” with strangers and “du” with friends."], "p": ["Das ist meine Familie|das ist MY-nuh fah-MEE-lee-uh;Ich habe einen Bruder und eine Schwester|ikh HAH-buh EYE-nen BROO-der oont EYE-nuh SHVES-ter;Meine Mutter ist Lehrerin|MY-nuh MOO-ter ist LAIR-uh-rin;Haben Sie Kinder?|HAH-ben zee KIN-der", "Ich bin Vegetarier|ikh bin veh-geh-TAH-ree-er;Ein Glas Wasser, bitte|ine glahs VAS-er BIT-uh;Was empfehlen Sie?|vas emp-FAY-len zee;Ich bin satt|ikh bin ZAHT", "Ich arbeite in einem Büro|ikh AR-by-tuh in EYE-nem bew-ROH;Ich habe ein Meeting|ikh HAH-buh ine MEE-ting;Ich bin heute beschäftigt|ikh bin HOY-tuh buh-SHEF-tikht;Können Sie mir helfen?|KURN-en zee meer HEL-fen", "Heute ist es heiß|HOY-tuh ist es HICE;Es regnet|es RAYG-net;Es ist kalt|es ist KALT;Was für ein schöner Tag!|vas fewr ine SHUR-ner TAHK", "Mir ist schlecht|meer ist SHLEKHT;Ich habe Kopfschmerzen|ikh HAH-buh KOPF-shmer-tsen;Ich brauche einen Arzt|ikh BROW-khuh EYE-nen ARTST;Wo ist die Apotheke?|voh ist dee ah-poh-TAY-kuh", "Ich habe eine Reservierung|ikh HAH-buh EYE-nuh reh-zer-VEE-roong;Ein Zimmer für zwei Nächte|ine TSIM-er fewr tsvy NEKH-tuh;Wann gibt es Frühstück?|van geept es FREW-shtewk;Den Schlüssel, bitte|dain SHLEW-sel BIT-uh", "Ich lese gern|ikh LAY-zuh GAIRN;Treiben Sie Sport?|TRY-ben zee SHPORT;Ich gehe ins Kino|ikh GAY-uh ins KEE-noh;Lass uns spazieren gehen|lahs oons shpah-TSEE-ren GAY-en", "Woher kommen Sie?|voh-HAIR KOM-en zee;Ich komme aus Kanada|ikh KOM-uh ows KAH-nah-dah;Ich spreche ein bisschen Deutsch|ikh SHPREKH-uh ine BIS-khen DOYTCH;Wie heißen Sie?|vee HY-sen zee"]}, "it": {"tips": ["“Hai” is the friendly you; “ha” is polite.", "Women say “vegetariana” and “piena”.", "Women say “occupata”.", "Weather uses “fa”: fa caldo, fa freddo.", "“Ho mal di” plus a body part says what hurts.", "“Camera” means room, not camera.", "“Mi piace” literally means “it pleases me”.", "“Come ti chiami?” literally asks “how do you call yourself?”"], "p": ["Questa è la mia famiglia|KWEH-stah eh lah MEE-ah fah-MEE-lyah;Ho un fratello e una sorella|oh oon frah-TEL-loh eh OO-nah soh-REL-lah;Mia madre è insegnante|MEE-ah MAH-dreh eh een-seh-NYAHN-teh;Hai figli?|eye FEE-lyee", "Sono vegetariano|SOH-noh veh-jeh-tah-RYAH-noh;Un bicchiere d’acqua, per favore|oon beek-KYEH-reh DAHK-kwah pehr fah-VOH-reh;Cosa mi consiglia?|KOH-zah mee kohn-SEE-lyah;Sono pieno|SOH-noh PYEH-noh", "Lavoro in ufficio|lah-VOH-roh een oof-FEE-choh;Ho una riunione|oh OO-nah ryoo-NYOH-neh;Oggi sono occupato|OHJ-jee SOH-noh ohk-koo-PAH-toh;Mi può aiutare?|mee pwoh ah-yoo-TAH-reh", "Oggi fa caldo|OHJ-jee fah KAHL-doh;Piove|PYOH-veh;Fa freddo|fah FRED-doh;Che bella giornata!|keh BEL-lah jor-NAH-tah", "Mi sento male|mee SEN-toh MAH-leh;Ho mal di testa|oh mahl dee TES-tah;Ho bisogno di un medico|oh bee-ZOH-nyoh dee oon MEH-dee-koh;Dov’è la farmacia?|doh-VEH lah far-mah-CHEE-ah", "Ho una prenotazione|oh OO-nah preh-noh-tah-TSYOH-neh;Una camera per due notti|OO-nah KAH-meh-rah pehr DOO-eh NOHT-tee;A che ora è la colazione?|ah keh OH-rah eh lah koh-lah-TSYOH-neh;La chiave, per favore|lah KYAH-veh pehr fah-VOH-reh", "Mi piace leggere|mee PYAH-cheh LEJ-jeh-reh;Fai sport?|fy SPORT;Vado al cinema|VAH-doh ahl CHEE-neh-mah;Facciamo una passeggiata|fahch-CHAH-moh OO-nah pahs-sej-JAH-tah", "Di dove sei?|dee DOH-veh SAY;Vengo dal Canada|VEN-goh dahl KAH-nah-dah;Parlo un po’|PAR-loh oon POH;Come ti chiami?|KOH-meh tee KYAH-mee"]}, "pt": {"tips": ["“Irmão” is brother and “irmã” is sister.", "Women say “vegetariana” and “satisfeita”.", "Women say “ocupada”.", "Weather often uses “está”: está calor, está frio.", "“Estou com dor de” plus a body part says what hurts.", "“Quarto” is a room; it also means a quarter.", "“Gostar de” means to like: gosto de ler.", "“Qual é o seu nome?” is a friendly way to ask someone’s name."], "p": ["Esta é minha família|EHS-tah eh MEE-nyah fah-MEE-lyah;Tenho um irmão e uma irmã|TEH-nyoo oong eer-MOWN ee OO-mah eer-MAH;Minha mãe é professora|MEE-nyah MYN eh proh-feh-SOH-rah;Você tem filhos?|voh-SEH teyn FEE-lyoos", "Sou vegetariano|soh veh-zheh-tah-ree-AH-noo;Um copo de água, por favor|oong KOH-poo jee AH-gwah poor fah-VOHR;O que você recomenda?|oo kee voh-SEH heh-koh-MEHN-dah;Estou satisfeito|ehs-TOH sah-chees-FAY-too", "Trabalho num escritório|trah-BAH-lyoo noong ehs-kree-TOH-ryoo;Tenho uma reunião|TEH-nyoo OO-mah heh-oo-nee-OWN;Estou ocupado hoje|ehs-TOH oh-koo-PAH-doo OH-zhee;Você pode me ajudar?|voh-SEH POH-jee mee ah-zhoo-DAHR", "Está calor hoje|ehs-TAH kah-LOHR OH-zhee;Está chovendo|ehs-TAH shoh-VEHN-doo;Está frio|ehs-TAH FREE-oo;Que dia lindo!|kee JEE-ah LEEN-doo", "Estou me sentindo mal|ehs-TOH mee sehn-CHEEN-doo MAOW;Estou com dor de cabeça|ehs-TOH kohn DOHR jee kah-BEH-sah;Preciso de um médico|preh-SEE-zoo jee oong MEH-jee-koo;Onde fica a farmácia?|OHN-jee FEE-kah ah far-MAH-syah", "Tenho uma reserva|TEH-nyoo OO-mah heh-ZEHR-vah;Um quarto para duas noites|oong KWAHR-too PAH-rah DOO-ahs NOY-chees;A que horas é o café da manhã?|ah kee OH-rahs eh oo kah-FEH dah mah-NYAH;A chave, por favor|ah SHAH-vee poor fah-VOHR", "Gosto de ler|GOHS-too jee LEHR;Você pratica algum esporte?|voh-SEH prah-CHEE-kah ahl-GOONG ehs-POHR-chee;Vou ao cinema|voh ow see-NEH-mah;Vamos dar uma volta|VAH-moos dahr OO-mah VOHL-tah", "De onde você é?|jee OHN-jee voh-SEH eh;Sou do Canadá|soh doo kah-nah-DAH;Falo um pouco|FAH-loo oong POH-koo;Qual é o seu nome?|kwaow eh oo SEH-oo NOH-mee"]}, "hi": {"tips": ["“Bhai” is brother and “behan” is sister.", "“Pet bhar gaya” literally means “my stomach is filled”.", "Women say “kaam karti hoon”.", "“Garmi” is heat and “thand” is cold.", "“Tabiyat” means your health or how you feel.", "“Kamra” is a room and “chaabi” is a key.", "Women say “jaa rahi hoon” and “bolti hoon”.", "“Aapka naam kya hai?” is the polite way to ask a name."], "p": ["यह मेरा परिवार है|yeh me-RAA pa-ri-VAAR hai;मेरा एक भाई और एक बहन है|me-RAA ek BHAA-ee aur ek BA-han hai;मेरी माँ शिक्षिका हैं|me-REE maan SHIK-shi-kaa hain;क्या आपके बच्चे हैं?|kyaa AAP-ke BACH-che hain", "मैं शाकाहारी हूँ|main SHAA-kaa-haa-ree hoon;एक गिलास पानी दीजिए|ek gi-LAAS PAA-nee DEE-ji-ye;आप क्या सुझाएँगे?|aap kyaa su-JHAA-en-ge;मेरा पेट भर गया|me-RAA pet bhar ga-YAA", "मैं दफ़्तर में काम करता हूँ|main DAF-tar mein kaam KAR-taa hoon;मेरी एक मीटिंग है|me-REE ek MEE-ting hai;मैं आज व्यस्त हूँ|main aaj VYAST hoon;क्या आप मेरी मदद कर सकते हैं?|kyaa aap me-REE MA-dad kar SAK-te hain", "आज बहुत गर्मी है|aaj ba-HUT gar-MEE hai;बारिश हो रही है|BAA-rish ho ra-HEE hai;ठंड है|THAND hai;कितना सुंदर दिन है!|KIT-naa SUN-dar din hai", "मेरी तबीयत ठीक नहीं है|me-REE ta-BEE-yat theek na-HEEN hai;मेरे सिर में दर्द है|me-RE sir mein dard hai;मुझे डॉक्टर चाहिए|mu-JHE DAAK-tar CHAA-hi-ye;दवाखाना कहाँ है?|da-VAA-khaa-naa ka-HAAN hai", "मेरी बुकिंग है|me-REE BU-king hai;दो रातों के लिए एक कमरा|do RAA-ton ke li-YE ek KAM-raa;नाश्ता कितने बजे है?|NAASH-taa KIT-ne BA-je hai;चाबी दीजिए|CHAA-bee DEE-ji-ye", "मुझे पढ़ना पसंद है|mu-JHE PADH-naa pa-SAND hai;क्या आप खेल खेलते हैं?|kyaa aap khel KHEL-te hain;मैं सिनेमा जा रहा हूँ|main SI-ne-maa jaa ra-HAA hoon;चलो, टहलने चलें|CHA-lo, ta-HAL-ne cha-LEN", "आप कहाँ से हैं?|aap ka-HAAN se hain;मैं कनाडा से हूँ|main ka-NAA-daa se hoon;मैं थोड़ी हिंदी बोलता हूँ|main THO-ree HIN-dee BOL-taa hoon;आपका नाम क्या है?|AAP-kaa naam kyaa hai"]}, "ur": {"tips": ["“Khandan” is family; “ammi” is a warm word for mother.", "“Sabzi khor” literally means “vegetable eater”.", "Women say “kaam karti hoon”. “Masroof” means busy.", "“Garmi” is heat and “sardi” is cold.", "“Tabiyat” means your health or how you feel.", "“Kamra” is a room and “chaabi” is a key.", "Women say “jaa rahi hoon” and “bolti hoon”.", "“Aap ka naam kya hai?” is the polite way to ask a name."], "p": ["یہ میرا خاندان ہے|yeh me-RAA khaan-DAAN hai;میرا ایک بھائی اور ایک بہن ہے|me-RAA ek BHAA-ee aur ek BA-han hai;میری امی استانی ہیں|me-REE AM-mee us-TAA-nee hain;کیا آپ کے بچے ہیں؟|kyaa AAP ke BACH-che hain", "میں سبزی خور ہوں|main SAB-zee khor hoon;ایک گلاس پانی دیجیے|ek gi-LAAS PAA-nee DEE-ji-ye;آپ کیا مشورہ دیں گے؟|aap kyaa MASH-va-raa DEN ge;میرا پیٹ بھر گیا|me-RAA pet bhar ga-YAA", "میں دفتر میں کام کرتا ہوں|main DAF-tar mein kaam KAR-taa hoon;میری ایک میٹنگ ہے|me-REE ek MEE-ting hai;میں آج مصروف ہوں|main aaj mas-ROOF hoon;کیا آپ میری مدد کر سکتے ہیں؟|kyaa aap me-REE MA-dad kar SAK-te hain", "آج بہت گرمی ہے|aaj ba-HUT gar-MEE hai;بارش ہو رہی ہے|BAA-rish ho ra-HEE hai;سردی ہے|sar-DEE hai;کتنا خوبصورت دن ہے!|KIT-naa khoob-SOO-rat din hai", "میری طبیعت ٹھیک نہیں ہے|me-REE ta-BEE-yat theek na-HEEN hai;میرے سر میں درد ہے|me-RE sar mein dard hai;مجھے ڈاکٹر چاہیے|mu-JHE DAAK-tar CHAA-hi-ye;دواخانہ کہاں ہے؟|da-VAA-khaa-naa ka-HAAN hai", "میری بکنگ ہے|me-REE BU-king hai;دو راتوں کے لیے ایک کمرہ|do RAA-ton ke li-YE ek KAM-raa;ناشتہ کتنے بجے ہے؟|NAASH-taa KIT-ne BA-je hai;چابی دیجیے|CHAA-bee DEE-ji-ye", "مجھے پڑھنا پسند ہے|mu-JHE PARH-naa pa-SAND hai;کیا آپ کھیل کھیلتے ہیں؟|kyaa aap khel KHEL-te hain;میں سینما جا رہا ہوں|main SI-ne-maa jaa ra-HAA hoon;چلیں، سیر کو چلتے ہیں|cha-LEN, sair ko CHAL-te hain", "آپ کہاں سے ہیں؟|aap ka-HAAN se hain;میں کینیڈا سے ہوں|main KAI-ne-daa se hoon;میں تھوڑی اردو بولتا ہوں|main THO-ree UR-doo BOL-taa hoon;آپ کا نام کیا ہے؟|aap kaa naam kyaa hai"]}, "ar": {"tips": ["“Akh” is brother and “ukht” is sister.", "Women say “nabatiyya” for vegetarian.", "Women say “mashghoola” for busy.", "“Al-jaw” means the weather.", "“Yuʾlimuni” means “it hurts me”; the body part comes first.", "“Ghurfa” is a room and “miftah” is a key.", "“Uhibbu” means I love or I like.", "To a woman, say “anti” and “ismuki”."], "p": ["هذه عائلتي|haa-DHi-hi ʿaa-ʾi-la-TEE;لي أخ وأخت|lee akh wa ukht;أمي معلمة|UM-mee mu-ʿal-li-MA;هل لديك أطفال؟|hal la-DAY-ka at-FAAL", "أنا نباتي|A-na na-baa-TEE;كوب ماء من فضلك|koob MAAʾ min FAD-lak;بماذا تنصحني؟|bi-MAA-dhaa tan-SA-hu-nee;شبعت|sha-BIʿ-tu", "أعمل في مكتب|Aʿ-ma-lu fee MAK-tab;عندي اجتماع|ʿIN-dee ij-ti-MAAʿ;أنا مشغول اليوم|A-na mash-GHOOL al-YOWM;هل يمكنك مساعدتي؟|hal yum-KI-nu-ka mu-SAA-ʿa-da-tee", "الجو حار اليوم|al-JAW-wu HAARR al-YOWM;إنها تمطر|IN-na-haa TUM-tir;الجو بارد|al-JAW-wu BAA-rid;يا له من يوم جميل!|yaa la-HU min yowm ja-MEEL", "أشعر بتعب|ASH-ʿu-ru bi-TA-ʿab;رأسي يؤلمني|RAʾ-see yuʾ-LI-mu-nee;أحتاج إلى طبيب|AH-taa-ju i-LA ta-BEEB;أين الصيدلية؟|AY-na as-say-da-LEE-ya", "عندي حجز|ʿIN-dee HAJZ;غرفة لليلتين|GHUR-fa li-lay-la-TAYN;متى الفطور؟|MA-taa al-fu-TOOR;المفتاح من فضلك|al-mif-TAAH min FAD-lak", "أحب القراءة|u-HIB-bu al-qi-RAA-ʾa;هل تمارس الرياضة؟|hal tu-MAA-ri-su ar-ri-YAA-da;سأذهب إلى السينما|sa-ADH-ha-bu i-LA as-SEE-na-maa;لنتمشَّ قليلاً|li-na-ta-MASH-sha qa-LEE-lan", "من أين أنت؟|min AY-na AN-ta;أنا من كندا|A-na min KA-na-daa;أتكلم قليلاً|a-ta-KAL-la-mu qa-LEE-lan;ما اسمك؟|maa IS-mu-ka"]}, "zh": {"tips": ["Chinese has separate words for older and younger siblings: gēge, jiějie.", "“Chī sù” literally means “eat plain”: vegetarian.", "“Hěn” (very) usually comes before adjectives like máng (busy).", "“Le” at the end often marks a change: xià yǔ le, it has started raining.", "“Téng” means it hurts: tóu téng, my head hurts.", "“Wǎn” counts nights when booking a stay.", "“Xǐhuan” means to like.", "“Nǐ jiào shénme míngzi?” literally asks “what name are you called?”"], "p": ["这是我的家人|zhè shì wǒ de jiārén;我有一个哥哥和一个姐姐|wǒ yǒu yí gè gēge hé yí gè jiějie;我妈妈是老师|wǒ māma shì lǎoshī;你有孩子吗？|nǐ yǒu háizi ma", "我吃素|wǒ chī sù;请给我一杯水|qǐng gěi wǒ yì bēi shuǐ;你推荐什么？|nǐ tuījiàn shénme;我吃饱了|wǒ chī bǎo le", "我在办公室工作|wǒ zài bàngōngshì gōngzuò;我有一个会|wǒ yǒu yí gè huì;我今天很忙|wǒ jīntiān hěn máng;你能帮我吗？|nǐ néng bāng wǒ ma", "今天很热|jīntiān hěn rè;下雨了|xià yǔ le;很冷|hěn lěng;今天天气真好！|jīntiān tiānqì zhēn hǎo", "我不舒服|wǒ bù shūfu;我头疼|wǒ tóu téng;我需要看医生|wǒ xūyào kàn yīshēng;药店在哪里？|yàodiàn zài nǎlǐ", "我有预订|wǒ yǒu yùdìng;一个房间，住两晚|yí gè fángjiān, zhù liǎng wǎn;早饭几点？|zǎofàn jǐ diǎn;请给我钥匙|qǐng gěi wǒ yàoshi", "我喜欢看书|wǒ xǐhuan kàn shū;你做运动吗？|nǐ zuò yùndòng ma;我去看电影|wǒ qù kàn diànyǐng;我们去散步吧|wǒmen qù sànbù ba", "你是哪里人？|nǐ shì nǎlǐ rén;我是加拿大人|wǒ shì Jiānádà rén;我会说一点儿|wǒ huì shuō yìdiǎnr;你叫什么名字？|nǐ jiào shénme míngzi"]}, "ja": {"tips": ["Your own family takes humble words (haha, mother); other people’s family takes polite ones (okāsan).", "“Onaka ippai” literally means “stomach full”.", "“-te imasu” describes something ongoing: hataraite imasu, I am working.", "“Ii tenki desu ne” is the classic small-talk opener.", "“Itai” means it hurts.", "“Haku” counts nights: ippaku, nihaku.", "“Suki desu” means I like it.", "People rarely say “anata” (you); use the person’s name instead."], "p": ["これは私の家族です|ko-re wa wa-ta-shi no ka-zo-ku de-su;兄と姉がいます|a-ni to a-ne ga i-ma-su;母は先生です|ha-ha wa sen-sei de-su;お子さんはいますか？|o-ko-san wa i-ma-su ka", "ベジタリアンです|be-ji-ta-ri-an de-su;お水を一杯ください|o-mi-zu o ip-pai ku-da-sai;おすすめは何ですか？|o-su-su-me wa nan de-su ka;お腹いっぱいです|o-na-ka ip-pai de-su", "会社で働いています|kai-sha de ha-ta-ra-i-te i-ma-su;会議があります|kai-gi ga a-ri-ma-su;今日は忙しいです|kyō wa i-so-ga-shii de-su;手伝ってもらえますか？|te-tsu-dat-te mo-ra-e-ma-su ka", "今日は暑いです|kyō wa a-tsu-i de-su;雨が降っています|a-me ga fut-te i-ma-su;寒いです|sa-mu-i de-su;いい天気ですね|ii ten-ki de-su ne", "気分が悪いです|ki-bun ga wa-ru-i de-su;頭が痛いです|a-ta-ma ga i-ta-i de-su;医者に診てもらいたいです|i-sha ni mi-te mo-ra-i-tai de-su;薬局はどこですか？|yak-kyo-ku wa do-ko de-su ka", "予約しています|yo-ya-ku shi-te i-ma-su;二泊でお願いします|ni-ha-ku de o-ne-gai shi-ma-su;朝食は何時ですか？|chō-sho-ku wa nan-ji de-su ka;鍵をお願いします|ka-gi o o-ne-gai shi-ma-su", "読書が好きです|do-ku-sho ga su-ki de-su;スポーツをしますか？|su-pō-tsu o shi-ma-su ka;映画館に行きます|ei-ga-kan ni i-ki-ma-su;散歩しましょう|san-po shi-ma-shō", "どちらから来ましたか？|do-chi-ra ka-ra ki-ma-shi-ta ka;カナダから来ました|ka-na-da ka-ra ki-ma-shi-ta;少し話せます|su-ko-shi ha-na-se-ma-su;お名前は何ですか？|o-na-ma-e wa nan de-su ka"]}, "ru": {"tips": ["“U menya yest” means “I have”, literally “by me there is”.", "Women say “vegetarianka” and “ya nayelas”.", "Women say “ya zanyata”.", "Weather words often end in -o: zharko, kholodno.", "“Bolit” means hurts: u menya bolit golova.", "In a hotel, a room is “nomer”.", "“Lyublyu” means both love and like.", "“Kak vas zovut?” literally asks “how do they call you?”"], "p": ["Это моя семья|E-ta ma-YA sim-YA;У меня есть брат и сестра|u mi-NYA yest BRAT i sis-TRA;Моя мама — учительница|ma-YA MA-ma u-CHI-tel-ni-tsa;У вас есть дети?|u VAS yest DYE-ti", "Я вегетарианец|ya vi-gi-ta-ri-A-nets;Стакан воды, пожалуйста|sta-KAN va-DY, pa-ZHAL-sta;Что вы посоветуете?|SHTO vy pa-sa-VYE-tu-ye-te;Я наелся|ya na-YEL-sya", "Я работаю в офисе|ya ra-BO-ta-yu v O-fi-se;У меня встреча|u mi-NYA VSTRE-cha;Я сегодня занят|ya si-VOD-nya ZA-nyat;Вы можете мне помочь?|vy MO-zhe-te mnye pa-MOCH", "Сегодня жарко|si-VOD-nya ZHAR-ka;Идёт дождь|i-DYOT DOZHD;Холодно|KHO-lad-na;Какой прекрасный день!|ka-KOY pri-KRAS-ny DYEN", "Мне плохо|mnye PLO-kha;У меня болит голова|u mi-NYA ba-LIT ga-la-VA;Мне нужен врач|mnye NU-zhen VRACH;Где аптека?|gdye ap-TYE-ka", "У меня бронь|u mi-NYA BRON;Номер на две ночи|NO-mer na DVYE NO-chi;Во сколько завтрак?|va SKOL-ka ZAF-trak;Ключ, пожалуйста|KLYUCH, pa-ZHAL-sta", "Я люблю читать|ya lyu-BLYU chi-TAT;Вы занимаетесь спортом?|vy za-ni-MA-ye-tes SPOR-tam;Я иду в кино|ya i-DU f ki-NO;Давай погуляем|da-VAI pa-gu-LYA-yem", "Откуда вы?|at-KU-da VY;Я из Канады|ya iz ka-NA-dy;Я немного говорю по-русски|ya ni-MNO-ga ga-va-RYU pa-RUS-ki;Как вас зовут?|kak vas za-VUT"]}, "sw": {"tips": ["“Kaka” is brother and “dada” is sister.", "“Mimi sili nyama” means “I don’t eat meat”. “Nimeshiba” means I’m full.", "“Ni-na-” at the start of a verb marks something happening now.", "“Kuna” means “there is”: kuna joto, it’s hot.", "“Kinaniuma” means “it hurts me”.", "“Chumba” is a room and “ufunguo” is a key.", "“Napenda” means I like.", "“Jina lako nani?” literally asks “your name is who?”"], "p": ["Hii ni familia yangu|HEE-ee nee fah-MEE-lee-ah YAHN-goo;Nina kaka na dada|NEE-nah KAH-kah nah DAH-dah;Mama yangu ni mwalimu|MAH-mah YAHN-goo nee mwah-LEE-moo;Una watoto?|OO-nah wah-TOH-toh", "Mimi sili nyama|MEE-mee SEE-lee NYAH-mah;Glasi moja ya maji, tafadhali|GLAH-see MOH-jah yah MAH-jee, tah-fah-THAH-lee;Unapendekeza nini?|oo-nah-pen-deh-KEH-zah NEE-nee;Nimeshiba|nee-meh-SHEE-bah", "Ninafanya kazi ofisini|nee-nah-FAH-nyah KAH-zee oh-fee-SEE-nee;Nina mkutano|NEE-nah m-koo-TAH-noh;Nina shughuli nyingi leo|NEE-nah shoo-GHOO-lee NYEEN-gee LEH-oh;Unaweza kunisaidia?|oo-nah-WEH-zah koo-nee-sah-ee-DEE-ah", "Kuna joto leo|KOO-nah JOH-toh LEH-oh;Mvua inanyesha|m-VOO-ah ee-nah-NYEH-shah;Kuna baridi|KOO-nah bah-REE-dee;Siku nzuri kama nini!|SEE-koo N-zoo-ree KAH-mah NEE-nee", "Najisikia vibaya|nah-jee-see-KEE-ah vee-BAH-yah;Kichwa kinaniuma|KEE-chwah kee-nah-nee-OO-mah;Nahitaji daktari|nah-hee-TAH-jee dahk-TAH-ree;Duka la dawa liko wapi?|DOO-kah lah DAH-wah LEE-koh WAH-pee", "Nina nafasi iliyohifadhiwa|NEE-nah nah-FAH-see ee-lee-yoh-hee-fah-THEE-wah;Chumba kwa usiku mbili|CHOOM-bah kwah oo-SEE-koo m-BEE-lee;Kifungua kinywa ni saa ngapi?|kee-foon-GOO-ah KEE-nywah nee SAH-ah n-GAH-pee;Ufunguo, tafadhali|oo-foon-GOO-oh, tah-fah-THAH-lee", "Napenda kusoma|nah-PEN-dah koo-SOH-mah;Unacheza michezo?|oo-nah-CHEH-zah mee-CHEH-zoh;Ninaenda sinema|nee-nah-EN-dah see-NEH-mah;Twende tukatembee|TWEN-deh too-kah-tem-BEH-eh", "Unatoka wapi?|oo-nah-TOH-kah WAH-pee;Ninatoka Kanada|nee-nah-TOH-kah kah-NAH-dah;Ninazungumza kidogo|nee-nah-zoon-GOOM-zah kee-DOH-goh;Jina lako nani?|JEE-nah LAH-koh NAH-nee"]}, "zu": {"tips": ["“Umfowethu” is my brother and “udadewethu” my sister.", "“Angiyidli inyama” means “I don’t eat meat”. “Ngisuthi” means I’m full.", "“Ngimatasa” means I’m busy.", "“Kuyashisa” (it’s hot) and “kuyabanda” (it’s cold) describe the weather.", "The c and q in Zulu are clicks; “-qaqamba” means to ache.", "“Ngicela” (please may I have) is the polite way to ask for something.", "“Ngithanda” means I like or I love.", "“Ubani igama lakho?” literally asks “who is your name?”"], "p": ["Lona umndeni wami|LOH-nah oom-NDEH-nee WAH-mee;Nginomfowethu nodadewethu|ngee-noh-mfoh-WEH-thoo noh-dah-deh-WEH-thoo;Umama wami unguthisha|oo-MAH-mah WAH-mee oon-goo-THEE-shah;Unazo izingane?|oo-NAH-zoh ee-zee-NGAH-neh", "Angiyidli inyama|ah-ngee-YEE-dlee ee-NYAH-mah;Ngicela ingilazi yamanzi|ngee-CHEH-lah ee-ngee-LAH-zee yah-MAHN-zee;Yini ongayincoma?|YEE-nee ohn-gah-yee-NCOH-mah;Ngisuthi|ngee-SOO-thee", "Ngisebenza ehhovisi|ngee-seh-BEN-zah eh-hoh-VEE-see;Nginomhlangano|ngee-noh-mhlah-NGAH-noh;Ngimatasa namuhla|ngee-mah-TAH-sah nah-MOO-hlah;Ungangisiza?|oon-gah-ngee-SEE-zah", "Kuyashisa namuhla|koo-yah-SHEE-sah nah-MOO-hlah;Liyana|lee-YAH-nah;Kuyabanda|koo-yah-BAHN-dah;Yeka usuku oluhle!|YEH-kah oo-SOO-koo oh-LOO-hleh", "Angizizwa kahle|ah-ngee-ZEE-zwah KAH-hleh;Ikhanda liyangiqaqamba|ee-KHAHN-dah lee-yah-ngee-qah-QAHM-bah;Ngidinga udokotela|ngee-DEE-ngah oo-doh-koh-TEH-lah;Likuphi ikhemisi?|lee-KOO-pee ee-kheh-MEE-see", "Nginokubhuka|ngee-noh-koo-BOO-kah;Ikamelo lobusuku obubili|ee-kah-MEH-loh loh-boo-SOO-koo oh-boo-BEE-lee;Isidlo sasekuseni sinini?|ee-SEE-dloh sah-seh-koo-SEH-nee see-NEE-nee;Ngicela ukhiye|ngee-CHEH-lah oo-KHEE-yeh", "Ngithanda ukufunda|ngee-TAHN-dah oo-koo-FOON-dah;Uyadlala ezemidlalo?|oo-yah-DLAH-lah eh-zeh-mee-DLAH-loh;Ngiya ebhayisikobho|NGEE-yah eh-bah-yee-see-KOH-boh;Ake sihambe kancane|AH-keh see-HAHM-beh kah-NCAH-neh", "Uvelaphi?|oo-veh-LAH-pee;Ngivela eCanada|ngee-VEH-lah eh-KAH-nah-dah;Ngikhuluma kancane|ngee-khoo-LOO-mah kah-NCAH-neh;Ubani igama lakho?|oo-BAH-nee ee-GAH-mah LAH-khoh"]}}};
+TOPICS.push(...MORE.topics);Object.entries(MORE.langs).forEach(([k,v])=>{if(LANGS[k]){LANGS[k].p.push(...v.p);LANGS[k].tips.push(...v.tips)}});
 const lessonOf=(i,c=S.lang)=>{const L=LANGS[c],ps=L.p[i].split(';');return{i,c,t:TOPICS[i].t,n:L.tips[i],p:ps.map((s,j)=>{const[tx,pr]=s.split('|');return{k:i+'-'+j,i,tx,pr,en:TOPICS[i].en[j]}})}};
 const LS=(c=S.lang)=>S.L[c]||(S.L[c]={done:{},miss:{}});
 const nDone=c=>Object.keys(LS(c).done).length;
@@ -420,21 +454,28 @@ function migrate(){
   if(!S.quizLog)S.quizLog=[];
   if(!S.affLog){S.affLog={};if(S.affirm&&S.affirm.done)S.affLog[S.affirm.date]=1}
   if(!S.dailyGoal)S.dailyGoal=4;
-  if(S.profile&&S.profile.dob&&!S.profile.sign)S.profile.sign=signOf(S.profile.dob);
+  if(S.profile&&S.profile.dob){S.profile.md=S.profile.dob.slice(-5);delete S.profile.dob}
+  if(S.profile&&S.profile.md)S.profile.sign=signOf(S.profile.md);
+  if(!S.mods)S.mods={money:false};if(!S.anim)S.anim='full';if(!S.reflect)S.reflect={};if(!S.revLog)S.revLog={};
+  if(!S.season)S.season={name:'My first season',start:today()};if(!S.season.focus)S.season.focus=[];
+  if(S.dailyGoal>6)S.dailyGoal=4;
   if(!S.srs)S.srs={};
   if(!S.voices)S.voices={};if(S.voice){S.voices.es=S.voice;delete S.voice}
   if(!S.checkins)S.checkins={};if(!S.tx)S.tx=seedTx();if(!S.cards)S.cards=[];
 }
 function load(){try{const r=localStorage.getItem('constellation-v1');if(r)S=JSON.parse(r)}catch(e){saveOK=false}
   if(!S||!S.goals)S=seed();migrate()}
-function save(){VER++;try{localStorage.setItem('constellation-v1',JSON.stringify(S))}catch(e){saveOK=false}}
+function save(){VER++;if(typeof syncWidget==='function')syncWidget();try{localStorage.setItem('constellation-v1',JSON.stringify(S))}catch(e){saveOK=false}}
 
+const GL=()=>S.goals.filter(g=>!g.archived);
 const wk=g=>g.log.filter(d=>d>ago(7)).length;
 const prog=g=>Math.min(1,wk(g)/g.target);
 const doneToday=g=>g.log.includes(today());
-function areaRatio(a){const gs=S.goals.filter(g=>g.area===a);if(!gs.length)return null;
+function areaRatio(a){const gs=GL().filter(g=>g.area===a);if(!gs.length)return null;
   return gs.reduce((s,g)=>s+Math.min(g.target,wk(g)),0)/gs.reduce((s,g)=>s+g.target,0)}
 function toggleLog(id){const g=S.goals.find(x=>x.id===id);const t=today(),had=g.log.includes(t);
+  if(!had&&g.amount&&amtFor!==id){amtFor=id;render();setTimeout(()=>{const i=document.getElementById('amt_'+id);if(i){i.focus();i.select()}},30);return}
+  if(had&&g.amt)delete g.amt[t];
   g.log=had?g.log.filter(d=>d!==t):[...g.log,t];if(!had){pulse=id;buzz(12)}save();render();if(!had)skyBurst('main',wk(g)>=g.target?7:2);
   toast(had?'Removed today’s log for '+g.name:wk(g)>=g.target?g.name+': weekly target reached ✦':g.name+' logged · '+AREAS[g.area].n+' '+Math.round((areaRatio(g.area)||0)*100)+'% lit')}
 const buzz=n=>{if(NAT){NAT.vibrate(Array.isArray(n)?n[0]:n);return}try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
@@ -467,7 +508,8 @@ const ZOD={
  aquarius:{n:'Aquarius',d:'Jan 20 – Feb 18',s:[[230,140,1],[300,120,1],[340,132,3],[362,110,2],[382,142,3],[352,88,3],[342,222,2],[312,292,2],[372,252,3],[150,172,2],[422,262,3]],l:[[9,0],[0,1],[1,2],[2,3],[3,5],[3,4],[1,6],[6,8],[8,10],[6,7]]},
  pisces:{n:'Pisces',d:'Feb 19 – Mar 20',s:[[230,300,2],[320,262,3],[420,222,3],[470,200,2],[500,170,3],[530,190,3],[510,222,3],[210,222,3],[190,142,3],[200,90,2],[242,70,3]],l:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3],[0,7],[7,8],[8,9],[9,10]]}};
 const ZORD=[['capricorn',120],['aquarius',219],['pisces',320],['aries',420],['taurus',521],['gemini',621],['cancer',722],['leo',823],['virgo',923],['libra',1023],['scorpio',1122],['sagittarius',1222],['capricorn',1232]];
-function signOf(dob){if(!dob)return null;const md=+dob.slice(5,7)*100+(+dob.slice(8,10));for(const[k,e]of ZORD)if(md<e)return k;return 'capricorn'}
+/* Takes 'MM-DD' (or an old 'YYYY-MM-DD'); only month and day are kept. */
+function signOf(dob){if(!dob||dob.length<5)return null;const t=dob.slice(-5),md=+t.slice(0,2)*100+(+t.slice(3,5));if(!md)return null;for(const[k,e]of ZORD)if(md<e)return k;return 'capricorn'}
 const VBH=470;
 /* Fit the figure into the sky and add stars along its longest lines until every goal has one. */
 const ZL={};
@@ -515,6 +557,7 @@ function skySVG(goals,o={}){
     <circle class="glw" cx="${X}" cy="${Y}" r="${(8+v*26).toFixed(1)}" fill="url(#${P}h${g.area})" opacity="${(.08+.8*v).toFixed(2)}"/>`;
     if(full)s+=`<g class="spikes" transform="translate(${X} ${Y})"><rect x="-26" y="-.6" width="52" height="1.2" fill="url(#${P}sp)"/><rect x="-26" y="-.6" width="52" height="1.2" fill="url(#${P}sp)" transform="rotate(90)"/><rect x="-14" y="-.45" width="28" height=".9" fill="url(#${P}sp)" transform="rotate(45)" opacity=".7"/><rect x="-14" y="-.45" width="28" height=".9" fill="url(#${P}sp)" transform="rotate(-45)" opacity=".7"/></g>`;
     s+=`<circle class="core" cx="${X}" cy="${Y}" r="${R.toFixed(1)}" fill="${v>0?'#fffaf0':'#4a5185'}" stroke="${v>0?'none':a.c}" stroke-opacity=".6" stroke-width=".8" opacity="${(.55+.45*v).toFixed(2)}"/>`;
+    if(!o.preview&&S.season&&S.season.focus&&S.season.focus.includes(g.id))s+=`<path d="M${X} ${(p.y-R-11).toFixed(1)}l3 4-3 4-3-4z" fill="#f0dfa4" opacity=".9" pointer-events="none"/>`;
     if(done)s+=`<circle cx="${X}" cy="${Y}" r="${(R+5.5).toFixed(1)}" fill="none" stroke="#f0dfa4" stroke-width="1.1" stroke-dasharray="2 3" pointer-events="none"/>`;
     if(o.pulse===g.id)s+=`<circle class="rip" cx="${X}" cy="${Y}" r="8" fill="none" stroke="#fff8dc" stroke-width="2" pointer-events="none"/><circle class="rip r2" cx="${X}" cy="${Y}" r="8" fill="none" stroke="${a.c}" stroke-width="1.5" pointer-events="none"/>`;
     if(!o.mini)s+=`<circle class="hit" cx="${X}" cy="${Y}" r="22" fill="transparent"/><text class="lbl" x="${lx.toFixed(0)}" y="${ly.toFixed(0)}" text-anchor="middle" font-size="17">${esc(g.name)}</text>`;
@@ -530,6 +573,7 @@ function skyBox(key,goals,o={}){const b=o.preview?.78:(o.b!=null?o.b:skyStats().
    meteors with glowing tails. Brightness b (0..1) is how lit the sky is: an empty week is a
    dark, sparse sky; a completed week is a rich, glowing one with an aurora. */
 const SKYC={},RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let skyRAF=0;
+const LOW=()=>S&&S.anim==='low',STILL=()=>RM||(S&&S.anim==='off');
 const SCOL=['#9db4ff','#aebfff','#cad7ff','#f4f6ff','#f8f7ff','#fff1dc','#ffe2bd','#ffd2a1','#ffbf87'];
 function glowSprite(){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);
   g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.18,'rgba(255,250,235,.55)');g.addColorStop(.5,'rgba(200,210,255,.12)');g.addColorStop(1,'rgba(200,210,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return c}
@@ -538,15 +582,15 @@ function mountSkies(){
   document.querySelectorAll('canvas.skyc').forEach(ph=>{const k=ph.dataset.key,b=+ph.dataset.b||0;let I=SKYC[k];
     if(I&&I.c!==ph){ph.replaceWith(I.c)}else if(!I){I=SKYC[k]=skyInst(ph)}
     I.tb=b;if(I.b==null)I.b=b});
-  if(RM){Object.values(SKYC).forEach(I=>{if(I.c.isConnected){sizeSky(I);I.b=I.tb;drawSky(I,0)}});return}
+  if(STILL()){Object.values(SKYC).forEach(I=>{if(I.c.isConnected){I.w=0;sizeSky(I);I.b=I.tb;drawSky(I,0)}});return}
   if(!skyRAF)skyRAF=requestAnimationFrame(skyLoop)}
 function skyInst(c){return{c,x:c.getContext('2d'),w:0,h:0,dpr:1,stars:[],met:[],sp:[],next:performance.now()+1500,q:[],tb:0,b:null}}
 function sizeSky(I){const w=I.c.clientWidth,h=I.c.clientHeight;if(!w||!h)return false;
-  if(w===I.w&&h===I.h)return true;I.w=w;I.h=h;I.dpr=Math.min(window.devicePixelRatio||1,2.5);
+  if(w===I.w&&h===I.h)return true;I.w=w;I.h=h;I.dpr=Math.min(window.devicePixelRatio||1,LOW()?1.5:2.5);
   I.c.width=Math.round(w*I.dpr);I.c.height=Math.round(h*I.dpr);buildSky(I);return true}
 function buildSky(I){
   if(!GLOW)GLOW=glowSprite();
-  const R=rng(424242),w=I.w,h=I.h,n=Math.min(2200,Math.round(w*h/230));I.stars=[];
+  const R=rng(424242),w=I.w,h=I.h,n=Math.round(Math.min(2200,Math.round(w*h/230))*(LOW()?.4:1));I.stars=[];
   for(let i=0;i<n;i++){const big=Math.pow(R(),9);I.stars.push({x:R(),y:R(),r:.3+big*2.1+R()*.25,c:SCOL[Math.floor(Math.pow(R(),1.4)*SCOL.length)],a:.35+R()*.65,s:.6+R()*2.4,p:R()*6.28,th:R(),big:big>.08})}
   /* Milky Way, painted once per size */
   const m=document.createElement('canvas');m.width=I.c.width;m.height=I.c.height;const x=m.getContext('2d');x.scale(I.dpr,I.dpr);
@@ -554,7 +598,7 @@ function buildSky(I){
   const gauss=()=>{let u=0;for(let k=0;k<4;k++)u+=R();return(u-2)/2};
   for(let i=0;i<20;i++){const t=R(),px=ax+ux*L*t+nx*gauss()*bw*.6,py=ay+uy*L*t+ny*gauss()*bw*.6,r=bw*(.6+R()*1.4),g=x.createRadialGradient(px,py,0,px,py,r);
     const col=R()<.7?'190,200,255':R()<.5?'255,205,230':'255,230,200';g.addColorStop(0,`rgba(${col},${(.05+R()*.06).toFixed(3)})`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(px-r,py-r,r*2,r*2)}
-  const dots=Math.min(14000,Math.round(w*h/18));
+  const dots=Math.round(Math.min(14000,Math.round(w*h/18))*(LOW()?.35:1));
   for(let i=0;i<dots;i++){const t=R(),d=gauss()*bw*(.7+.5*Math.sin(t*11)),px=ax+ux*L*t+nx*d,py=ay+uy*L*t+ny*d;x.fillStyle=`rgba(235,238,255,${(.05+R()*.3).toFixed(2)})`;const z=R()<.92?.6:1.1;x.fillRect(px,py,z,z)}
   x.globalCompositeOperation='destination-out';
   for(let i=0;i<26;i++){const t=R(),px=ax+ux*L*t+nx*(gauss()*bw*.25),py=ay+uy*L*t+ny*(gauss()*bw*.25),r=bw*(.18+R()*.35),g=x.createRadialGradient(px,py,0,px,py,r);
@@ -565,7 +609,7 @@ function buildSky(I){
 const lerpC=(a,b,t)=>{const p=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),A=p(a),B=p(b);return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')})`};
 function spawnMeteor(I,t,big){const w=I.w,h=I.h,k=w/600,fire=big||Math.random()<.1,ang=(118+Math.random()*44)*Math.PI/180,v=(fire?.42:.55+Math.random()*.6)*Math.max(w,420);
   I.met.push({x:w*(.15+Math.random()*1.0),y:h*(-.05+Math.random()*.42),vx:Math.cos(ang)*v,vy:Math.sin(ang)*v,len:(fire?300:90+Math.random()*170)*Math.max(.7,k),wd:fire?2.8:.9+Math.random()*1.3,life:fire?1.6:.55+Math.random()*.8,age:0,fire,t0:t})}
-function skyBurst(key='main',n=5){const I=SKYC[key];if(!I||RM)return;const t=performance.now();for(let i=0;i<n;i++)I.q.push(t+i*(180+Math.random()*260))}
+function skyBurst(key='main',n=5){const I=SKYC[key];if(!I||STILL())return;const t=performance.now();for(let i=0;i<n;i++)I.q.push(t+i*(180+Math.random()*260))}
 function drawSky(I,t){
   const x=I.x,w=I.w,h=I.h,b=I.b,sk=I.c.closest('.sky');
   const px=sk?parseFloat(sk.style.getPropertyValue('--px'))||0:0,py=sk?parseFloat(sk.style.getPropertyValue('--py'))||0:0;
@@ -583,8 +627,8 @@ function drawSky(I,t){
     x.globalAlpha=a;x.fillStyle=s.c;if(s.r<.9)x.fillRect(sx-s.r/2,sy-s.r/2,s.r,s.r);else{x.beginPath();x.arc(sx,sy,s.r*.6,0,6.283);x.fill()}}
   x.globalAlpha=1;
   /* meteors */
-  if(!RM){
-    if(t>I.next){spawnMeteor(I,t);I.next=t+(2400+Math.random()*6500)*(1.25-.55*b)}
+  if(!STILL()){
+    if(t>I.next){spawnMeteor(I,t);I.next=t+(2400+Math.random()*6500)*(1.25-.55*b)*(LOW()?2:1)}
     while(I.q.length&&I.q[0]<=t){I.q.shift();spawnMeteor(I,t,Math.random()<.25)}
     const dt=I.lt?Math.min(.05,(t-I.lt)/1000):.016;I.lt=t;
     x.globalCompositeOperation='lighter';x.lineCap='round';
@@ -600,12 +644,12 @@ function drawSky(I,t){
     x.globalAlpha=1;x.globalCompositeOperation='source-over'}
 }
 function skyLoop(t){let live=0;
-  for(const I of Object.values(SKYC)){if(!I.c.isConnected)continue;live++;if(document.hidden)continue;if(!sizeSky(I))continue;I.b+=(I.tb-I.b)*.04;drawSky(I,t)}
+  for(const I of Object.values(SKYC)){if(!I.c.isConnected)continue;live++;if(document.hidden||STILL())continue;if(LOW()&&(I.fc=(I.fc||0)+1)%2)continue;if(!sizeSky(I))continue;I.b+=(I.tb-I.b)*.04;drawSky(I,t)}
   skyRAF=live?requestAnimationFrame(skyLoop):0}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!skyRAF&&!RM)skyRAF=requestAnimationFrame(skyLoop)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!skyRAF&&!STILL())skyRAF=requestAnimationFrame(skyLoop)});
 
-function skyStats(){const t=S.goals.reduce((s,g)=>s+g.target,0)||1,l=S.goals.reduce((s,g)=>s+Math.min(g.target,wk(g)),0);
-  return{pct:Math.round(l/t*100),on:S.goals.filter(g=>wk(g)>=g.target).length,n:S.goals.length}}
+function skyStats(){const G0=GL(),t=G0.reduce((s,g)=>s+g.target,0)||1,l=G0.reduce((s,g)=>s+Math.min(g.target,wk(g)),0);
+  return{pct:Math.round(l/t*100),on:G0.filter(g=>wk(g)>=g.target).length,n:G0.length}}
 function viewSky(){
   const IN=intro;intro=false;
   const g=S.goals.find(x=>x.id===selected),st=skyStats(),sign=mySign(),nm=firstName();
@@ -620,26 +664,35 @@ function viewSky(){
     d=`<div class="card"><div class="row" style="border:0;padding:0">${ring}<div class="grow"><strong>${esc(g.name)}</strong><div class="sub">${a.n} · ${g.effort==='deep'?'Deep focus':'Light'}</div></div>
       <button class="btn ${doneToday(g)?'done':'primary'}" data-act="log" data-id="${g.id}">${doneToday(g)?'Logged today':'Log today'}</button></div>
       <div class="days" role="group" aria-label="Last 7 days">${days}</div><div class="sub" style="margin-top:8px">Tap a day to log it or undo it.</div>
+      ${g.amount?`<p class="sub" style="margin:8px 0 0">${wkAmt(g)} of ${g.amount*g.target} ${esc(g.unit||'')} this week (${g.amount} per session).</p>`:''}
+      ${g.effort==='deep'&&!S.focus?(focusPick===g.id?focusChoices(g):`<div style="margin-top:10px"><button class="btn" data-act="focusPick" data-id="${g.id}">Start a focus session</button></div>`):''}
+      <div class="remed"><h3 style="margin:12px 0 0">Notes</h3><div class="form"><input type="text" id="note_${g.id}" data-note="${g.id}" value="${esc(g.notes&&g.notes[today()]||'')}" maxlength="160" placeholder="A note about today (saves when you leave the box)" aria-label="Note for today"></div>
+      ${Object.entries(g.notes||{}).filter(([d])=>d!==today()).sort((x,y)=>y[0].localeCompare(x[0])).slice(0,5).map(([d,t])=>`<div class="sub" style="margin-top:6px"><strong>${shortDate(d)}</strong> · ${esc(t)}</div>`).join('')}</div>
       ${remEditor(g)}
-      <div style="margin-top:12px"><button class="btn" data-act="del" data-id="${g.id}">Remove goal</button></div></div>`;
+      <div style="margin-top:12px"><button class="btn" data-act="archive" data-id="${g.id}">Archive goal</button></div></div>`;
   }else if(focusArea){
-    const a=AREAS[focusArea],gs=S.goals.filter(x=>x.area===focusArea),r=areaRatio(focusArea);
+    const a=AREAS[focusArea],gs=GL().filter(x=>x.area===focusArea),r=areaRatio(focusArea);
     d=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h2 style="margin:0">${a.n}</h2><span class="sub">${r===null?'No goals yet':Math.round(r*100)+'% lit this week'}</span></div>`+
       (gs.length?gs.map(x=>`<div class="row"><span class="dot" style="background:${a.c}"></span><div class="grow"><div>${esc(x.name)}</div><div class="sub">${wk(x)} of ${x.target} this week${remOn(x)?' · '+esc(remText(x)):''}</div><div class="bar"><i style="width:${prog(x)*100}%;background:${a.c}"></i></div></div><button class="btn ${doneToday(x)?'done':'primary'}" data-act="log" data-id="${x.id}">${doneToday(x)?'Done':'Log'}</button></div>`).join('')
         :'<p class="sub">No goals here yet. Add one to light a star in this area.</p>')+'</div>';
-  }else d=`<div class="card sub">${S.goals.length?`Every goal is a star in ${ZOD[sign].n}. Log a goal to light its star; when both ends of a line are lit, the line glows. Tap a star to see its week and set a reminder.`:'No stars yet. Add a goal to light your first one.'}</div>`;
+  }else d=`<div class="card sub">${GL().length?`Every goal is a star in ${ZOD[sign].n}. Log a goal to light its star; when both ends of a line are lit, the line glows. Tap a star to see its week and set a reminder.`:'No stars yet. Add a goal to light your first one.'}</div>`;
   const add=showAdd?`<div class="card"><h2>New goal</h2><div class="form">
     <input type="text" id="gName" placeholder="What will you do?" aria-label="Goal name" maxlength="60">
     <select id="gArea" aria-label="Life area">${Object.entries(AREAS).map(([k,a])=>`<option value="${k}" ${focusArea===k?'selected':''}>${a.n}</option>`).join('')}</select>
     <select id="gTarget" aria-label="Times per week">${[1,2,3,4,5,6,7].map(n=>`<option value="${n}" ${n===3?'selected':''}>${n}× a week</option>`).join('')}</select>
     <select id="gEffort" aria-label="Effort"><option value="light">Light effort</option><option value="deep">Deep focus</option></select></div>
+    <div class="form" style="align-items:center"><label class="sub" for="gAmt">Amount each time (optional)</label><input type="number" id="gAmt" min="0" step="any" inputmode="decimal" placeholder="e.g. 20" style="width:110px"><input type="text" id="gUnit" maxlength="16" placeholder="pages, minutes…" style="width:150px" aria-label="Unit"></div>
     <div class="form" style="align-items:center"><label class="sub" for="gTime">Remind me at (optional)</label><input type="time" id="gTime"><button class="btn primary" data-act="addGoal">Add star</button></div></div>`:'';
-  return profileCard()+`<div class="sky" id="sky">${skyBox('main',S.goals,{intro:IN,pulse,focus:focusArea,sel:selected,hud})}<div class="chips" role="group" aria-label="Focus on a life area">${chips}</div></div>${d}${add}<div style="margin-top:14px"><button class="btn" data-act="toggleAdd">${showAdd?'Cancel':'Add a goal'}</button></div>`;
+  return profileCard()+`<div class="sky" id="sky">${skyBox('main',GL(),{intro:IN,pulse,focus:focusArea,sel:selected,hud})}<div class="chips" role="group" aria-label="Focus on a life area">${chips}</div></div>${d}${add}<div style="margin-top:14px"><button class="btn" data-act="toggleAdd">${showAdd?'Cancel':'Add a goal'}</button></div>`;
 }
 /* People who set up before birthdays were asked get one prompt here. */
-function profileCard(){if(S.profile&&S.profile.dob)return '';
-  return `<div class="card" style="margin:0 0 14px"><h2>Draw your own constellation</h2><p class="sub" style="margin:0">Tell me your name and birthday and your goals will form your zodiac constellation.</p>
-  <div class="form"><input type="text" id="pName" placeholder="Your name" maxlength="40" autocomplete="given-name" value="${esc(S.profile&&S.profile.name||'')}"><input type="date" id="pDob" max="${today()}" aria-label="Date of birth"><button class="btn primary" data-act="saveProfile">Draw my sky</button></div></div>`}
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function bdayPick(pre,m,d){m=+m||0;d=+d||0;
+  return `<select id="${pre}Mon" aria-label="Birth month"><option value="">Month</option>${MONTHS.map((n,i)=>`<option value="${i+1}" ${m===i+1?'selected':''}>${n}</option>`).join('')}</select><select id="${pre}Day" aria-label="Birth day"><option value="">Day</option>${Array.from({length:31},(_,i)=>`<option value="${i+1}" ${d===i+1?'selected':''}>${i+1}</option>`).join('')}</select>`}
+const readMD=pre=>{const m=+document.getElementById(pre+'Mon').value,d=+document.getElementById(pre+'Day').value;if(!m||!d||d>new Date(2024,m,0).getDate())return '';return pad(m)+'-'+pad(d)};
+function profileCard(){if(S.profile&&S.profile.md)return '';
+  return `<div class="card" style="margin:0 0 14px"><h2>Draw your own constellation</h2><p class="sub" style="margin:0">Tell me your name and birthday (month and day) and your goals will form your zodiac constellation.</p>
+  <div class="form"><input type="text" id="pName" placeholder="Your name" maxlength="40" autocomplete="given-name" value="${esc(S.profile&&S.profile.name||'')}">${bdayPick('p')}<button class="btn primary" data-act="saveProfile">Draw my sky</button></div><p class="sub" style="margin:8px 0 0">Only the month and day are kept: that’s all a star sign needs.</p></div>`}
 function previewGoals(){const o=[];Object.entries(SUG).forEach(([k,l])=>l.forEach((s,i)=>{if(ob.sel[k+'|'+i])o.push({id:'pv'+k+'|'+i,area:k,name:s[0],target:s[1],effort:s[2],log:[]})}));return o}
 function pvInner(){const gs=previewGoals(),sg=signOf(ob.dob)||'leo';
   return skyBox('ob',gs,{mini:false,preview:true,prefix:'p',pulse,sign:sg})+(gs.length||ob.step>0?'':`<div class="ov"><strong>${ob.dob?'You’re '+ZOD[sg].n:'Your sky is waiting'}</strong><span>${ob.dob?'Your goals will become the stars of '+ZOD[sg].n+'.':'Add your birthday to reveal your constellation.'}</span></div>`)}
@@ -656,9 +709,9 @@ function remToday(g,d=today()){if(!remOn(g))return false;const r=g.rem;if(r.date
 const t12=t=>{const[h,m]=t.split(':').map(Number);return((h+11)%12+1)+':'+pad(m)+(h<12?' AM':' PM')};
 function remText(g){const r=g.rem;if(!remOn(g))return 'No reminder';const tt=t12(r.time);if(r.date)return 'On '+longDate(r.date)+' at '+tt;
   if(!r.days||!r.days.length||r.days.length===7)return 'Every day at '+tt;if(r.days.join()==='0,1,2,3,4')return 'Weekdays at '+tt;return 'Every '+r.days.map(i=>WD[i]).join(', ')+' at '+tt}
-const ICS_OK=!IN_CLAUDE&&!NAT;
+const ICS_OK=!NAT;
 function remHow(){if(NAT)return NAT.notificationsAllowed&&!NAT.notificationsAllowed()?'Notifications are blocked for Constellation. Allow them in your phone’s settings.':'You’ll get a notification on this phone at that time.';
-  if(IN_CLAUDE)return 'On your phone, the Android app sends this as a notification. Here, it pops up while the app is open.';
+  if(IN_CLAUDE)return 'On Android, the Constellation app sends this as a notification. Here, it pops up while the page is open, or add it to your calendar.';
   return 'Tap “Add to phone calendar” so your phone alerts you even when Constellation is closed. While it’s open, a reminder also pops up here.'}
 function remEditor(g){const r=g.rem||{on:false,time:'08:00',days:[0,1,2,3,4,5,6],date:''},on=remOn(g);
   return `<div class="remed"><div class="row" style="border:0;padding:12px 0 0"><div class="grow"><h3 style="margin:0">Reminder</h3><span class="sub">${esc(remText(g))}</span></div><button class="btn ${on?'':'primary'}" data-act="remOnOff" data-id="${g.id}">${on?'Turn off':'Remind me'}</button></div>
@@ -667,7 +720,7 @@ function remEditor(g){const r=g.rem||{on:false,time:'08:00',days:[0,1,2,3,4,5,6]
   ${r.date?'':`<div class="sub" style="margin-top:10px">Repeat on</div><div class="days" role="group" aria-label="Days to remind" style="margin-top:6px">${WD.map((w,i)=>`<button class="dayb" style="--dc:${AREAS[g.area].c}" data-act="remDay" data-id="${g.id}" data-d="${i}" aria-pressed="${!r.days||!r.days.length||r.days.includes(i)}" aria-label="${w}">${w.slice(0,2)}</button>`).join('')}</div>`}
   <p class="sub" style="margin:10px 0 0">${remHow()}</p>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${ICS_OK?`<button class="btn" data-act="remIcs" data-id="${g.id}">Add to phone calendar</button>`:''}${!NAT&&!IN_CLAUDE&&'Notification' in window&&Notification.permission==='default'?'<button class="btn" data-act="notifPerm">Allow notifications</button>':''}</div>`:''}</div>`}
-function syncRem(){try{if(NAT&&NAT.setGoalReminders)NAT.setGoalReminders(JSON.stringify(S.goals.filter(remOn).map(g=>({id:g.id,name:g.name,area:AREAS[g.area].n,time:g.rem.time,days:g.rem.days&&g.rem.days.length?g.rem.days:[0,1,2,3,4,5,6],date:g.rem.date||''}))))}catch(e){}}
+function syncRem(){try{if(NAT&&NAT.setGoalReminders)NAT.setGoalReminders(JSON.stringify(GL().filter(remOn).map(g=>({id:g.id,name:g.name,area:AREAS[g.area].n,time:g.rem.time,days:g.rem.days&&g.rem.days.length?g.rem.days:[0,1,2,3,4,5,6],date:g.rem.date||''}))))}catch(e){}}
 function nextRemDate(g){const r=g.rem;if(r.date)return r.date;for(let k=0;k<8;k++){const d=addD(today(),k);if(remToday(g,d)&&(k>0||r.time>pad(new Date().getHours())+':'+pad(new Date().getMinutes())))return d}return today()}
 function remIcs(g){const r=g.rem,d=nextRemDate(g).replace(/-/g,''),tm=r.time.replace(':','')+'00',BY=['MO','TU','WE','TH','FR','SA','SU'];
   const now=new Date(),stamp=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+'T'+pad(now.getUTCHours())+pad(now.getUTCMinutes())+'00Z';
@@ -675,39 +728,134 @@ function remIcs(g){const r=g.rem,d=nextRemDate(g).replace(/-/g,''),tm=r.time.rep
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Constellation//Goal reminder//EN','BEGIN:VEVENT','UID:'+g.id+'-'+Date.now()+'@constellation','DTSTAMP:'+stamp,'DTSTART:'+d+'T'+tm,'DURATION:PT15M',
     ...(r.date?[]:['RRULE:FREQ=WEEKLY;BYDAY='+days.map(i=>BY[i]).join(',')]),'SUMMARY:'+clean('Constellation: '+g.name),'DESCRIPTION:'+clean('Time for '+g.name+'. Log it in Constellation to light its star.'),
     'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M','DESCRIPTION:'+clean(g.name),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const fname=g.name.replace(/[^\w ]+/g,'').trim().replace(/\s+/g,'-')+'.ics';
+  if(IN_CLAUDE){window.claude.use('downloads').then(dl=>dl?dl.save({filename:fname,data:ics}).then(()=>toast('Saved. Open the file to add it to your calendar.')):toast('Calendar files aren’t available here')).catch(()=>{});return}
   const a=document.createElement('a');a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);a.download=g.name.replace(/[^\w ]+/g,'').trim().replace(/\s+/g,'-')+'.ics';document.body.appendChild(a);a.click();a.remove();
   toast('Opening your calendar: tap Add to save the reminder')}
 /* While the app is open, reminders pop up (all versions except the Android app, which notifies natively). */
 setInterval(()=>{if(NAT||!S||!S.onboarded)return;const n=new Date(),hm=pad(n.getHours())+':'+pad(n.getMinutes()),t=today();S.remSent=S.remSent||{};
-  S.goals.forEach(g=>{if(remToday(g,t)&&g.rem.time===hm&&S.remSent[g.id]!==t+hm&&!doneToday(g)){S.remSent[g.id]=t+hm;save();toast('Time for '+g.name+' ✦');buzz([20,80,20]);
+  GL().forEach(g=>{if(remToday(g,t)&&g.rem.time===hm&&S.remSent[g.id]!==t+hm&&!doneToday(g)){S.remSent[g.id]=t+hm;save();toast('Time for '+g.name+' ✦');buzz([20,80,20]);
     try{if('Notification' in window&&Notification.permission==='granted'){const body='Time for '+g.name+'. Log it to light its star.';
       if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(r=>r.showNotification('Constellation',{body,icon:'icons/icon-192.png',tag:g.id})).catch(()=>new Notification('Constellation',{body}));else new Notification('Constellation',{body})}}catch(e){}}})},20000);
 
 /* ---------- Today ---------- *//* ---------- Today ---------- */
 const EN=[['Drained',1],['Steady',2],['Sharp',3]];
+function planFor(e){
+  const open=GL().filter(g=>wk(g)<g.target||doneToday(g)||remToday(g));
+  const score=g=>{const need=g.effort==='deep'?2:1;const fit=(e||2)>=need?0:5;const gap=(g.target-wk(g))/g.target;return fit-gap-(doneToday(g)?9:0)-(remToday(g)?.5:0)};
+  let plan=[...open].sort((a,b)=>score(a)-score(b));
+  if(e===1)plan=plan.filter(g=>g.effort==='light'||doneToday(g)||remToday(g));
+  if(e===3)plan=plan.sort((a,b)=>(doneToday(a)-doneToday(b))||((b.effort==='deep')-(a.effort==='deep'))||score(a)-score(b));
+  return plan.slice(0,e===3?7:6)}
+const unitTxt=(g,v)=>v+' '+(g.unit||'');
+const wkAmt=g=>Object.entries(g.amt||{}).filter(([d])=>d>ago(7)).reduce((s,[,v])=>s+v,0);
+let amtFor=null,focusPick=null;
+const FOCUS_MINS=[15,25,45,60];
+function focusChoices(g){return `<div class="fchoose" role="group" aria-label="Focus length"><span class="sub">Focus for</span>${FOCUS_MINS.map(m=>`<button class="btn" data-act="focusGo" data-id="${g.id}" data-m="${m}">${m} min</button>`).join('')}<button class="btn" data-act="focusPickNo">Cancel</button></div>`}
+function goalRow(g){const a=AREAS[g.area],dn=doneToday(g),amtToday=g.amt&&g.amt[today()];
+  const btns=amtFor===g.id?`<div class="form" style="margin:0;flex-wrap:nowrap"><input type="number" id="amt_${g.id}" value="${g.amount||1}" min="0" step="any" inputmode="decimal" style="width:86px" aria-label="How many ${esc(g.unit||'')}"><button class="btn primary" data-act="logAmt" data-id="${g.id}">Save</button></div>`
+    :`${g.effort==='deep'&&!dn&&!S.focus?`<button class="btn" data-act="focusPick" data-id="${g.id}">Focus</button>`:''}<button class="btn ${dn?'done':'primary'}" data-act="log" data-id="${g.id}">${dn?(amtToday?esc(unitTxt(g,amtToday)):'Done'):'Log'}</button>`;
+  return `<div class="row grow-row"><span class="dot" style="background:${a.c}"></span><div class="grow">${esc(g.name)}${remToday(g)?`<span class="tag">${t12(g.rem.time)}</span>`:''}${S.season.focus.includes(g.id)?'<span class="tag">Season focus</span>':''}
+    <div class="sub">${g.amount?`${wkAmt(g)} of ${g.amount*g.target} ${esc(g.unit||'')} this week`:`${wk(g)} of ${g.target} this week`} · ${g.effort==='deep'?'Deep focus':'Light'}</div></div><div class="rbtn">${btns}</div></div>${focusPick===g.id?focusChoices(g):''}`}
+const ck=(done,title,sub,btn,extra)=>`<div class="ck${done?' ok':''}"><span class="cki" aria-hidden="true">${done?'✓':''}</span><div class="grow"><strong>${title}</strong>${sub?`<div class="sub">${sub}</div>`:''}</div>${btn||''}</div>${extra||''}`;
+const STARS3=n=>`<span class="st3" aria-label="${starTxt(n)} today">${[0,1,2].map(j=>`<i class="${j<n?'on':''}">★</i>`).join('')}</span>`;
 function viewToday(){
-  const e=S.checkins[today()];
-  let list='';
-  if(!e){list='<p class="sub">Tell me how you feel and I’ll build a realistic plan for today.</p>'}
-  else{
-    const open=S.goals.filter(g=>wk(g)<g.target||doneToday(g));
-    const score=g=>{const need=g.effort==='deep'?2:1;const fit=e>=need?0:5;const gap=(g.target-wk(g))/g.target;return fit-gap-(doneToday(g)?9:0)};
-    let plan=[...open].sort((a,b)=>score(a)-score(b));
-    if(e===1)plan=plan.filter(g=>g.effort==='light'||doneToday(g));
-    if(e===2)plan=plan.slice(0,5);
-    if(e===3)plan=plan.sort((a,b)=>(b.effort==='deep')-(a.effort==='deep')||score(a)-score(b)).slice(0,6);
-    const msg=e===1?'Low energy: only light actions today. Rest counts.':e===2?'Steady day: a balanced mix.':'You’re sharp: deep-focus work goes first.';
-    list=`<p class="sub">${msg}</p>`+(plan.length?plan.map(g=>{const a=AREAS[g.area];
-      return `<div class="row"><span class="dot" style="background:${a.c}"></span><div class="grow">${esc(g.name)}<span class="tag">${g.effort==='deep'?'Deep focus':'Light'}</span>${remToday(g)?`<span class="tag">at ${t12(g.rem.time)}</span>`:''}<div class="sub">${a.n} · ${wk(g)} of ${g.target} this week</div></div>
-      <button class="btn ${doneToday(g)?'done':'primary'}" data-act="log" data-id="${g.id}">${doneToday(g)?'Done':'Mark done'}</button></div>`}).join(''):'<p>Every goal is on track this week. Take the evening off.</p>');
-  }
-  const di=day(today()),G=S.dailyGoal;
-  return `<div class="card" style="margin-top:0"><h2>How’s your energy?</h2><div class="energy">${EN.map(([n,v])=>`<button class="btn" data-act="energy" data-v="${v}" aria-pressed="${e===v}">${n}</button>`).join('')}</div></div>
-  <div class="card"><h2>Today’s plan</h2>${list}</div>
-  <div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h3 style="margin:0">Daily goal</h3><span class="sub">${di.pts} of ${G} points · ${starTxt(di.stars)}</span></div><div class="bar"><i style="width:${Math.min(100,di.pts/G*100)}%;background:var(--accent)"></i></div>
-  <p class="sub" style="margin:8px 0 0">Each goal action, lesson and your affirmations earn a point. Momentum: ${momentum()} of the last 14 days had at least one action. Missing a day never resets anything.</p></div>`;
+  const nm=firstName(),h=new Date().getHours(),greet=h<12?'Good morning':h<18?'Good afternoon':'Good evening',di=day(today()),G=S.dailyGoal,e=S.checkins[today()],st=skyStats();
+  const hud=`<div class="hud"><div class="t" style="font-size:14px;color:#c9cdf2">${greet}${nm?', '+esc(nm):''} · ${new Date().toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'})}</div><div class="hrow">${STARS3(di.stars)}<span class="t">${st.pct}% of your sky lit this week</span></div></div>`;
+  const hero=`<div class="sky todaysky">${skyBox('main',GL(),{mini:true,hud})}<button class="skyopen" data-act="tab" data-t="sky" aria-label="Open your sky"></button></div>`;
+  const plan=planFor(e);
+  const L=LANGS[S.lang],lt=lessonToday(),c=curIdx(),dq=due(),lrn=learned().length,ql=QMAX-quizzesToday();
+  const dow=new Date().getDay(),wkKey=weekStart(today()),refl=S.reflect[wkKey],G0=GL();
+  const energy=e?`<button class="btn" data-act="energyClear">Change</button>`:'';
+  const energyRow=e?'':`<div class="energy ckx">${EN.map(([n,v])=>`<button class="btn" data-act="energy" data-v="${v}">${n}</button>`).join('')}</div>`;
+  const emsg=!e?'How are you feeling? Your plan adapts.':e===1?'Drained: only light actions today. Rest counts.':e===2?'Steady: a balanced mix.':'Sharp: deep-focus work goes first.';
+  let items=ck(true,'Affirmations','Said out loud today')
+    +ck(!!e,'Energy check-in',emsg,energy,energyRow)
+    +ck(di.met,`Goals · ${di.acts} of ${G} today`,plan.length?'Your plan for today. Log each one as you finish it.':'Every goal is on track this week. Take it easy.','',plan.length?`<div class="ckx">${plan.map(goalRow).join('')}</div>`:'');
+  items+=lt?ck(true,'Lesson',`${TOPICS[lt.i].t} in ${LANGS[lt.c].n}. The next one unlocks tomorrow.`)
+    :c===null?ck(true,'Lesson',`${L.n} course complete. Keep revising.`)
+    :ck(false,'Lesson',`${L.n} · lesson ${c+1}: ${TOPICS[c].t}`,`<button class="btn primary" data-act="goLearn" data-m="lesson">Start</button>`);
+  if(lrn)items+=dq.length?ck(false,'Revision cards',`${dq.length} card${dq.length===1?'':'s'} due`,`<button class="btn primary" data-act="goLearn" data-m="cards">Revise</button>`):ck(true,'Revision cards','All revised for today');
+  if(lrn||c)items+=ck(quizzesToday()>0,'Quiz (optional)',`${ql} of ${QMAX} left today`,ql?`<button class="btn" data-act="goLearn" data-m="quiz">Quiz</button>`:'');
+  if(dow===0||dow===6||(refl&&refl.done))items+=ck(!!(refl&&refl.done),'Weekly review',refl&&refl.done?'Done for this week':'Three quick questions about your week',refl&&refl.done?'':`<button class="btn primary" data-act="goReview" data-m="reflect">Reflect</button>`);
+  if(backupDue())items+=ck(false,'Back up your progress',S.lastBackup?'Last backup: '+longDate(S.lastBackup):'You haven’t saved a backup yet','<button class="btn" data-act="saveBackup">Back up</button>');
+  if(G0.length>=2&&!S.season.focus.length&&!seasonOver())items+=ck(false,'Choose this season’s focus','Pick up to 3 goals to put first for the next 12 weeks','<button class="btn" data-act="goReview" data-m="season">Choose</button>');
+  return hero+focusCard()+(seasonOver()?seasonEndCard():'')+profileCard()+`<div class="card checklist"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h2 style="margin:0">Today</h2>${STARS3(di.stars)}</div>
+  <p class="sub" style="margin:2px 0 6px">★ show up · ★★ affirmations and ${G} goal action${G===1?'':'s'} · ★★★ plus a lesson, revision or quiz</p>${items}</div>`;
 }
+/* ---------- Focus timer ---------- */
+const mmss=ms=>{const t=Math.ceil(ms/1000);return Math.floor(t/60)+':'+pad(t%60)};
+function focusCard(){const f=S.focus;if(!f)return '';const g=S.goals.find(x=>x.id===f.id);if(!g)return '';
+  const left=Math.max(0,f.end-Date.now()),frac=Math.min(1,1-left/(f.mins*60000));
+  return `<div class="card focus"><div class="sub">Focus session · ${f.mins} minutes</div><h2 style="margin:2px 0 0">${esc(g.name)}</h2>
+  <div class="ftimer"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--soft)" stroke-width="7"/><circle id="fRing" cx="60" cy="60" r="52" fill="none" stroke="${AREAS[g.area].c}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(frac*326.7).toFixed(1)} 326.7" transform="rotate(-90 60 60)"/></svg><div class="ftime" id="fT" role="timer">${mmss(left)}</div></div>
+  <p class="sub" style="text-align:center;margin:0">Stay with this one thing. When the timer ends, the session is logged and its star lights up${NAT?', even if your phone is locked':''}.</p>
+  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px"><button class="btn" data-act="focusEnd">Finish early and log</button><button class="btn" data-act="focusCancel">Cancel session</button></div></div>`}
+function completeFocus(full){const f=S.focus;if(!f)return;const g=S.goals.find(x=>x.id===f.id),T=today(),mins=full?f.mins:Math.max(1,Math.round((Date.now()-f.start)/60000));S.focus=null;
+  if(g){if(!g.log.includes(T))g.log.push(T);if(g.unit&&/min/i.test(g.unit)){g.amt=g.amt||{};g.amt[T]=(g.amt[T]||0)+mins}}
+  S.focusLog=S.focusLog||{};S.focusLog[T]=(S.focusLog[T]||0)+mins;
+  try{if(NAT&&NAT.cancelFocus)NAT.cancelFocus()}catch(e){}save();render();buzz([30,80,30]);skyBurst('main',6);toast(mins+' minutes of focus on '+(g?g.name:'your goal')+' ✦')}
+setInterval(()=>{if(!S||!S.focus)return;const f=S.focus,left=f.end-Date.now();if(left<=0){completeFocus(true);return}
+  const t=document.getElementById('fT'),r=document.getElementById('fRing');if(t)t.textContent=mmss(left);if(r)r.setAttribute('stroke-dasharray',((1-left/(f.mins*60000))*326.7).toFixed(1)+' 326.7')},1000);
+
+/* Logs tapped on Android notifications ("Mark done") arrive here. */
+function applyPending(){if(!NAT||!NAT.takePending)return;let a=[];try{a=JSON.parse(NAT.takePending()||'[]')}catch(e){}if(!a.length)return;let n=0;
+  a.forEach(x=>{const g=S.goals.find(y=>y.id===x.id);if(g&&!g.log.includes(x.date)){g.log.push(x.date);n++}});if(!n)return;save();render();setTimeout(()=>skyBurst('main',3+n),300);toast(n+' goal'+(n===1?'':'s')+' logged from notifications ✦')}
+/* Android home-screen widget: send it the current sky. */
+let wgT=null;
+function syncWidget(){if(!NAT||!NAT.updateWidget||!S||!S.onboarded)return;clearTimeout(wgT);wgT=setTimeout(()=>{try{
+  const gs=GL(),sign=mySign(),L=zodiacLayout(sign,gs.length),lit=L.st.map(()=>-1);gs.forEach((g,i)=>{lit[L.order[i]]=prog(g)});
+  const di=day(today());
+  NAT.updateWidget(JSON.stringify({sign:ZOD[sign].n,name:firstName(),pct:skyStats().pct,stars:di.stars,done:gs.filter(doneToday).length,total:gs.length,
+    st:L.st.map((p,i)=>[+(p.x/600).toFixed(3),+(p.y/VBH).toFixed(3),p.m,+lit[i].toFixed(2)]),ln:L.ln}))}catch(e){}},1200)}
+function reminderCard(){if(!NAT)return '';const[t,on]=NAT.getReminder().split('|'),ok=NAT.notificationsAllowed();
+  return `<div class="card"><div class="form" style="margin-top:0;align-items:center"><label class="grow" for="remT"><h3 style="margin:0">Daily reminder</h3><span class="sub">${on==='1'?(ok?'A notification nudges you each day at this time to say your affirmations.':'Notifications are blocked. Allow them for Constellation in your phone’s settings.'):'Off'}</span></label>
+  <input type="time" id="remT" value="${t}" style="width:130px"><button class="btn ${on==='1'?'':'primary'}" data-act="remToggle">${on==='1'?'Turn off':'Turn on'}</button></div></div>`}
 function momentum(){let n=0;for(let d=0;d<14;d++)if(S.goals.some(g=>g.log.includes(ago(d))))n++;return n}
+
+/* ---------- Settings ---------- */
+let confirmK=null,pendingRestore=null,bkText='';
+function backupData(){return JSON.stringify({app:'constellation',version:2,saved:new Date().toISOString(),data:S})}
+const bkName=()=>'constellation-backup-'+today()+'.json';
+function markBackup(){S.lastBackup=today();save();render();toast('Backup saved ✦ Keep the file somewhere safe, like iCloud Drive or Google Drive.')}
+window.__nativeSaved=ok=>{if(ok)markBackup();else toast('Backup not saved')};
+async function saveBackup(){const json=backupData(),name=bkName();
+  try{
+    if(NAT&&NAT.saveFile){NAT.saveFile(name,json);return}
+    if(IN_CLAUDE){const dl=await window.claude.use('downloads');if(!dl){toast('Saving files isn’t available here. Use “Copy backup text”.');return}await dl.save({filename:name,data:json});markBackup();return}
+    const f=new File([json],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Constellation backup'});markBackup();return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();a.remove();markBackup();
+  }catch(e){if(e&&(e.name==='AbortError'||e.code==='declined'))return;toast('The file wasn’t saved. Try “Copy backup text” instead.')}}
+async function copyBackup(){const t=backupData();try{await navigator.clipboard.writeText(t);markBackup()}catch(e){bkText=t;render();toast('Copy the text in the box below')}}
+function readBackup(text){try{const o=JSON.parse(text),d=o&&o.app==='constellation'?o.data:o;if(!d||!Array.isArray(d.goals))throw 0;pendingRestore={d,saved:o.saved||''};render();
+  setTimeout(()=>{const c=document.getElementById('restoreBox');if(c)c.scrollIntoView({behavior:'smooth',block:'center'})},50)}catch(e){toast('That isn’t a Constellation backup.')}}
+function doRestore(){if(!pendingRestore)return;const a0=S.affirm,al=S.affLog&&S.affLog[today()];S=pendingRestore.d;pendingRestore=null;migrate();S.onboarded=true;
+  if(a0&&a0.done&&a0.date===today()){S.affirm=a0;S.affLog[today()]=al||1}selected=null;quiz=null;lessonFin=null;viewIdx=null;save();syncRem();render();toast('Backup restored ✦');setTimeout(()=>skyBurst('main',5),400)}
+const backupDue=()=>{const used=Object.keys(IX().a).length;return used>=3&&(!S.lastBackup||S.lastBackup<=addD(today(),-7))};
+const segBtns=(act,cur,opts)=>`<div class="seg" role="group">${opts.map(([k,n])=>`<button data-act="${act}" data-v="${k}" aria-pressed="${cur===k}">${n}</button>`).join('')}</div>`;
+function viewSettings(){
+  const p=S.profile||{},arch=S.goals.filter(g=>g.archived);
+  const restore=pendingRestore?`<div class="card warn" id="restoreBox"><h3>Replace everything on this device?</h3><p class="sub" style="margin:0">The backup${pendingRestore.saved?' from '+esc(new Date(pendingRestore.saved).toLocaleString('en-CA',{dateStyle:'medium',timeStyle:'short'})):''} has ${pendingRestore.d.goals.length} goals. Restoring replaces all your current goals, history, lessons and settings on this device.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn primary" data-act="doRestore">Yes, restore the backup</button><button class="btn" data-act="cancelRestore">Cancel</button></div></div>`:'';
+  return `<div class="card" style="margin-top:0"><h2>Settings</h2><p class="sub" style="margin:0">Everything is stored on this device only.</p></div>
+  <div class="card"><h3>About you</h3><div class="form"><input type="text" id="sxName" value="${esc(p.name||'')}" maxlength="40" placeholder="Your name" aria-label="Your name">${bdayPick('sx',p.md?p.md.slice(0,2):0,p.md?p.md.slice(3,5):0)}<button class="btn" data-act="saveProfile" data-pre="sx">Save</button></div>
+  <p class="sub" style="margin:8px 0 0">${p.sign?'Your constellation is '+ZOD[p.sign].n+' ('+ZOD[p.sign].d+').':'Add your birthday to draw your constellation.'}</p></div>
+  <div class="card"><h3>Backup and restore</h3><p class="sub" style="margin:0">${S.lastBackup?'Last backup: '+longDate(S.lastBackup)+'.':'You haven’t made a backup yet.'} Your progress lives only on this device, so a backup is the only way to get it back if you lose your phone or move to a new one. Save one each week.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn primary" data-act="saveBackup">Save backup file</button><button class="btn" data-act="copyBackup">Copy backup text</button><label class="btn" for="bkFile" style="display:inline-flex;align-items:center">Restore from file</label><input type="file" id="bkFile" accept=".json,application/json,text/plain" style="position:absolute;width:1px;height:1px;opacity:0"></div>
+  ${bkText?`<textarea id="bkOut" readonly rows="4" style="width:100%;margin-top:10px">${esc(bkText)}</textarea>`:''}
+  <details style="margin-top:6px"><summary>Restore from pasted text</summary><textarea id="bkPaste" rows="4" placeholder="Paste backup text here" style="width:100%;margin-top:6px"></textarea><button class="btn" style="margin-top:6px" data-act="pasteRestore">Restore this text</button></details></div>
+  ${restore}
+  <div class="card"><h3>Features</h3>
+  <div class="row" style="border:0"><div class="grow"><strong>Spending and budgets</strong><div class="sub">A Money tab with a live budget tracker and monthly reports. ${S.mods.money?'On.':'Off: switch it on if you want to track spending.'}</div></div><button class="btn ${S.mods.money?'':'primary'}" data-act="modMoney">${S.mods.money?'Turn off':'Turn on'}</button></div>
+  <div class="row"><div class="grow"><strong>Sky animation</strong><div class="sub">Low power uses fewer stars and frames. Off keeps a still sky and saves the most battery.</div></div></div>${segBtns('anim',S.anim,[['full','Full'],['low','Low power'],['off','Off']])}
+  <div class="row"><label class="grow" for="goalSel"><strong>Daily goal</strong><div class="sub">Goal actions needed for a two-star day.</div></label><select id="goalSel">${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${n===S.dailyGoal?'selected':''}>${n} a day</option>`).join('')}</select></div></div>
+  ${reminderCard()}
+  <div class="card"><h3>Archived goals</h3>${arch.length?arch.map(g=>`<div class="row"><span class="dot" style="background:${AREAS[g.area].c}"></span><div class="grow">${esc(g.name)}<div class="sub">Archived ${g.archived===true?'':longDate(g.archived)} · ${g.log.length} day${g.log.length===1?'':'s'} logged</div></div>
+    ${confirmK==='del:'+g.id?`<button class="btn" data-act="delGoal" data-id="${g.id}" style="border-color:#d4564e;color:#d4564e">Delete forever</button><button class="btn" data-act="confirmNo">Keep</button>`:`<button class="btn" data-act="unarchive" data-id="${g.id}">Restore</button><button class="btn" data-act="confirmAsk" data-k="del:${g.id}" aria-label="Delete ${esc(g.name)}">Delete</button>`}</div>`).join(''):'<p class="sub" style="margin:0">None. Archived goals leave your sky but keep their history here.</p>'}</div>
+  <div class="card"><h3>Start over</h3><p class="sub" style="margin:0">Redo setup erases all goals, history, lessons and settings on this device.${S.lastBackup?'':' Save a backup first if you might want them back.'}</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" data-act="afAgain">Do today’s affirmations again</button>${confirmK==='redo'?`<button class="btn" data-act="redo" style="border-color:#d4564e;color:#d4564e">Yes, erase everything</button><button class="btn" data-act="confirmNo">Cancel</button>`:`<button class="btn" data-act="confirmAsk" data-k="redo">Redo setup…</button>`}</div></div>`;
+}
 
 /* ---------- Revision cards ----------
    Every phrase from a finished lesson becomes a card. Spaced repetition: cards you know come back
@@ -732,7 +880,7 @@ function viewCards(){
   ${front}${revealed?back:''}
   <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px">${revealed?`<button class="btn" data-act="grade" data-g="0" data-id="${c.k}">Again</button><button class="btn" data-act="grade" data-g="1" data-id="${c.k}">Hard</button><button class="btn primary" data-act="grade" data-g="2" data-id="${c.k}">Knew it</button>`:`<button class="btn primary" data-act="reveal">Show answer</button>`}</div></div>${stats}`;
 }
-function grade(k,g){const r=LSR(),c=r[k]||(r[k]={box:0,due:today()});
+function grade(k,g){const r=LSR(),c=r[k]||(r[k]={box:0,due:today()});S.revLog[today()]=(S.revLog[today()]||0)+1;
   if(g===0){c.box=0;c.due=today();cardLater=cardLater.filter(x=>x!==k);cardLater.push(k)}
   else if(g===1){c.due=addD(today(),1)}
   else{c.box=Math.min(INT.length-1,c.box+1);c.due=addD(today(),INT[c.box])}
@@ -851,17 +999,20 @@ function IX(){if(IXV===VER&&IXC)return IXC;const a={},ar={},ls={},lt={},qz={};
   Object.entries(S.L).forEach(([c,o])=>Object.entries(o.done).forEach(([i,d])=>{ls[d]=(ls[d]||0)+1;(lt[d]||(lt[d]=[])).push([c,+i])}));
   S.quizLog.forEach(q=>(qz[q.date]||(qz[q.date]=[])).push(q));
   IXC={a,ar,ls,lt,qz};IXV=VER;return IXC}
-function day(d){const X=IX(),acts=X.a[d]||0,les=X.ls[d]||0,aff=!!S.affLog[d],qz=X.qz[d]||[],pts=acts+les+(aff?1:0),G=S.dailyGoal;
-  const stars=pts===0&&!qz.length?0:(pts>=G&&aff&&(les||qz.length))?3:pts>=G?2:1;
-  return{acts,les,aff,qz,pts,stars,area:X.ar[d]||{},met:pts>=G}}
+/* One daily score, in stars:
+   ★ you showed up (affirmations or any activity) · ★★ affirmations + your daily number of goal actions ·
+   ★★★ all that plus some learning (a lesson, revision cards or a quiz). */
+function day(d){const X=IX(),acts=X.a[d]||0,les=X.ls[d]||0,aff=!!S.affLog[d],qz=X.qz[d]||[],rev=(S.revLog||{})[d]||0,G=S.dailyGoal,learn=!!(les||qz.length||rev),met=acts>=G;
+  const stars=!(acts||learn||aff)?0:(met&&aff)?(learn?3:2):1;
+  return{acts,les,aff,qz,rev,learn,pts:acts,stars,area:X.ar[d]||{},met}}
 const starTxt=n=>n?n+' star'+(n>1?'s':''):'no stars yet';
 const STARS=n=>[0,1,2].map(j=>`<i class="${j<n?'on':''}">★</i>`).join('');
 
 /* ---------- Review ---------- */
 let rmode='cal',cmo=0,selDay=null,ptype='month',poff=0,pcmp='prev';
 function viewReview(){
-  const m=[['cal','Calendar'],['perf','Performance'],['season','Season']];
-  return '<div class="seg" role="group" aria-label="Review sections">'+m.map(([k,n])=>`<button data-act="rmode" data-m="${k}" aria-pressed="${rmode===k}">${n}</button>`).join('')+'</div>'+(rmode==='cal'?viewCal():rmode==='perf'?viewPerf():viewSeason());
+  const m=[['cal','Calendar'],['perf','Trends'],['reflect','Reflect'],['season','Season']];
+  return '<div class="seg" role="group" aria-label="Review sections">'+m.map(([k,n])=>`<button data-act="rmode" data-m="${k}" aria-pressed="${rmode===k}">${n}</button>`).join('')+'</div>'+(rmode==='cal'?viewCal():rmode==='perf'?viewPerf():rmode==='reflect'?viewReflect():viewSeason());
 }
 function metrics(days,cut){
   const T=today(),ds=days.filter(d=>d<=T).slice(0,cut==null?undefined:cut);
@@ -881,23 +1032,22 @@ function viewCal(){
   if(!selDay||!selDay.startsWith(days[0].slice(0,7)))selDay=days.includes(T)?T:days.filter(d=>d<=T).pop()||days[0];
   const M=metrics(days);
   const cells=Array(lead).fill('<span></span>').join('')+days.map(d=>{const ft=d>T,x=ft?null:day(d),n=+d.slice(8);
-    return `<button class="cd${d===T?' td':''}${d===selDay?' sl':''}${ft?' ft':''}${x&&x.met?' gm':''}" ${ft?'disabled':`data-act="day" data-day="${d}"`} aria-pressed="${d===selDay}" aria-label="${longDate(d)}${x?': '+starTxt(x.stars)+', '+x.pts+' points':''}">${x?`<span class="fl" style="height:${Math.min(100,x.pts/G*100)}%"></span>`:''}<span class="n">${n}</span><span class="st">${x?STARS(x.stars):''}</span></button>`}).join('');
+    return `<button class="cd${d===T?' td':''}${d===selDay?' sl':''}${ft?' ft':''}${x&&x.met?' gm':''}" ${ft?'disabled':`data-act="day" data-day="${d}"`} aria-pressed="${d===selDay}" aria-label="${longDate(d)}${x?': '+starTxt(x.stars)+', '+x.acts+' goal actions':''}">${x?`<span class="fl" style="height:${Math.min(100,x.pts/G*100)}%"></span>`:''}<span class="n">${n}</span><span class="st">${x?STARS(x.stars):''}</span></button>`}).join('');
   const wd=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>`<div class="wd">${w}</div>`).join('');
   return `<div class="card" style="margin-top:0"><div class="pnav"><button class="btn" data-act="cmo" data-d="1" aria-label="Earlier month">‹</button><h2>${base.toLocaleString('en-CA',{month:'long',year:'numeric'})}</h2><button class="btn" data-act="cmo" data-d="-1" aria-label="Later month" ${cmo===0?'disabled':''}>›</button></div>
-  <div class="kpis">${kpi('Stars earned',M.stars,'of '+M.n*3+' possible')}${kpi('Daily goal met',M.goal+' days',M.n?Math.round(M.goal/M.n*100)+'% of days':'')}${kpi('Active days',M.active,'best run '+M.best+' days')}${kpi('Current streak',streakNow()+' days','days in a row with a star')}</div>
+  <div class="kpis">${kpi('Stars earned',M.stars,'of '+M.n*3+' possible')}${kpi('Daily goal met',M.goal+' days',M.n?Math.round(M.goal/M.n*100)+'% of days':'')}${kpi('Days with a star',M.active,'of '+M.n+' so far')}</div>
   <div class="cal swipe" data-swipe="cmo" role="group" aria-label="Days of the month">${wd}${cells}</div>
-  <div class="lgd" style="margin-top:10px"><span><b style="color:var(--gold)">★</b> some activity</span><span><b style="color:var(--gold)">★★</b> daily goal met</span><span><b style="color:var(--gold)">★★★</b> goal + affirmations + a lesson or quiz</span><span>Shading shows progress to your goal. Swipe the calendar to change month.</span></div></div>
-  ${dayDetail(selDay)}
-  <div class="card"><div class="form" style="margin-top:0;align-items:center"><label for="goalSel" class="grow"><h3 style="margin:0">Daily goal</h3><span class="sub">Each goal action, lesson and your affirmations earn one point.</span></label><select id="goalSel">${[1,2,3,4,5,6,7,8,10,12].map(n=>`<option value="${n}" ${n===G?'selected':''}>${n} point${n>1?'s':''} a day</option>`).join('')}</select></div></div>`;
+  <div class="lgd" style="margin-top:10px"><span><b style="color:var(--gold)">★</b> showed up</span><span><b style="color:var(--gold)">★★</b> affirmations + daily goal</span><span><b style="color:var(--gold)">★★★</b> plus a lesson, revision or quiz</span><span>Swipe to change month.</span></div></div>
+  ${dayDetail(selDay)}`;
 }
 function dayDetail(d){
-  const x=day(d),X=IX(),gs=S.goals.filter(g=>g.log.includes(d)),e=S.checkins[d],sp=S.tx.filter(t=>t.date===d&&t.type==='out').reduce((s,t)=>s+t.amt,0);
-  const items=[...gs.map(g=>`<div class="row"><span class="dot" style="background:${AREAS[g.area].c}"></span><div class="grow">${esc(g.name)}<div class="sub">${AREAS[g.area].n}</div></div><span class="sub">+1</span></div>`),
-    ...(X.lt[d]||[]).map(([c,i])=>`<div class="row"><span class="dot" style="background:var(--accent)"></span><div class="grow">Lesson: ${TOPICS[i].t}<div class="sub">${LANGS[c].n}</div></div><span class="sub">+1</span></div>`),
-    ...x.qz.map(q=>`<div class="row"><span class="dot" style="background:var(--muted)"></span><div class="grow">${LANGS[q.lang]?LANGS[q.lang].n:''} quiz<div class="sub">${q.score} of ${q.total} correct</div></div></div>`)];
+  const x=day(d),X=IX(),gs=S.goals.filter(g=>g.log.includes(d)),e=S.checkins[d],sp=S.mods.money?S.tx.filter(t=>t.date===d&&t.type==='out').reduce((s,t)=>s+t.amt,0):0,fm=(S.focusLog||{})[d];
+  const items=[...gs.map(g=>`<div class="row"><span class="dot" style="background:${AREAS[g.area].c}"></span><div class="grow">${esc(g.name)}${g.amt&&g.amt[d]?' · '+esc(unitTxt(g,g.amt[d])):''}<div class="sub">${AREAS[g.area].n}${g.notes&&g.notes[d]?' · '+esc(g.notes[d]):''}</div></div></div>`),
+    ...(X.lt[d]||[]).map(([c,i])=>`<div class="row"><span class="dot" style="background:var(--accent)"></span><div class="grow">Lesson: ${TOPICS[i].t}<div class="sub">${LANGS[c].n}</div></div></div>`),
+    ...x.qz.map(q=>`<div class="row"><span class="dot" style="background:var(--muted)"></span><div class="grow">${LANGS[q.lang]?LANGS[q.lang].n:''} quiz<div class="sub">${q.score} of ${q.total} correct</div></div></div>`),
+    ...(x.rev?[`<div class="row"><span class="dot" style="background:var(--muted)"></span><div class="grow">Revision<div class="sub">${x.rev} card${x.rev===1?'':'s'} revised</div></div></div>`]:[])];
   return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><h2 style="margin:0">${longDate(d)}</h2><span style="color:var(--gold);font-size:20px;letter-spacing:2px" aria-label="${starTxt(x.stars)}">${[0,1,2].map(j=>j<x.stars?'★':'☆').join('')}</span></div>
-  <div class="sub">${x.pts} of ${S.dailyGoal} points${x.met?' · daily goal met':''} · affirmations ${x.aff?'said':'not done'}${e?' · energy '+EN[e-1][0].toLowerCase():''}${sp?' · spent '+money(sp):''}</div>
-  <div class="bar"><i style="width:${Math.min(100,x.pts/S.dailyGoal*100)}%;background:var(--accent)"></i></div>
+  <div class="sub">${x.acts} of ${S.dailyGoal} goal actions${x.met?' · daily goal met':''} · affirmations ${x.aff?'said':'not done'}${e?' · energy '+EN[e-1][0].toLowerCase():''}${fm?' · '+fm+' min focus':''}${sp?' · spent '+money(sp):''}</div>
   ${items.length?items.join(''):'<p class="sub">Nothing logged this day.</p>'}</div>`;
 }
 const kpi=(l,v,s,dl)=>`<div class="kpi"><div class="sub">${l}</div><b>${v}</b><div class="dl${dl?' '+dl[1]:''}">${dl?dl[0]:esc(s||'')}</div></div>`;
@@ -938,9 +1088,9 @@ function viewPerf(){
   if(!A.n)return ctl+`<div class="card" style="margin-top:0">${nav}<p class="sub">This period hasn’t started yet.</p></div>`;
   const aA=acc(A),aB=acc(B);
   const kp=`<div class="kpis">${kpi('Stars earned',A.stars,'',dl(A.stars,B.stars))}${kpi('Daily goal met',Math.round(A.goal/A.n*100)+'%','',B.n?dl(A.goal/A.n*100,B.goal/B.n*100,'pt'):null)}${kpi('Goal actions',A.acts,'',dl(A.acts,B.acts))}${kpi('Lessons done',A.les,'',dl(A.les,B.les))}${kpi('Quiz accuracy',aA==null?'–':Math.round(aA)+'%',aA==null?'no quizzes':'nothing to compare',aA!=null&&aB!=null?dl(aA,aB,'pt'):null)}${kpi('Affirmation days',A.aff+' of '+A.n,'',dl(A.aff,B.aff))}</div>`;
-  const per=P.buckets.some(b=>b.avg)?'Average points per day':'Points per day';
+  const per=P.buckets.some(b=>b.avg)?'Goal actions per day (average)':'Goal actions per day';
   const ptsF=d=>day(d).pts;
-  const c1={kind:'bar',labels:P.buckets.map(b=>b.l),full:P.buckets.map(b=>b.f),cur:P.buckets.map(b=>bucketVal(b,ptsF)),prev:Q.buckets.map(b=>bucketVal(b,ptsF)).slice(0,P.buckets.length),goal:S.dailyGoal,curName:P.name,prevName:cmpName,f:v=>v==null?'–':(Math.round(v*10)/10)+' pts'};
+  const c1={kind:'bar',labels:P.buckets.map(b=>b.l),full:P.buckets.map(b=>b.f),cur:P.buckets.map(b=>bucketVal(b,ptsF)),prev:Q.buckets.map(b=>bucketVal(b,ptsF)).slice(0,P.buckets.length),goal:S.dailyGoal,curName:P.name,prevName:cmpName,f:v=>v==null?'–':String(Math.round(v*10)/10)};
   const c2={kind:'line',labels:c1.labels,full:c1.full,cur:P.buckets.map(bucketQuiz),prev:Q.buckets.map(bucketQuiz).slice(0,P.buckets.length),max:100,curName:P.name,prevName:cmpName,f:v=>v==null?'no quiz':Math.round(v)+'%'};
   const hasQ=c2.cur.some(v=>v!=null)||c2.prev.some(v=>v!=null);
   const lg=`<div class="lgd"><span><i class="sw"></i>${esc(P.name)}</span><span><i class="sw pv"></i>${esc(cmpName)}</span>${c1.goal?'<span><i class="sw gl"></i>Daily goal</span>':''}</div>`;
@@ -948,45 +1098,77 @@ function viewPerf(){
   const areas=Object.entries(AREAS).filter(([k])=>A.area[k]||B.area[k]).map(([k,a])=>{const x=A.area[k]||0,y=B.area[k]||0,p=y?Math.round((x-y)/y*100):null;
     return `<div class="hbar"><div class="hd"><span><i class="dot" style="background:${a.c};display:inline-block;margin-right:8px"></i>${a.n}</span><span class="sub">${x} vs ${y}${p===null?'':` (${p>0?'+':''}${p}%)`}</span></div><div class="bar"><i style="width:${x/amx*100}%;background:${a.c}"></i></div><div class="bar" style="height:4px;margin-top:3px"><i style="width:${y/amx*100}%;background:var(--muted);opacity:.55"></i></div></div>`}).join('')||'<p class="sub">No goal actions in either period.</p>';
   const wdN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],wav=A.wd.map((v,i)=>A.wdn[i]?v/A.wdn[i]:0),wmx=Math.max(.1,...wav);
-  const wdr=wav.map((v,i)=>`<div class="hbar"><div class="hd"><span>${wdN[i]}</span><span class="sub">${A.wdn[i]?v.toFixed(1)+' pts/day':'–'}</span></div><div class="bar"><i style="width:${v/wmx*100}%;background:var(--accent)"></i></div></div>`).join('');
+  const wdr=wav.map((v,i)=>`<div class="hbar"><div class="hd"><span>${wdN[i]}</span><span class="sub">${A.wdn[i]?v.toFixed(1)+' a day':'–'}</span></div><div class="bar"><i style="width:${v/wmx*100}%;background:var(--accent)"></i></div></div>`).join('');
   const dist=[3,2,1,0].map(n=>`<div class="hbar"><div class="hd"><span style="color:var(--gold)">${n?'★'.repeat(n):'<span class="sub">No stars</span>'}</span><span class="sub">${A.dist[n]} day${A.dist[n]===1?'':'s'}</span></div><div class="bar"><i style="width:${A.dist[n]/A.n*100}%;background:${n?'var(--gold)':'var(--muted)'}"></i></div></div>`).join('');
   const tbl=`<details><summary>Show as a table</summary><div class="scroll"><table><thead><tr><th>Period</th><th>${esc(P.name)}</th><th>${esc(cmpName)}</th><th>Quiz %</th></tr></thead><tbody>${c1.labels.map((l,i)=>`<tr><td>${esc(c1.full[i])}</td><td>${c1.f(c1.cur[i])}</td><td>${c1.f(c1.prev[i])}</td><td>${c2.f(c2.cur[i])}</td></tr>`).join('')}</tbody></table></div></details>`;
   return ctl+`<div class="card swipe" data-swipe="poff" style="margin-top:0">${nav}</div><div class="card">${kp}</div>
   <div class="card"><h2>${per}</h2>${lg}${chartSlot(c1)}${tbl}</div>
   <div class="card"><h2>Insights</h2>${perfInsights(A,B,P,cmpName).map(t=>`<div class="insight">${t}</div>`).join('')}</div>
   <div class="card"><h2>Goal actions by area</h2><div class="sub">Coloured bar: ${esc(P.name)}. Thin grey bar: ${esc(cmpName)}.</div>${areas}</div>
-  ${hasQ?`<div class="card"><h2>Quiz accuracy</h2>${lg.replace(/<span><i class="sw gl"><\/i>Daily goal<\/span>/,'')}${chartSlot(c2)}<p class="sub" style="margin:6px 0 0">${A.les} lesson${A.les===1?'':'s'} completed this period, ${B.les} in ${esc(cmpName)}.</p></div>`:''}
-  <div class="card"><h2>Weekly rhythm</h2><div class="sub">Average points by day of the week, ${esc(P.name)}.</div>${wdr}</div>
-  <div class="card"><h2>Star days</h2>${dist}</div>`;
+  <details class="more card"><summary>More charts: quiz accuracy, weekly rhythm, star days</summary>
+  ${hasQ?`<div class="sub2"><h2>Quiz accuracy</h2>${lg.replace(/<span><i class="sw gl"><\/i>Daily goal<\/span>/,'')}${chartSlot(c2)}<p class="sub" style="margin:6px 0 0">${A.les} lesson${A.les===1?'':'s'} completed this period, ${B.les} in ${esc(cmpName)}.</p></div>`:''}
+  <div class="sub2"><h2>Weekly rhythm</h2><div class="sub">Average goal actions by day of the week, ${esc(P.name)}.</div>${wdr}</div>
+  <div class="sub2"><h2>Star days</h2>${dist}</div></details>`;
 }
 function perfInsights(A,B,P,cn){
   const o=[],pc=(a,b)=>b?Math.round((a-b)/b*100):null,low=s=>s.replace('This week','this week');
   const d=pc(A.pts,B.pts);
-  if(d!==null)o.push(`You earned <strong>${A.pts} points</strong> in ${low(P.name)}, ${d>=0?'up':'down'} ${Math.abs(d)}% on ${low(cn)} (${B.pts}).`);
-  else o.push(`You earned <strong>${A.pts} points</strong> in ${low(P.name)}. There’s no earlier data to compare with yet.`);
+  if(d!==null)o.push(`You logged <strong>${A.pts} goal actions</strong> in ${low(P.name)}, ${d>=0?'up':'down'} ${Math.abs(d)}% on ${low(cn)} (${B.pts}).`);
+  else o.push(`You logged <strong>${A.pts} goal actions</strong> in ${low(P.name)}. There’s no earlier data to compare with yet.`);
   if(B.n){const a=Math.round(A.goal/A.n*100),b=Math.round(B.goal/B.n*100);o.push(a>=b?`Consistency improved: you met your daily goal on ${a}% of days, against ${b}% before.`:`You met your daily goal on ${a}% of days, down from ${b}%. A lighter daily goal might suit this stretch.`)}
   const ch=Object.keys(AREAS).map(k=>[k,(A.area[k]||0)-(B.area[k]||0)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
   if(ch.length&&ch[0][1]>0)o.push(`<strong>${AREAS[ch[0][0]].n}</strong> grew the most, with ${ch[0][1]} more actions.`);
   if(ch.length&&ch[ch.length-1][1]<0){const w=ch[ch.length-1];o.push(`<strong>${AREAS[w[0]].n}</strong> slipped, with ${-w[1]} fewer actions. One small step there would rebalance your sky.`)}
   if(A.n>=7){const av=A.wd.map((v,i)=>A.wdn[i]?v/A.wdn[i]:-1),bi=av.indexOf(Math.max(...av)),wi=av.indexOf(Math.min(...av.filter(x=>x>=0)));
-    const N=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];if(bi!==wi)o.push(`${N[bi]}s are your strongest day (${av[bi].toFixed(1)} pts), ${N[wi]}s your quietest (${av[wi].toFixed(1)}).`)}
+    const N=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];if(bi!==wi)o.push(`${N[bi]}s are your strongest day (${av[bi].toFixed(1)} goal actions), ${N[wi]}s your quietest (${av[wi].toFixed(1)}).`)}
   const aA=A.qT?A.qS/A.qT*100:null,aB=B.qT?B.qS/B.qT*100:null;
   if(aA!=null&&aB!=null)o.push(`Quiz accuracy ${aA>=aB?'rose':'fell'} from ${Math.round(aB)}% to ${Math.round(aA)}%.${aA<aB?' The mixed quizzes bring back your weakest phrases, so keep at it.':''}`);
   else if(aA!=null)o.push(`Quiz accuracy is ${Math.round(aA)}% across ${A.qN} quiz${A.qN===1?'':'zes'}.`);
   if(A.n>=5)o.push(`You said your affirmations on ${A.aff} of ${A.n} days.`);
   const av=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null,hi=av(A.en[3]),lo=av(A.en[1]);
-  if(A.en[3].length>=2&&A.en[1].length>=2)o.push(`On sharp-energy days you averaged ${hi.toFixed(1)} points, against ${lo.toFixed(1)} on drained days.`);
-  if(A.best>=3)o.push(`Your longest run of active days was ${A.best} in a row.`);
+  if(A.en[3].length>=2&&A.en[1].length>=2)o.push(`On sharp-energy days you averaged ${hi.toFixed(1)} goal actions, against ${lo.toFixed(1)} on drained days.`);
   return o}
 
+const seasonDay=()=>Math.max(0,Math.floor((D(today())-D(S.season.start))/864e5));
+const seasonOver=()=>seasonDay()>=84;
+function seasonStats(){const days=[];for(let d=S.season.start;d<=today()&&days.length<84;d=addD(d,1))days.push(d);const M=metrics(days),last=days[days.length-1]||today();
+  const fg=S.season.focus.map(id=>S.goals.find(g=>g.id===id)).filter(Boolean).map(g=>{const done=g.log.filter(d=>d>=S.season.start&&d<=last).length,exp=Math.max(1,Math.round(g.target*days.length/7));return{g,done,exp,pct:Math.min(100,Math.round(done/exp*100))}});
+  const top=Object.entries(M.area).sort((a,b)=>b[1]-a[1])[0];return{days,M,fg,top}}
+const hbar=(l,r,pct,c)=>`<div class="hbar"><div class="hd"><span>${l}</span><span class="sub">${r}</span></div><div class="bar"><i style="width:${pct}%;background:${c}"></i></div></div>`;
+function seasonEndCard(){const{M,fg,top}=seasonStats();
+  return `<div class="card seasonend"><div class="sub">Season complete</div><h2>${esc(S.season.name||'Your season')}: 12 weeks done</h2>
+  <div class="kpis">${kpi('Stars earned',M.stars,'of '+M.n*3+' possible')}${kpi('Daily goal met',(M.n?Math.round(M.goal/M.n*100):0)+'%','of days')}${kpi('Goal actions',M.acts,'')}${kpi('Lessons',M.les,'')}</div>
+  ${fg.length?'<h3 style="margin-top:14px">Focus goals</h3>'+fg.map(x=>hbar(esc(x.g.name),x.done+' of about '+x.exp+' · '+x.pct+'%',x.pct,AREAS[x.g.area].c)).join(''):''}
+  ${top?`<p class="sub" style="margin-top:10px">Your strongest area was <strong>${AREAS[top[0]].n}</strong>.</p>`:''}
+  <h3 style="margin-top:14px">Start your next season</h3><div class="form"><input type="text" id="nsName" maxlength="40" placeholder="Name your next season"><button class="btn primary" data-act="newSeason">Start next season</button></div></div>`}
 function viewSeason(){
-  const wkNo=Math.min(12,Math.floor((D(today())-D(S.season.start))/6048e5)+1);
-  const bars=Object.entries(AREAS).map(([k,a])=>{const r=areaRatio(k);return r===null?'':`<div class="hbar"><div class="hd"><span>${a.n}</span><span class="sub">${Math.round(r*100)}%</span></div><div class="bar"><i style="width:${r*100}%;background:${a.c}"></i></div></div>`}).join('');
-  return `<div class="card" style="margin-top:0"><h2>Your season</h2><div class="form" style="margin-top:0"><input type="text" id="sName" value="${esc(S.season.name)}" aria-label="Season theme" maxlength="40"><button class="btn" data-act="rename">Save theme</button></div>
-  <div class="sub" style="margin-top:8px">Week ${wkNo} of 12</div><div class="bar"><i style="width:${wkNo/12*100}%;background:var(--accent)"></i></div></div>
+  const wkNo=Math.min(12,Math.floor(seasonDay()/7)+1),G0=GL(),F=S.season.focus,{fg}=seasonStats();
+  const bars=Object.entries(AREAS).map(([k,a])=>{const r=areaRatio(k);return r===null?'':hbar(a.n,Math.round(r*100)+'%',r*100,a.c)}).join('');
+  const past=(S.seasons||[]).slice().reverse().map(x=>`<div class="row"><div class="grow"><strong>${esc(x.name)}</strong><div class="sub">${shortDate(x.start)} – ${shortDate(x.end)} · ${x.stars} stars · daily goal met ${x.goalPct}% of days</div></div></div>`).join('');
+  return (seasonOver()?seasonEndCard():'')+`<div class="card" style="margin-top:0"><h2>Your season</h2><div class="form" style="margin-top:0"><input type="text" id="sName" value="${esc(S.season.name)}" aria-label="Season name" maxlength="40" placeholder="Name this season"><button class="btn" data-act="rename">Save name</button></div>
+  <div class="sub" style="margin-top:8px">${seasonOver()?'All 12 weeks done':'Week '+wkNo+' of 12 · started '+longDate(S.season.start)}</div><div class="bar"><i style="width:${Math.min(100,seasonDay()/84*100)}%;background:var(--accent)"></i></div></div>
+  <div class="card"><h2>Season focus</h2><p class="sub" style="margin:0 0 8px">Choose up to 3 goals to put first for these 12 weeks. They get a gold marker in your sky and a tag in your daily plan.</p>
+  <div class="chips2">${G0.map(g=>`<button class="chip2" data-act="sFocus" data-id="${g.id}" aria-pressed="${F.includes(g.id)}"><i class="dot" style="background:${AREAS[g.area].c}"></i>${esc(g.name)}</button>`).join('')||'<span class="sub">Add goals first.</span>'}</div>
+  ${fg.length?'<div style="margin-top:10px">'+fg.map(x=>hbar(esc(x.g.name),x.done+' of about '+x.exp+' so far',x.pct,AREAS[x.g.area].c)).join('')+'</div>':''}</div>
   <div class="card"><h2>This week by area</h2><div class="sub">Share of weekly targets completed in the last 7 days.</div>${bars}</div>
   <div class="card"><h2>What the sky shows</h2>${insights().map(t=>`<div class="insight">${t}</div>`).join('')||'<div class="sub">Log a few actions and insights will appear here.</div>'}</div>
-  <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="afAgain">Do today’s affirmations again</button><button class="btn" data-act="redo">Redo setup (starts fresh)</button></div>`;
+  ${past?`<div class="card"><h2>Past seasons</h2>${past}</div>`:''}`;
+}
+/* ---------- Weekly review ---------- */
+const weekStart=d=>addD(d,-((D(d).getDay()+6)%7));
+const RQ=[['good','What went well this week?'],['hard','What got in the way?'],['change','One thing to change next week']];
+function viewReflect(){
+  const ws=weekStart(today()),days=[];for(let i=0;i<7;i++){const d=addD(ws,i);if(d<=today())days.push(d)}
+  const M=metrics(days),r=S.reflect[ws]||{},prev=S.reflect[addD(ws,-7)],top=Object.entries(M.area).sort((a,b)=>b[1]-a[1])[0];
+  const past=Object.keys(S.reflect).filter(k=>k!==ws&&S.reflect[k].done).sort().reverse().slice(0,10).map(k=>{const x=S.reflect[k];
+    return `<details class="pastr"><summary>Week of ${shortDate(k)}</summary>${RQ.map(([q,t])=>x[q]?`<p style="margin:6px 0"><span class="sub">${t}</span><br>${esc(x[q])}</p>`:'').join('')}</details>`}).join('');
+  return `<div class="card" style="margin-top:0"><div class="sub">Week of ${shortDate(ws)}</div><h2>Weekly review</h2>
+  <div class="kpis">${kpi('Stars',M.stars,'of '+M.n*3)}${kpi('Daily goal met',M.goal+' of '+M.n+' days','')}${kpi('Sky lit',skyStats().pct+'%','this week')}${kpi('Lessons',M.les,'')}</div>
+  ${top?`<p class="sub" style="margin:10px 0 0">Most of your effort went to <strong>${AREAS[top[0]].n}</strong>.</p>`:''}
+  ${prev&&prev.change?`<p class="lastplan">Last week you planned to: <strong>${esc(prev.change)}</strong></p>`:''}
+  ${RQ.map(([k,t])=>`<label class="rq" for="rf_${k}">${t}</label><textarea id="rf_${k}" data-rf="${k}" rows="2" maxlength="400" style="width:100%">${esc(r[k]||'')}</textarea>`).join('')}
+  <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn ${r.done?'done':'primary'}" data-act="reflDone">${r.done?'Review done':'Finish weekly review'}</button><span class="sub">Saves as you type.</span></div></div>
+  ${past?`<div class="card"><h2>Past reviews</h2>${past}</div>`:''}`;
 }
 function insights(){
   const out=[];
@@ -1031,6 +1213,7 @@ document.addEventListener('pointerover',e=>{const t=e.target.closest&&e.target.c
   tip.innerHTML=`<strong>${esc(s.full[i])}</strong><br>${esc(s.curName)}: ${esc(s.f(s.cur[i]))}<br>${esc(s.prevName)}: ${esc(s.f(s.prev[i]))}`;
   const r=t.getBoundingClientRect();tip.style.left=Math.min(innerWidth-230,Math.max(8,r.left+r.width/2-80))+'px';tip.style.top=Math.max(8,r.top-74)+'px';tip.classList.add('on')});
 document.addEventListener('scroll',()=>tip.classList.remove('on'),true);
+document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('details.more'))drawCharts()},true);
 
 /* ---------- Money ---------- */
 let mmode='live',rmo=0,editB=false;
@@ -1108,24 +1291,24 @@ const SUG={body:[['Strength workout',3,'deep'],['10-minute walk',5,'light'],['St
  money:[['Log spending',3,'light'],['Review budget',1,'light'],['Move money to savings',1,'light']],
  joy:[['Play music',3,'light'],['Time outdoors',3,'light'],['Hobby time',3,'light']]};
 const WTS={Groceries:30,Dining:14,Transport:16,Fun:14,Health:10,Other:16};
-const newOb=()=>({step:0,uname:S&&S.profile&&S.profile.name||'',dob:S&&S.profile&&S.profile.dob||'',name:'My first season',sel:{},income:'',rent:'',sv:'20',bud:null,err:'',lang:S&&S.lang||'es'});
+const newOb=()=>({step:0,uname:S&&S.profile&&S.profile.name||'',dob:S&&S.profile&&S.profile.md||'',name:'My first season',sel:{},income:'',rent:'',sv:'20',bud:null,err:'',lang:S&&S.lang||'es'});
 let ob=null;
 function suggestBud(){const I=+ob.income||0,R=+ob.rent||0,sv=+ob.sv||0,Dd=Math.max(0,I*(1-sv/100)-R),b={};
   Object.entries(WTS).forEach(([c,w])=>b[c]=Math.round(Dd*w/100/5)*5);b.Rent=R;return b}
 function viewOnboard(){
   const nav=(next,label)=>`<div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">${ob.step>0?'<button class="btn" data-act="obBack">Back</button>':''}<button class="btn primary" data-act="${next}">${label}</button></div>`;
   const err=ob.err?`<p class="err" role="alert">${esc(ob.err)}</p>`:'';
-  const hd=t=>`<div class="steps" aria-hidden="true">${[0,1,2,3].map(i=>`<i class="${i<=ob.step?'on':''}"></i>`).join('')}</div><div class="sub">${ob.step===0?'Welcome':'Step '+ob.step+' of 3'}</div><h2>${t}</h2>`;
+  const hd=t=>`<div class="steps" aria-hidden="true">${[0,1].map(i=>`<i class="${i<=ob.step?'on':''}"></i>`).join('')}</div><div class="sub">${ob.step===0?'Step 1 of 2 · About you':'Step 2 of 2 · Your goals'}</div><h2>${t}</h2>`;
   if(ob.step===0)return obPrev()+`<div class="card" style="margin-top:0">${hd('Set up your constellation')}<p class="sub" style="margin:0 0 12px">Your birthday sets your zodiac constellation. Each goal you choose becomes one of its stars, and they light up as you keep your goals.</p>
     <label class="sub" for="obUname">Your name</label><div class="form" style="margin-top:4px"><input type="text" id="obUname" data-ob="uname" value="${esc(ob.uname)}" maxlength="40" autocomplete="given-name" placeholder="First name"></div>
-    <label class="sub" for="obDob" style="display:block;margin-top:12px">Date of birth</label><div class="form" style="margin-top:4px"><input type="date" id="obDob" data-ob="dob" value="${esc(ob.dob)}" max="${today()}" min="1900-01-01">${ob.dob&&signOf(ob.dob)?`<span class="tag" style="align-self:center">${ZOD[signOf(ob.dob)].n} · ${ZOD[signOf(ob.dob)].d}</span>`:''}</div>
+    <label class="sub" for="obMon" style="display:block;margin-top:12px">Birthday</label><div class="form" style="margin-top:4px">${bdayPick('ob',ob.mon||(ob.dob?ob.dob.slice(0,2):0),ob.day||(ob.dob?ob.dob.slice(3,5):0))}${ob.dob&&signOf(ob.dob)?`<span class="tag" style="align-self:center">${ZOD[signOf(ob.dob)].n} · ${ZOD[signOf(ob.dob)].d}</span>`:''}</div><p class="sub" style="margin:6px 0 0">Month and day only. No birth year is needed or stored.</p>
     <div style="margin-top:12px"></div>
-    <label class="sub" for="obName">Name your first season</label><div class="form" style="margin-top:4px"><input type="text" id="obName" data-ob="name" value="${esc(ob.name)}" maxlength="40"></div>
+    <label class="sub" for="obName" style="display:block;margin-top:12px">Name your first 12-week season</label><div class="form" style="margin-top:4px"><input type="text" id="obName" data-ob="name" value="${esc(ob.name)}" maxlength="40"></div>
     <label class="sub" for="obLang" style="display:block;margin-top:12px">Language you want to learn</label><div class="form" style="margin-top:4px"><select id="obLang" data-ob="lang">${Object.entries(LANGS).map(([k,l])=>`<option value="${k}" ${ob.lang===k?'selected':''}>${l.n}</option>`).join('')}</select></div>${nav('obNext','Get started')}
 </div>`;
   if(ob.step===1)return obPrev()+`<div class="card" style="margin-top:0">${hd('What do you want to work on?')}<p class="sub" style="margin:0">Choose a few. You can add or remove goals any time.</p>`+
     Object.entries(AREAS).map(([k,a])=>`<div style="margin-top:14px"><strong style="color:var(--text)"><i class="dot" style="background:${a.c};display:inline-block;margin-right:8px"></i>${a.n}</strong>`+
-      SUG[k].map((s,i)=>`<label class="row" style="cursor:pointer"><input type="checkbox" data-sel="${k}|${i}" ${ob.sel[k+'|'+i]?'checked':''}><div class="grow">${esc(s[0])}<div class="sub">${s[1]}× a week · ${s[2]==='deep'?'Deep focus':'Light'}</div></div></label>`).join('')+'</div>').join('')+err+nav('obNext','Next: your money')+'</div>';
+      SUG[k].map((s,i)=>`<label class="row" style="cursor:pointer"><input type="checkbox" data-sel="${k}|${i}" ${ob.sel[k+'|'+i]?'checked':''}><div class="grow">${esc(s[0])}<div class="sub">${s[1]}× a week · ${s[2]==='deep'?'Deep focus':'Light'}</div></div></label>`).join('')+'</div>').join('')+err+nav('obFinish','Create my constellation')+'<p class="sub" style="margin:10px 0 0">Spending and budgets are an optional extra you can switch on later in Settings.</p></div>';
   if(ob.step===2)return `<div class="card" style="margin-top:0">${hd('Your money')}<p class="sub" style="margin:0 0 10px">These figures stay on this device. We use them to suggest monthly budgets.</p>
     <label class="sub" for="obInc">Monthly income after tax</label><div class="form" style="margin:4px 0 12px"><input type="number" id="obInc" data-ob="income" value="${esc(ob.income)}" min="0" inputmode="decimal" placeholder="e.g. 4200"></div>
     <label class="sub" for="obRent">Rent or mortgage per month</label><div class="form" style="margin:4px 0 12px"><input type="number" id="obRent" data-ob="rent" value="${esc(ob.rent)}" min="0" inputmode="decimal" placeholder="e.g. 1650"></div>
@@ -1171,7 +1354,7 @@ function afStatus(){
   return af.listening?'Listening… say it now.':'Tap the microphone and say it out loud.'}
 function gateHTML(){
   const h=new Date().getHours(),greet=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
-  const bg=skyBox('gate',S.goals,{mini:true,prefix:'g'}),nm=firstName();
+  const bg=skyBox('gate',GL(),{mini:true,prefix:'g'}),nm=firstName();
   const dots=af.set.map((_,i)=>`<i class="${i<af.i||af.done?'on':''}"></i>`).join('');
   if(af.done)return `<div class="sky gate"><div class="gbg" aria-hidden="true">${bg}</div><div class="gin">
     <div class="afstars" aria-hidden="true">${dots}</div><h2 style="color:#fff;margin:6px 0 6px">All three said</h2>
@@ -1243,14 +1426,14 @@ window.__nativeSpeech=e=>{if(!af||af.passed||!needAffirm())return;
     else af.err='I could not hear that. Tap the microphone to try again.';
     if(!af.passed)renderGate()}
   else if(e.type==='end'){if(af.listening&&!af.passed){af.listening=false;renderGate()}}};
-window.__nativeResume=()=>{if(S&&S.onboarded&&lastDay&&lastDay!==today()){af=null;render()}};
+window.__nativeResume=()=>{applyPending();if(S&&S.onboarded&&lastDay&&lastDay!==today()){af=null;render()}};
 function afTypeGo(){
   const el=document.getElementById('afIn');if(!el||!af||af.passed)return;
   af.heard=el.value;af.partial='';afUpd();
   if(!af.passed){const st=document.getElementById('afSt');if(st)st.textContent='That is not close enough yet. Type the affirmation as shown.'}}
 function afHear(){if(NAT&&af){NAT.speak(af.set[af.i].text,'en-US',.95);return}if(TTS&&af)TTS.speak(af.set[af.i].text,{language:'en'}).catch(()=>{})}
 function afFinish(){if(!af||!af.done)return;if(TTS)TTS.stop().catch(()=>{});if(DICT)DICT.stop().catch(()=>{});
-  S.affirm={date:today(),done:true};S.affLog[today()]=1;af=null;tabAnim=true;save();render();toast('Affirmations done ✦ +1 point')}
+  S.affirm={date:today(),done:true};S.affLog[today()]=1;af=null;tabAnim=true;save();render();toast('Affirmations done ✦')}
 function afCaps(){
   if(!(window.claude&&claude.use))return;
   const again=()=>{if(af&&needAffirm()&&!af.listening)renderGate()};
@@ -1267,35 +1450,48 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='afIn'
 
 /* ---------- Render and actions ---------- */
 let lastDay=null;
-function render(){
+function render(){const sb=document.getElementById('setBtn');if(sb)sb.hidden=!(S&&S.onboarded&&!needAffirm());
   CH=[];tip.classList.remove('on');
   if(!S.onboarded){if(!ob)ob=newOb();document.getElementById('tabs').innerHTML='';document.getElementById('seasonLine').textContent='Setup';document.getElementById('view').innerHTML=viewOnboard();mountSkies();return}
   if(needAffirm()){renderGate();return}
   lastDay=today();
-  const T=[['sky','Sky'],['today','Today'],['learn','Learn'],['money','Money'],['review','Review']];
+  if(tab==='money'&&!S.mods.money)tab='today';
+  const T=[['today','Today'],['sky','Sky'],['learn','Learn'],['review','Review'],...(S.mods.money?[['money','Money']]:[])];
   document.getElementById('tabs').innerHTML=T.map(([k,n])=>`<button role="tab" data-act="tab" data-t="${k}" aria-selected="${tab===k}">${ICON[k]}<span>${n}</span>${k==='learn'&&due().length?`<b class="bd" aria-label="${due().length} cards due">${due().length}</b>`:''}</button>`).join('');
   const wkNo=Math.min(12,Math.floor((D(today())-D(S.season.start))/6048e5)+1);
-  document.getElementById('seasonLine').textContent=S.season.name+' · week '+wkNo+' of 12'+(saveOK?'':' · progress won’t be saved in this view');
-  const v=document.getElementById('view');v.innerHTML={sky:viewSky,today:viewToday,learn:viewLearn,money:viewMoney,review:viewReview}[tab]();pulse=null;
+  document.getElementById('seasonLine').textContent=(S.season.name||'Your season')+(seasonOver()?' · complete':' · week '+wkNo+' of 12')+(saveOK?'':' · progress won’t be saved in this view');
+  const v=document.getElementById('view');v.innerHTML={sky:viewSky,today:viewToday,learn:viewLearn,money:viewMoney,review:viewReview,settings:viewSettings}[tab]();pulse=null;
   drawCharts();mountSkies();
   if(tabAnim){v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');tabAnim=false}
 }
 function setLang(l){if(!LANGS[l])return;S.lang=l;quiz=null;viewIdx=null;lessonFin=null;save();toast('Now learning '+LANGS[l].n+' · '+nDone(l)+' of '+TOPICS.length+' lessons done')}
 function act(el){
   const a=el.dataset.act,id=el.dataset.id;
-  if(a==='tab'){tab=el.dataset.t;revealed=false;tabAnim=true}
+  if(a==='tab'){tab=el.dataset.t;revealed=false;tabAnim=true;confirmK=null;bkText='';scrollTo(0,0)}
   else if(a==='pick')selected=selected===id?null:id;
   else if(a==='focus'){focusArea=focusArea===el.dataset.area?null:el.dataset.area;selected=null}
   else if(a==='logday'){const g=S.goals.find(x=>x.id===id),d=el.dataset.day;g.log=g.log.includes(d)?g.log.filter(x=>x!==d):[...g.log,d];if(g.log.includes(d))pulse=id;save()}
   else if(a==='log')return toggleLog(id);
+  else if(a==='logAmt'){const g=S.goals.find(x=>x.id===id),i=document.getElementById('amt_'+id),v=parseFloat(i&&i.value);if(!(v>0)){if(i)i.focus();return}
+    g.amt=g.amt||{};g.amt[today()]=Math.round(v*100)/100;amtFor=null;if(!g.log.includes(today())){g.log.push(today());pulse=id;buzz(12)}save();render();skyBurst('main',wk(g)>=g.target?7:2);toast(unitTxt(g,g.amt[today()])+' logged for '+g.name);return}
+  else if(a==='archive'){const g=S.goals.find(x=>x.id===id);g.archived=today();selected=null;if(S.focus&&S.focus.id===id)S.focus=null;S.season.focus=S.season.focus.filter(x=>x!==id);save();syncRem();toast(g.name+' archived. Its history stays; restore it in Settings.')}
+  else if(a==='focusPick'){focusPick=id;amtFor=null}
+  else if(a==='focusPickNo')focusPick=null;
+  else if(a==='focusGo'){const g=S.goals.find(x=>x.id===id),m=+el.dataset.m;S.focus={id,mins:m,start:Date.now(),end:Date.now()+m*60000};focusPick=null;selected=null;tab='today';save();
+    try{if(NAT&&NAT.setFocusAlarm)NAT.setFocusAlarm(S.focus.end,g.name)}catch(e){}scrollTo(0,0);toast(m+'-minute focus on '+g.name+' started')}
+  else if(a==='focusEnd')return completeFocus(false);
+  else if(a==='focusCancel'){S.focus=null;try{if(NAT&&NAT.cancelFocus)NAT.cancelFocus()}catch(e){}save();toast('Focus session cancelled')}
+  else if(a==='energyClear'){delete S.checkins[today()];save()}
+  else if(a==='goLearn'){tab='learn';lmode=el.dataset.m;revealed=false;tabAnim=true;scrollTo(0,0)}
+  else if(a==='goReview'){tab='review';rmode=el.dataset.m;tabAnim=true;scrollTo(0,0)}
   else if(a==='del'){S.goals=S.goals.filter(g=>g.id!==id);selected=null;save();syncRem()}
   else if(a==='toggleAdd')showAdd=!showAdd;
   else if(a==='addGoal'){const n=document.getElementById('gName').value.trim();if(!n){document.getElementById('gName').focus();return}
-    const nid='g'+Date.now(),tm=document.getElementById('gTime').value;pulse=nid;selected=nid;S.goals.push({id:nid,area:gArea.value,name:n,target:+gTarget.value,effort:gEffort.value,log:[],rem:tm?{on:true,time:tm,days:[0,1,2,3,4,5,6],date:''}:undefined});showAdd=false;save();syncRem();setTimeout(()=>skyBurst('main',2),300)}
+    const nid='g'+Date.now(),tm=document.getElementById('gTime').value;pulse=nid;selected=nid;const am=parseFloat(document.getElementById('gAmt').value),un=document.getElementById('gUnit').value.trim().slice(0,16);S.goals.push({id:nid,area:gArea.value,name:n,target:+gTarget.value,effort:gEffort.value,log:[],rem:tm?{on:true,time:tm,days:[0,1,2,3,4,5,6],date:''}:undefined,...(am>0?{amount:am,unit:un}:{})});showAdd=false;save();syncRem();setTimeout(()=>skyBurst('main',2),300)}
   else if(a==='energy'){S.checkins[today()]=+el.dataset.v;save()}
   else if(a==='reveal'){revealed=true;const c=due()[0];if(c&&LSR()[c.k]&&LSR()[c.k].box%2===1)setTimeout(()=>speak(c.tx),150)}
-  else if(a==='saveProfile'){const n=pName.value.trim(),d=pDob.value;if(!n){pName.focus();return}if(!(d&&d>='1900-01-01'&&d<=today())){pDob.focus();toast('Add your date of birth');return}
-    S.profile={name:n,dob:d,sign:signOf(d)};intro=true;save();toast('Welcome, '+n+'. Your sky is '+ZOD[S.profile.sign].n+' ✦');setTimeout(()=>skyBurst('main',6),500)}
+  else if(a==='saveProfile'){const pre=el.dataset.pre||'p',ni=document.getElementById(pre+'Name'),n=ni.value.trim(),d=readMD(pre);if(!n){ni.focus();return}if(!d){toast('Pick your birth month and day');return}
+    S.profile={name:n,md:d,sign:signOf(d)};intro=true;save();toast('Welcome, '+n+'. Your sky is '+ZOD[S.profile.sign].n+' ✦');setTimeout(()=>skyBurst('main',6),500)}
   else if(a==='remOnOff'){const g=S.goals.find(x=>x.id===id);g.rem=g.rem||{time:'08:00',days:[0,1,2,3,4,5,6],date:''};g.rem.on=!g.rem.on;save();syncRem();toast(g.rem.on?'Reminder on: '+remText(g):'Reminder off for '+g.name);
     if(g.rem.on&&NAT&&NAT.notificationsAllowed&&!NAT.notificationsAllowed()&&NAT.setReminder){const[t0,o0]=NAT.getReminder().split('|');const[h0,m0]=t0.split(':').map(Number);NAT.setReminder(h0,m0,o0==='1')}}
   else if(a==='remDay'){const g=S.goals.find(x=>x.id===id),i=+el.dataset.d;let ds=g.rem.days&&g.rem.days.length?[...g.rem.days]:[0,1,2,3,4,5,6];ds=ds.includes(i)?ds.filter(x=>x!==i):[...ds,i].sort();if(!ds.length){toast('Keep at least one day, or turn the reminder off');return}g.rem.days=ds;save();syncRem()}
@@ -1305,7 +1501,7 @@ function act(el){
   else if(a==='lmode'){lmode=el.dataset.m;revealed=false;if(lmode==='quiz'&&quiz&&quiz.lang!==S.lang)quiz=null;render();return autoPlay()}
   else if(a==='speak')return speak(el.dataset.say,el.dataset.slow);
   else if(a==='finishLesson'){setTimeout(()=>skyBurst('main',4),400);const i=+el.dataset.i;if(lessonToday()){toast('You’ve already done today’s lesson. The next one unlocks tomorrow.');render();return}buzz(20);LS().done[i]=today();lessonFin=i;quiz=null;
-    const sg=S.goals.find(x=>LANGRX.test(x.name));if(sg&&!sg.log.includes(today()))sg.log.push(today());save();toast(TOPICS[i].t+' complete ✦ +1 point')}
+    const sg=S.goals.find(x=>LANGRX.test(x.name));if(sg&&!sg.log.includes(today()))sg.log.push(today());save();toast(TOPICS[i].t+' complete ✦')}
   else if(a==='replayToday'){lessonFin=null;viewIdx=null}
   else if(a==='backToday'){viewIdx=null;lessonFin=null;lmode='lesson'}
   else if(a==='openLesson'){viewIdx=+el.dataset.i;lessonFin=null;lmode='lesson';scrollTo(0,0)}
@@ -1331,41 +1527,62 @@ function act(el){
   else if(a==='toggleCard')showCardAdd=!showCardAdd;
   else if(a==='addCard'){const q=cQ.value.trim(),an=cA.value.trim();if(!q||!an){(q?cA:cQ).focus();return}
     S.cards.push({id:'c'+Date.now(),q,a:an,box:1,due:today()});showCardAdd=false;save()}
+  else if(a==='sFocus'){const F=S.season.focus;if(F.includes(id))S.season.focus=F.filter(x=>x!==id);else if(F.length>=3){toast('Up to 3 focus goals. Remove one first.');return}else F.push(id);save()}
+  else if(a==='newSeason'){const{M}=seasonStats(),nm=document.getElementById('nsName').value.trim();S.seasons=S.seasons||[];
+    S.seasons.push({name:S.season.name||'Season '+(S.seasons.length+1),start:S.season.start,end:addD(S.season.start,83),stars:M.stars,goalPct:M.n?Math.round(M.goal/M.n*100):0});
+    S.season={name:nm||'Season '+(S.seasons.length+1),start:today(),focus:[]};tab='review';rmode='season';save();toast('New season started ✦ Choose your focus goals.');setTimeout(()=>skyBurst('main',8),300)}
+  else if(a==='reflDone'){const ws=weekStart(today()),r=S.reflect[ws]=S.reflect[ws]||{};if(!RQ.some(([k])=>(r[k]||'').trim())){toast('Answer at least one question first');return}r.done=today();save();toast('Weekly review done ✦');setTimeout(()=>skyBurst('main',4),200)}
   else if(a==='rename'){S.season.name=sName.value.trim()||S.season.name;save()}
-  else if(a==='redo'){ob=newOb();S.onboarded=false;save()}
+  else if(a==='redo'){if(confirmK!=='redo')return;confirmK=null;const k=S.lastBackup;S=seed();migrate();S.lastBackup=k;S.onboarded=false;ob=newOb();tab='today';save()}
+  else if(a==='saveBackup')return saveBackup();
+  else if(a==='copyBackup')return copyBackup();
+  else if(a==='pasteRestore'){const t=document.getElementById('bkPaste').value.trim();if(!t)return;return readBackup(t)}
+  else if(a==='doRestore')return doRestore();
+  else if(a==='cancelRestore')pendingRestore=null;
+  else if(a==='modMoney'){S.mods.money=!S.mods.money;if(!S.mods.money&&tab==='money')tab='settings';save();toast(S.mods.money?'Money tab added. Set your budgets there.':'Money tab hidden. Your spending data is kept.')}
+  else if(a==='anim'){S.anim=el.dataset.v;Object.values(SKYC).forEach(I=>{I.w=0});save();toast(S.anim==='full'?'Full animation':S.anim==='low'?'Low-power animation':'Animation off')}
+  else if(a==='confirmAsk')confirmK=el.dataset.k;
+  else if(a==='confirmNo')confirmK=null;
+  else if(a==='unarchive'){const g=S.goals.find(x=>x.id===id);delete g.archived;save();syncRem();toast(g.name+' is back in your sky ✦')}
+  else if(a==='delGoal'){if(confirmK!=='del:'+id)return;S.goals=S.goals.filter(g=>g.id!==id);confirmK=null;save();syncRem();toast('Goal deleted')}
   else if(a==='afMic')return afMic();
   else if(a==='afHear')return afHear();
   else if(a==='afType'){af.type=!af.type;renderGate();return}
   else if(a==='afTypeGo')return afTypeGo();
   else if(a==='afOpen')return afFinish();
   else if(a==='afAgain'){S.affirm=null;af=null;save()}
+  else if(a==='remToggle'&&NAT){const[t,on]=NAT.getReminder().split('|'),[h,m]=t.split(':').map(Number);NAT.setReminder(h,m,on!=='1');toast(on!=='1'?'Daily reminder on at '+t12(t):'Daily reminder off')}
   else if(a==='editB')editB=!editB;
   else if(a==='saveB'){const B=BUD();Object.keys(B).forEach(c=>{const v=parseFloat(document.getElementById('bd_'+c).value);B[c]=v>=0?v:0});editB=false;save()}
   else if(a==='obBack'){ob.err='';ob.step--}
   else if(a==='obNext'){
     if(ob.step===0&&!ob.uname.trim())ob.err='Tell me your name to set up your sky.';
-    else if(ob.step===0&&!(ob.dob&&ob.dob>='1900-01-01'&&ob.dob<=today()))ob.err='Add your date of birth to find your constellation.';
+    else if(ob.step===0&&!signOf(ob.dob))ob.err='Pick your birth month and day to find your constellation.';
     else if(ob.step===1&&!Object.values(ob.sel).some(Boolean))ob.err='Pick at least one goal to start.';
     else if(ob.step===2&&!(+ob.income>0))ob.err='Enter your monthly income so we can suggest budgets.';
     else{ob.err='';if(ob.step===2)ob.bud=suggestBud();ob.step++}}
-  else if(a==='obFinish'){
+  else if(a==='obFinish'){if(!Object.values(ob.sel).some(Boolean)){ob.err='Pick at least one goal to start.';render();return}
     const gs=[];Object.entries(SUG).forEach(([k,l])=>l.forEach((s,i)=>{if(ob.sel[k+'|'+i])gs.push({id:'g'+Date.now()+'_'+gs.length,area:k,name:s[0],target:s[1],effort:s[2],log:[]})}));
-    S.profile={name:ob.uname.trim(),dob:ob.dob,sign:signOf(ob.dob)};S.srs={};S.qStarts={};S.lastQ=[];S.goals=gs;S.season={name:ob.name.trim()||'My first season',start:today()};S.budgets=ob.bud;S.tx=[];S.checkins={};S.lang=ob.lang||'es';S.L={};S.quizLog=[];S.cards=[];const affT=S.affLog&&S.affLog[today()];S.affLog={};if(affT)S.affLog[today()]=1;lessonFin=null;viewIdx=null;
+    S.profile={name:ob.uname.trim(),md:ob.dob,sign:signOf(ob.dob)};S.mods={money:false};S.anim=S.anim||'full';S.reflect={};S.revLog={};S.season={name:'',start:today(),focus:[]};S.srs={};S.qStarts={};S.lastQ=[];S.goals=gs;S.season={name:ob.name.trim()||'My first season',start:today(),focus:[]};S.seasons=[];S.focusLog={};S.focus=null;S.budgets=ob.bud||S.budgets;S.tx=[];S.checkins={};S.lang=ob.lang||'es';S.L={};S.quizLog=[];S.cards=[];const affT=S.affLog&&S.affLog[today()];S.affLog={};if(affT)S.affLog[today()]=1;lessonFin=null;viewIdx=null;
     const I=+ob.income;if(I>0){const d=new Date();S.tx.push({id:'in'+Date.now(),type:'in',cat:'Income',amt:I,date:d.getFullYear()+'-'+pad(d.getMonth()+1)+'-01',note:'Monthly income'})}
     S.onboarded=true;tab='sky';selected=null;focusArea=null;intro=true;tabAnim=true;quiz=null;save();toast('Your constellation is ready ✦')}
   render();
 }
 document.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.rf){const ws=weekStart(today());S.reflect[ws]=S.reflect[ws]||{};S.reflect[ws][t.dataset.rf]=t.value;save();return}
   if(t.dataset.ob&&ob)ob[t.dataset.ob]=t.value;
   if(t.dataset.obb&&ob&&ob.bud)ob.bud[t.dataset.obb]=Math.max(0,parseFloat(t.value)||0)});
 document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.sel){ob.sel[t.dataset.sel]=t.checked;updPrev(t.dataset.sel)}
   else if(t.id==='vSel'){S.voices[S.lang]=t.value==='auto'?null:t.value;save();speak(lessonOf(0).p[0].tx)}
   else if(t.id==='langSel'){setLang(t.value);render()}
-  else if(t.id==='goalSel'){S.dailyGoal=+t.value;save();render();toast('Daily goal set to '+t.value+' points')}
+  else if(t.id==='goalSel'){S.dailyGoal=+t.value;save();render();toast('Daily goal: '+t.value+' goal action'+(t.value==='1'?'':'s')+' a day')}
   else if(t.id==='cmpSel'){pcmp=t.value;render()}
+  else if(t.id==='bkFile'&&t.files&&t.files[0]){t.files[0].text().then(readBackup);t.value=''}
+  else if(t.dataset.note){const g=S.goals.find(x=>x.id===t.dataset.note);if(!g)return;g.notes=g.notes||{};const v=t.value.trim();if(v)g.notes[today()]=v;else delete g.notes[today()];save();toast(v?'Note saved':'Note removed')}
   else if(t.dataset.rem){const g=S.goals.find(x=>x.id===t.dataset.id);if(!g||!g.rem)return;if(t.dataset.rem==='time'&&t.value)g.rem.time=t.value;if(t.dataset.rem==='date')g.rem.date=t.value||'';save();syncRem();render();toast(remText(g))}
-  else if(t.id==='obDob'){ob.dob=t.value;render()}});
+  else if(t.id==='obMon'||t.id==='obDay'){ob.mon=obMon.value;ob.day=obDay.value;ob.dob=readMD('ob');render()}
+  else if(t.id==='remT'&&NAT&&t.value){const[h,m]=t.value.split(':').map(Number);NAT.setReminder(h,m,true);toast('Daily reminder set for '+t12(t.value));render()}});
 document.addEventListener('pointermove',e=>{const sk=e.target.closest&&e.target.closest('.sky');if(!sk)return;const r=sk.getBoundingClientRect();
   sk.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));sk.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3))});
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(el&&!el.disabled)act(el)});
@@ -1382,7 +1599,7 @@ document.addEventListener('touchend',e=>{if(!sel)return;const dx=e.changedTouche
 /* A new day brings new affirmations, even if the page stayed open overnight. */
 setInterval(()=>{if(S&&S.onboarded&&lastDay&&lastDay!==today()&&needAffirm()){af=null;render()}},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S&&S.onboarded&&lastDay&&lastDay!==today()){af=null;render()}});
-load();ob=newOb();render();afCaps();syncRem();
+load();ob=newOb();render();afCaps();syncRem();applyPending();syncWidget();
 </script>
 <script>
 /* Offline support for the installed app. */
