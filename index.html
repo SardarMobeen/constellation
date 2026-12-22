@@ -197,6 +197,9 @@ th{color:var(--muted);font-weight:500}
 .qdots i.on{background:var(--accent)}
 #obPreview .ov{z-index:2}
 [hidden]{display:none!important}
+.zart .zt{stroke-width:.9}.zart .zglow .zt{stroke-width:4}.zart .zf{fill:#f6dfb0;stroke:none}.zart .zglow .zf{fill:none}
+.zart .zglow{animation:zbreathe 7s ease-in-out infinite}
+@keyframes zbreathe{50%{opacity:.32}}
 .breathe .gin{gap:2px}
 .breath{position:relative;width:min(230px,58vw);aspect-ratio:1;margin:18px auto 6px;display:grid;place-items:center}
 .bcirc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff8dc 0%,#f0dfa4 30%,rgba(157,180,255,.55) 70%,rgba(157,180,255,0) 100%);transform:scale(.42);box-shadow:0 0 60px rgba(240,223,164,.35)}
@@ -547,6 +550,87 @@ function zodiacLayout(sign,n){
 const mySign=()=>(S&&S.profile&&S.profile.sign)||'leo';
 const firstName=()=>S&&S.profile&&S.profile.name?S.profile.name.trim().split(/\s+/)[0]:'';
 
+/* ---------- Zodiac artwork ----------
+   Original fine-line illustrations, one per sign, drawn in a 300×300 box and set behind the
+   constellation with sacred-geometry rings, moon phases and sparkles. Gold-to-rose glowing
+   outlines; they brighten as the sky lights up. */
+
+const AP=(d,extra='')=>`<path d="${d}"${extra}/>`;
+const Pm=(d,extra='')=>`<g transform="matrix(-1 0 0 1 300 0)">${AP(d,extra)}</g>`;/* mirror image across the centre */
+const spark=(x,y,r)=>`<path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" class="zf"/>`;
+function fish(x,y,ang,s){const body='M0 0C22 -20 62 -20 86 0C62 20 22 20 0 0Z',tail='M0 0C-10 -6 -18 -18 -26 -22C-22 -8 -22 8 -26 22C-18 18 -10 6 0 0Z',
+  fin='M34 -15C40 -28 54 -30 62 -24M36 14C44 24 54 26 60 22',scales='M30 -6q6 6 0 12M42 -9q7 9 0 18M54 -9q7 9 0 18M66 -6q5 6 0 12';
+  return `<g transform="translate(${x} ${y}) rotate(${ang}) scale(${s})">${AP(body)}${AP(tail)}${AP(fin)}${AP(scales,' class="zt"')}<circle cx="72" cy="-3" r="2.6" class="zf"/></g>`}
+const ART={
+ aries:()=>{const L='M128 112C110 70 60 64 44 100C32 130 56 162 86 152C106 145 106 118 90 111C77 106 67 119 76 129';
+  const ridges='M112 86l-8 9M100 77l-5 11M86 72l-2 12M72 73l2 12M59 79l6 9M50 92l9 5M47 108l10 1M51 124l9 -4';
+  return AP('M128 112C138 100 162 100 172 112C178 150 172 190 160 222C155 236 145 236 140 222C128 190 122 150 128 112Z')+AP(L)+Pm(L)+AP(ridges,' class="zt"')+Pm(ridges,' class="zt"')
+   +AP('M127 134C110 134 98 142 92 152C108 153 120 148 129 141')+Pm('M127 134C110 134 98 142 92 152C108 153 120 148 129 141')
+   +AP('M134 152q6 -5 12 0M154 152q6 -5 12 0M143 214q3 4 5 0M152 214q3 4 5 0M150 120v60M141 232l-5 16M150 236v18M159 232l5 16',' class="zt"')},
+ taurus:()=>{const H='M112 106C82 102 58 82 54 50C72 70 94 80 120 88';
+  return AP('M112 106C130 94 170 94 188 106C196 146 188 186 174 212C164 230 136 230 126 212C112 186 104 146 112 106Z')+AP(H)+Pm(H)
+   +AP('M110 124C90 120 74 130 68 142C86 145 102 140 112 133')+Pm('M110 124C90 120 74 130 68 142C86 145 102 140 112 133')
+   +AP('M124 196C126 226 174 226 176 196M140 226a10 10 0 0 0 20 0',' class="zt"')+AP('M133 150q7 -6 14 0M153 150q7 -6 14 0M138 206q4 4 8 0M154 206q4 4 8 0M140 108q10 12 20 0M146 114q4 8 8 0',' class="zt"')},
+ gemini:()=>{const F='M108 36C124 44 132 62 132 84C132 96 138 104 146 116C140 120 136 122 136 126C140 130 138 134 136 136C140 140 138 146 136 150C136 158 128 166 120 168C118 184 116 200 118 230';
+  const B='M108 36C72 34 52 70 60 112C66 146 80 166 82 230';const hair='M96 44C76 64 74 104 88 138C96 160 92 190 96 228M84 52C64 84 70 124 76 160';
+  return AP(F)+Pm(F)+AP(B)+Pm(B)+AP(hair,' class="zt"')+Pm(hair,' class="zt"')+AP('M118 96q6 -3 10 1M182 96q-6 -3 -10 1',' class="zt"')+spark(150,52,12)+spark(150,250,7)},
+ cancer:()=>{const claw='M104 138C82 122 72 100 76 82M76 82C56 72 50 50 64 38C70 56 82 62 92 58C88 70 84 76 76 82';
+  const legs='M104 158C86 166 76 178 70 198M110 170C96 184 90 200 90 218M124 178C118 196 118 212 122 228';
+  return AP('M98 150C98 108 202 108 202 150C202 188 98 188 98 150Z')+AP(claw)+Pm(claw)+AP(legs)+Pm(legs)
+   +AP('M118 132C134 124 166 124 182 132M112 150C132 142 168 142 188 150M122 166C138 160 162 160 178 166',' class="zt"')
+   +AP('M138 116l-6 -18M162 116l6 -18',' class="zt"')+'<circle cx="131" cy="96" r="3.5" class="zf"/><circle cx="169" cy="96" r="3.5" class="zf"/>'},
+ leo:()=>{let mane='',inner='';const f=n=>n.toFixed(1),pt=(a,r)=>[150+Math.cos(a)*r,160+Math.sin(a)*r*.95];
+  for(let i=0;i<22;i++){const a=i/22*6.283-1.57,r1=70,r2=122+(i%3)*9,[x0,y0]=pt(a,r1),[x1,y1]=pt(a+.28,r1+22),[x2,y2]=pt(a-.12,r2-14),[x3,y3]=pt(a+.1,r2);
+    mane+=`M${f(x0)} ${f(y0)}C${f(x1)} ${f(y1)} ${f(x2)} ${f(y2)} ${f(x3)} ${f(y3)}`;
+    const[u0,v0]=pt(a+.14,78),[u1,v1]=pt(a+.3,92),[u2,v2]=pt(a+.2,100);inner+=`M${f(u0)} ${f(v0)}Q${f(u1)} ${f(v1)} ${f(u2)} ${f(v2)}`}
+  return AP(mane)+AP(inner,' class="zt"')+AP('M114 122C110 166 126 204 150 212C174 204 190 166 186 122C174 100 126 100 114 122Z')
+   +AP('M138 170L162 170L150 184Z',' class="zf"')+AP('M150 184v8M150 192q-10 9 -19 2M150 192q10 9 19 2M128 146q8 -7 15 0M157 146q8 -7 15 0M132 132q8 -5 12 -2M156 130q4 -3 12 2M138 196q12 8 24 0',' class="zt"')},
+ virgo:()=>{let wheat='M222 256C216 206 212 156 220 96';for(let i=0;i<7;i++){const y=104+i*16,x=220-(i*1.2);wheat+=`M${x} ${y}c-10 -4 -14 -12 -12 -20c8 2 12 10 12 20M${x} ${y}c10 -4 14 -12 12 -20c-8 2 -12 10 -12 20`}
+  return AP('M150 58C178 58 192 80 190 104C190 112 196 118 198 124C194 126 190 128 190 132C192 136 190 140 188 142C190 150 184 156 174 156C170 168 166 180 162 192C158 206 156 222 158 244')
+   +AP('M150 58C112 58 94 96 100 132C106 170 88 202 66 240')+AP('M128 66C104 98 118 150 96 192C88 208 84 226 88 248M140 62C120 90 132 142 118 182C110 206 112 228 118 252',' class="zt"')
+   +AP('M170 112q6 -3 10 1',' class="zt"')+AP(wheat,' class="zt"')+spark(232,72,9)},
+ libra:()=>AP('M150 76V240M110 240H190M124 240C128 224 172 224 176 240M66 100H234')+'<circle cx="150" cy="68" r="9"/>'
+   +AP('M78 100L56 172M78 100L100 172M222 100L200 172M222 100L244 172',' class="zt"')+AP('M50 172C58 200 98 200 106 172ZM194 172C202 200 242 200 250 172Z')+spark(150,36,10),
+ scorpio:()=>{let seg='';for(let i=0;i<6;i++)seg+=`<ellipse cx="${104+i*17}" cy="${186-i*2}" rx="10" ry="9"/>`;
+  return '<ellipse cx="80" cy="184" rx="20" ry="15"/>'+seg+AP('M196 176C232 176 252 140 242 106C234 78 202 68 186 86')+AP('M186 86C178 94 172 92 172 82C180 84 182 80 186 86',' class="zf"')
+   +AP('M64 174C50 166 44 152 46 136M46 136C34 132 26 118 30 104C36 116 44 122 54 122C50 128 50 132 46 136M46 136C40 128 28 126 20 132C30 136 38 140 46 138M66 194C52 204 46 218 48 234M48 234C36 240 30 254 34 266C40 254 48 250 58 250C54 244 52 240 48 234M48 234C42 242 30 246 22 242C30 236 40 232 48 236')
+   +AP('M100 198l-8 22M118 196l-4 24M136 194l2 24M154 192l6 22M100 176l-8 -18M118 174l-4 -20M136 172l2 -20M154 170l6 -18',' class="zt"')},
+ sagittarius:()=>AP('M90 90Q200 100 210 210')+AP('M90 90L120 180L210 210',' class="zt"')+AP('M120 180L236 64')+AP('M236 64L212 70L230 88Z',' class="zf"')
+   +AP('M120 180l-16 2M120 180l-2 16M128 172l-16 2M128 172l-2 16',' class="zt"')+spark(250,48,10)+spark(70,240,7),
+ capricorn:()=>{const horn='M136 98C124 64 100 44 72 46C92 54 108 70 118 102';
+  return AP('M136 98C144 92 156 92 164 98C170 128 166 162 158 186C155 196 145 196 142 186C134 162 130 128 136 98Z')+AP(horn)+Pm(horn)
+   +AP('M134 118C118 116 106 122 100 130C114 132 126 128 135 124')+Pm('M134 118C118 116 106 122 100 130C114 132 126 128 135 124')
+   +AP('M142 188C142 206 148 222 150 230C152 222 158 206 158 188')+AP('M150 230C150 256 190 270 212 250C234 230 224 196 198 200C180 202 178 224 194 228C204 230 208 220 202 214')
+   +AP('M196 250l10 12M210 238l14 6M180 262l2 14M166 252q8 -6 16 0M176 240q8 -6 16 0M188 226q8 -6 14 2',' class="zt"')+AP('M141 132q5 -4 9 0M150 132q5 -4 9 0',' class="zt"')},
+ aquarius:()=>{const w=y=>{let d=`M74 ${y}`;for(let i=0;i<8;i++)d+=`l${9.5} ${i%2?10:-10}`;return d};
+  return `<g transform="rotate(-24 112 110)">${AP('M84 74H144M90 74C82 100 80 124 92 140C102 152 128 152 138 140C150 124 148 100 138 74M100 150L96 162H134L130 150')}${AP('M92 98C108 104 124 104 138 98M88 116C106 124 126 124 142 116',' class="zt"')}</g>`
+   +AP('M150 80C186 92 178 128 206 142C236 156 226 196 256 208')+AP('M156 96C184 110 176 142 198 156C224 170 214 206 240 220M146 104C170 122 164 150 184 168C206 186 196 214 216 232',' class="zt"')+AP(w(244))+AP(w(262),' class="zt"')},
+ pisces:()=>'<circle cx="150" cy="150" r="104" class="zt" stroke-dasharray="2 6"/>'+fish(92,96,10,1.25)+fish(208,204,190,1.25)+AP('M126 104C160 130 140 170 174 196',' class="zt"')+spark(150,150,9)};
+const GLYPH={aries:'♈',taurus:'♉',gemini:'♊',cancer:'♋',leo:'♌',virgo:'♍',libra:'♎',scorpio:'♏',sagittarius:'♐',capricorn:'♑',aquarius:'♒',pisces:'♓'};
+/* Moon phases, rings and sparkles shared by every sign. */
+function ornament(){
+  let s='<g class="zo">';
+  [148,176].forEach((r,i)=>s+=`<circle cx="150" cy="150" r="${r}" ${i?'stroke-dasharray="1.5 7"':''}/>`);
+  for(let i=0;i<6;i++){const a=i/6*6.283;s+=`<circle cx="${(150+Math.cos(a)*62).toFixed(1)}" cy="${(150+Math.sin(a)*62).toFixed(1)}" r="62" opacity=".5"/>`}
+  s+='</g>';
+  /* moon phases across the top */
+  const ph=[-1,-.5,0,.5,1];ph.forEach((k,i)=>{const x=150+(i-2)*30,y=318-Math.abs(i-2)*7,r=i===2?9:6;
+    s+=`<circle cx="${x}" cy="${y}" r="${r}" class="zt"/>`;
+    if(k===0)s+=`<circle cx="${x}" cy="${y}" r="${r}" class="zf" opacity=".5"/>`;
+    else s+=`<path d="M${x} ${y-r}A${r} ${r} 0 0 ${k<0?0:1} ${x} ${y+r}A${(r*Math.abs(k)).toFixed(1)} ${r} 0 0 ${k<0?1:0} ${x} ${y-r}Z" class="zf" opacity=".55"/>`});
+  [[18,40,7],[284,60,9],[24,250,6],[278,236,7],[-10,150,5],[310,150,5]].forEach(([x,y,r])=>s+=spark(x,y,r));
+  return s}
+function zodiacArt(sign,P0,lit,mini){
+  const f=ART[sign]||ART.leo,b=.25+.75*lit;
+  return `<g class="zart" transform="translate(150 ${mini?96:90})" aria-hidden="true" style="--zb:${b.toFixed(2)}">
+  <ellipse cx="150" cy="150" rx="150" ry="125" fill="url(#${P0}neb)" opacity="${(.25+.55*lit).toFixed(2)}"/>
+  <g class="zorn" stroke="url(#${P0}gold)" fill="none" opacity="${(.22+.3*lit).toFixed(2)}" stroke-width=".7">${ornament()}</g>
+  <g class="zglow" stroke="url(#${P0}gold)" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="${(.06+.14*lit).toFixed(2)}">${f()}</g>
+  <g class="zline" stroke="url(#${P0}gold)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="${(.38+.5*lit).toFixed(2)}">${f()}</g>
+  </g>`}
+const artDefs=P0=>`<linearGradient id="${P0}gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c9"/><stop offset=".5" stop-color="#f0c987"/><stop offset="1" stop-color="#f29ab8"/></linearGradient>
+  <radialGradient id="${P0}neb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff9a6b" stop-opacity=".22"/><stop offset=".45" stop-color="#c0569a" stop-opacity=".12"/><stop offset="1" stop-color="#3b2a8a" stop-opacity="0"/></radialGradient>`;
+
 /* ---------- The star map (SVG layer over the animated sky) ---------- */
 function skySVG(goals,o={}){
   const P=o.prefix||'s',sign=o.sign||mySign(),L=zodiacLayout(sign,goals.length);
@@ -555,9 +639,10 @@ function skySVG(goals,o={}){
   const lit=i=>at[i]?pr(at[i]):overall*.6;
   let s=`<svg class="zsvg${o.intro?' in':''}" viewBox="0 0 600 ${VBH}" role="img" aria-label="Your goals as the stars of ${ZOD[sign].n}"><defs>`;
   Object.entries(AREAS).forEach(([k,a])=>{s+=`<radialGradient id="${P}h${k}"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".18" stop-color="${a.c}" stop-opacity=".55"/><stop offset="1" stop-color="${a.c}" stop-opacity="0"/></radialGradient>`});
-  s+=`<radialGradient id="${P}hz"><stop offset="0" stop-color="#fff8dc" stop-opacity=".9"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></radialGradient>
+  s+=artDefs(P)+`<radialGradient id="${P}hz"><stop offset="0" stop-color="#fff8dc" stop-opacity=".9"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></radialGradient>
   <linearGradient id="${P}sp" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`;
-  if(!o.mini)s+=`<text x="300" y="${VBH-22}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="22" fill="#fff8dc" opacity="${(.35+.5*overall).toFixed(2)}">${ZOD[sign].n}</text>`;
+  s+=zodiacArt(sign,P,overall,o.mini);
+  if(!o.mini)s+=`<text x="300" y="${VBH-22}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="22" fill="#fff8dc" opacity="${(.35+.5*overall).toFixed(2)}"><tspan font-family="'Segoe UI Symbol','Apple Symbols','Noto Sans Symbols',serif">${GLYPH[sign]}&#xFE0E;</tspan> ${ZOD[sign].n}</text>`;
   /* Lines: dark when both ends are unlit, glowing gold as both stars light up */
   L.ln.forEach(([a,b],k)=>{const v=(lit(a)+lit(b))/2,A=L.st[a],B=L.st[b],fa=o.focus&&!(at[a]&&at[a].area===o.focus)&&!(at[b]&&at[b].area===o.focus);
     const ln=`x1="${A.x.toFixed(1)}" y1="${A.y.toFixed(1)}" x2="${B.x.toFixed(1)}" y2="${B.y.toFixed(1)}"`;
