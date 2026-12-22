@@ -1,5 +1,5 @@
 /* Constellation service worker: keeps the app working offline. Bump VERSION when you change files. */
-const VERSION = 'constellation-v5';
+const VERSION = 'constellation-v6';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './icons/icon-32.png'];
 
 self.addEventListener('install', e => {

@@ -203,7 +203,8 @@ th{color:var(--muted);font-weight:500}
 .bcirc.hold{box-shadow:0 0 90px rgba(240,223,164,.6)}
 .bglow{position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(circle,rgba(157,180,255,.35),rgba(157,180,255,0) 70%);transform:scale(.5);opacity:.25}
 .blabel{font:600 26px Fraunces,Georgia,serif;color:#fff8dc;min-height:34px;text-align:center}
-.bsec{font-size:15px;color:#aab0dd;min-height:22px;font-variant-numeric:tabular-nums}
+.bdlg{position:relative;z-index:3;max-width:330px;margin:4px auto 0;background:rgba(14,17,40,.86);border:1px solid rgba(240,223,164,.45);border-radius:18px;padding:18px 18px 16px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+.bdlg h3{font:700 21px Fraunces,Georgia,serif;color:#fff8dc;margin:0 0 6px}.bdlg p{color:#d4d7f5;margin:0 0 14px;font-size:16px;line-height:1.5}
 .breathe .afstars i{width:14px;height:14px}
 .quote{margin:6px 0 8px 38px;padding:14px 16px;border-radius:14px;background:var(--soft);border-left:3px solid var(--gold)}
 .quote blockquote{margin:0;font:500 19px/1.35 Fraunces,Georgia,serif}
@@ -796,7 +797,7 @@ function viewToday(){
   const energyRow=e?'':`<div class="energy ckx">${EN.map(([n,v])=>`<button class="btn" data-act="energy" data-v="${v}">${n}</button>`).join('')}</div>`;
   const emsg=!e?'How are you feeling? Your plan adapts.':e===1?'Drained: only light actions today. Rest counts.':e===2?'Steady: a balanced mix.':'Sharp: deep-focus work goes first.';
   let items=ck(true,'Affirmations','Said out loud today')
-    +ck(breathedToday(),'Four calm breaths',breathedToday()?'Done today. Breathe again any time.':'In 3.5 · hold 3 · out 4.5, with chimes',`<button class="btn${breathedToday()?'':' primary'}" data-act="breathe">${breathedToday()?'Again':'Breathe'}</button>`)
+    +ck(breathedToday(),'Three calm breaths',breathedToday()?'Done today. Breathe again any time.':'Eyes closed, guided by chimes',`<button class="btn${breathedToday()?'':' primary'}" data-act="breathe">${breathedToday()?'Again':'Breathe'}</button>`)
     +ck(!!e,'Energy check-in',emsg,energy,energyRow+(e?moodQuote(e):''))
     +ck(di.met,`Goals · ${di.acts} of ${G} today`,plan.length?'Your plan for today. Log each one as you finish it.':'Every goal is on track this week. Take it easy.','',plan.length?`<div class="ckx">${plan.map(goalRow).join('')}</div>`:'');
   items+=lt?ck(true,'Lesson',`${TOPICS[lt.i].t} in ${LANGS[lt.c].n}. The next one unlocks tomorrow.`)
@@ -1426,10 +1427,10 @@ function gateHTML(){
     <div class="aflinks">${TTS||NAT?'<button class="lnk" data-act="afHear">Hear it first</button>':''}${voice?`<button class="lnk" data-act="afType">${af.type?'Use the microphone':'Type it instead'}</button>`:''}</div>
     <div class="lock">Your sky opens once all three are said.</div>
   </div></div>`}
-/* ---------- Four calm breaths ----------
-   In 3.5 s, hold 3 s, out 4.5 s, four times. A different chime marks each phase
+/* ---------- Three calm breaths ----------
+   In 3.5 s, hold 3 s, out 4.5 s, three times. A different chime marks each phase
    (rising for in, a soft tick for hold, falling for out) so it works with eyes closed. */
-const BR=[['in',3500,'Breathe in'],['hold',3000,'Hold'],['out',4500,'Breathe out']],BN=4;
+const BR=[['in',3500,'Breathe in'],['hold',3000,'Hold'],['out',4500,'Breathe out']],BN=3;
 let brState=null,AC=null;
 function chime(kind){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
   const now=AC.currentTime+.02,seq={in:[[523.25,0],[783.99,.14]],hold:[[1046.5,0]],out:[[659.25,0],[392,.16]],end:[[523.25,0],[659.25,.32],[783.99,.64],[1046.5,.96]]}[kind];
@@ -1441,12 +1442,13 @@ function breathHTML(where){const b=brState,ph=b?b.ph:'ready',n=b?b.n:0,done=ph==
   const dots=Array.from({length:BN},(_,i)=>`<i class="${i<n||(done)?'on':''}"></i>`).join('');
   return `<div class="sky gate breathe"><div class="gbg" aria-hidden="true">${skyBox('gate',GL(),{mini:true,prefix:'g'})}</div><div class="gin">
   <div class="sub" style="color:#aab0dd">${where==='gate'?'Affirmations said ✓':'Breathing'}</div>
-  <h2 style="color:#fff;margin:4px 0 2px">${done?'Calm and ready':'Four calm breaths'}</h2>
-  <p class="sub" style="color:#c4c8ee;margin:0;max-width:26em">${done?'Carry this calm into your day.':'In for 3.5 seconds, hold for 3, out for 4.5. A chime marks each change, so you can close your eyes.'}</p>
+  <h2 style="color:#fff;margin:4px 0 2px">${done?'Calm and ready':'Three calm breaths'}</h2>
+  ${done?'<p class="sub" style="color:#c4c8ee;margin:0;max-width:26em">Carry this calm into your day.</p>':''}
   <div class="breath" aria-hidden="true"><div class="bglow" id="bGlow"></div><div class="bcirc" id="bCirc"></div></div>
-  <div class="blabel" id="bLabel" role="status" aria-live="polite">${done?'Done':b?'':'Ready when you are'}</div><div class="bsec" id="bSec"></div>
+  <div class="blabel" id="bLabel" role="status" aria-live="polite">${done?'Done':''}</div>
   <div class="afstars" id="bDots" aria-hidden="true">${dots}</div>
-  ${done?`<button class="btn primary" data-act="brDone" data-w="${where}">${where==='gate'?'Open my day':'Back to Today'}</button>`:b?'':`<button class="btn primary" data-act="brStart">Begin</button>`}
+  ${done?`<button class="btn primary" data-act="brDone" data-w="${where}">${where==='gate'?'Open my day':'Back to Today'}</button>`:''}
+  ${!b?`<div class="bdlg" role="dialog" aria-modal="false" aria-labelledby="bdT"><h3 id="bdT">Close your eyes</h3><p>Close your eyes for a better connection to your inner self. Let the chimes guide each breath in, each pause, and each breath out.</p><button class="btn primary" data-act="brStart">I’m ready</button></div>`:''}
   ${!done?`<div class="aflinks"><button class="lnk" data-act="brSkip" data-w="${where}">${where==='gate'?'Skip breathing today':'Stop'}</button></div>`:''}
   </div></div>`}
 function brPhase(){const b=brState;if(!b||b.stop)return;const[k,ms,label]=BR[b.p];b.ph=k;b.t0=performance.now();b.ms=ms;
@@ -1463,7 +1465,6 @@ function brStart(where){if(brState&&brState.running)return;brState={where,p:0,n:
   chime('hold');/* unlocks audio inside the tap */
   const v=document.getElementById('view');v.innerHTML=breathHTML(where);mountSkies();
   const c=document.getElementById('bCirc');if(c){c.style.transition='none';c.style.transform='scale(.42)';void c.offsetWidth}
-  brState.iv=setInterval(()=>{const b=brState,e=document.getElementById('bSec');if(!b||!e||!b.t0||!b.running)return;e.textContent=Math.max(0,Math.ceil((b.ms-(performance.now()-b.t0))/1000))},200);
   setTimeout(brPhase,700)}
 function brStop(){if(brState){brState.stop=true;brState.running=false;clearTimeout(brState.tm);clearInterval(brState.iv)}brState=null}
 
