@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
-<meta name="claude:search" content="Constellation is a goal and habit app where every goal is a star in your own zodiac constellation, drawn from your birthday on an animated night sky with shooting stars. Each day opens with affirmations you say out loud before the app unlocks. Then you check in with your energy, follow an adaptive plan, learn Spanish, French, German, Italian or Portuguese with one audio lesson a day, a lesson history and mixed review quizzes, track spending, and review progress on a star calendar with weekly, monthly, seasonal and yearly charts and comparisons. Similar to a habit tracker, language app and life planner.">
+<meta name="claude:search" content="Constellation is a goal, habit and breathing app where every goal is a star in your own zodiac constellation, drawn from your birthday on an animated night sky with shooting stars. Each day opens with affirmations you say out loud before the app unlocks. Then you check in with your energy, follow an adaptive plan, learn Spanish, French, German, Italian or Portuguese with one audio lesson a day, a lesson history and mixed review quizzes, track spending, and review progress on a star calendar with weekly, monthly, seasonal and yearly charts and comparisons. Similar to a habit tracker, language app and life planner.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -197,6 +197,23 @@ th{color:var(--muted);font-weight:500}
 .qdots i.on{background:var(--accent)}
 #obPreview .ov{z-index:2}
 [hidden]{display:none!important}
+.breathe .gin{gap:2px}
+.breath{position:relative;width:min(230px,58vw);aspect-ratio:1;margin:18px auto 6px;display:grid;place-items:center}
+.bcirc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff8dc 0%,#f0dfa4 30%,rgba(157,180,255,.55) 70%,rgba(157,180,255,0) 100%);transform:scale(.42);box-shadow:0 0 60px rgba(240,223,164,.35)}
+.bcirc.hold{box-shadow:0 0 90px rgba(240,223,164,.6)}
+.bglow{position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(circle,rgba(157,180,255,.35),rgba(157,180,255,0) 70%);transform:scale(.5);opacity:.25}
+.blabel{font:600 26px Fraunces,Georgia,serif;color:#fff8dc;min-height:34px;text-align:center}
+.bsec{font-size:15px;color:#aab0dd;min-height:22px;font-variant-numeric:tabular-nums}
+.breathe .afstars i{width:14px;height:14px}
+.quote{margin:6px 0 8px 38px;padding:14px 16px;border-radius:14px;background:var(--soft);border-left:3px solid var(--gold)}
+.quote blockquote{margin:0;font:500 19px/1.35 Fraunces,Georgia,serif}
+.quote figcaption{margin-top:6px;font-size:14px;color:var(--muted)}
+.quote p{margin:8px 0 0;font-size:15px}
+@media (max-width:420px){.quote{margin-left:0}}
+.rdots{display:flex;justify-content:space-around;margin:2px 0 0 40px}.rdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.rdots i.on{background:var(--gold)}
+table.cmp td:first-child{color:var(--muted)}
+.cmpq{margin-top:12px}.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cmp2 p{margin:4px 0 0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:15px}
+.pastr summary{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:8px 0}
 .card.warn{border-color:#d4564e}
 details.more>summary{font-weight:500;color:var(--text)}
 details.more .sub2{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
@@ -740,6 +757,15 @@ setInterval(()=>{if(NAT||!S||!S.onboarded)return;const n=new Date(),hm=pad(n.get
 
 /* ---------- Today ---------- *//* ---------- Today ---------- */
 const EN=[['Drained',1],['Steady',2],['Sharp',3]];
+/* A daily quote that fits your energy. All from public-domain writers.
+   Drained: rest and small steps. Steady: steady habits. Sharp: boldness, to use the energy. */
+const QUOTES={
+ 1:[['Rest is not idleness.','John Lubbock'],['Do what you can, with what you have, where you are.','Theodore Roosevelt'],['Sometimes even to live is an act of bravery.','Seneca'],['Fall seven times, stand up eight.','Japanese proverb'],['Very little is needed to make a happy life.','Marcus Aurelius'],['Adopt the pace of nature: her secret is patience.','Ralph Waldo Emerson'],['A journey of a thousand miles begins with a single step.','Lao Tzu']],
+ 2:[['We are what we repeatedly do. Excellence, then, is not an act, but a habit.','Will Durant, on Aristotle'],['Well done is better than well said.','Benjamin Franklin'],['No great thing is created suddenly.','Epictetus'],['Write it on your heart that every day is the best day in the year.','Ralph Waldo Emerson'],['Things do not change; we change.','Henry David Thoreau'],['The universe is change; our life is what our thoughts make it.','Marcus Aurelius'],['While we are postponing, life speeds by.','Seneca']],
+ 3:[['Go confidently in the direction of your dreams! Live the life you have imagined.','Henry David Thoreau'],['Our doubts are traitors, and make us lose the good we oft might win by fearing to attempt.','William Shakespeare'],['First say to yourself what you would be; and then do what you have to do.','Epictetus'],['It is not enough to be busy. The question is: what are we busy about?','Henry David Thoreau'],['Life is long if you know how to use it.','Seneca'],['Lost time is never found again.','Benjamin Franklin'],['No longer talk at all about the kind of man that a good man ought to be, but be such.','Marcus Aurelius']]};
+const QTIP={1:'Low energy is information, not failure. Do one small thing, then let yourself rest.',2:'A steady day is where habits are built. Keep it simple and keep going.',3:'You’re sharp: put this energy into your hardest, most important goal first.'};
+function moodQuote(e){const L=QUOTES[e],q=L[(Math.floor(D(today())/864e5)+e)%L.length];
+  return `<figure class="quote m${e}"><blockquote>“${q[0]}”</blockquote><figcaption>— ${q[1]}</figcaption><p>${QTIP[e]}</p></figure>`}
 function planFor(e){
   const open=GL().filter(g=>wk(g)<g.target||doneToday(g)||remToday(g));
   const score=g=>{const need=g.effort==='deep'?2:1;const fit=(e||2)>=need?0:5;const gap=(g.target-wk(g))/g.target;return fit-gap-(doneToday(g)?9:0)-(remToday(g)?.5:0)};
@@ -770,7 +796,8 @@ function viewToday(){
   const energyRow=e?'':`<div class="energy ckx">${EN.map(([n,v])=>`<button class="btn" data-act="energy" data-v="${v}">${n}</button>`).join('')}</div>`;
   const emsg=!e?'How are you feeling? Your plan adapts.':e===1?'Drained: only light actions today. Rest counts.':e===2?'Steady: a balanced mix.':'Sharp: deep-focus work goes first.';
   let items=ck(true,'Affirmations','Said out loud today')
-    +ck(!!e,'Energy check-in',emsg,energy,energyRow)
+    +ck(breathedToday(),'Four calm breaths',breathedToday()?'Done today. Breathe again any time.':'In 3.5 · hold 3 · out 4.5, with chimes',`<button class="btn${breathedToday()?'':' primary'}" data-act="breathe">${breathedToday()?'Again':'Breathe'}</button>`)
+    +ck(!!e,'Energy check-in',emsg,energy,energyRow+(e?moodQuote(e):''))
     +ck(di.met,`Goals · ${di.acts} of ${G} today`,plan.length?'Your plan for today. Log each one as you finish it.':'Every goal is on track this week. Take it easy.','',plan.length?`<div class="ckx">${plan.map(goalRow).join('')}</div>`:'');
   items+=lt?ck(true,'Lesson',`${TOPICS[lt.i].t} in ${LANGS[lt.c].n}. The next one unlocks tomorrow.`)
     :c===null?ck(true,'Lesson',`${L.n} course complete. Keep revising.`)
@@ -1157,18 +1184,43 @@ function viewSeason(){
 /* ---------- Weekly review ---------- */
 const weekStart=d=>addD(d,-((D(d).getDay()+6)%7));
 const RQ=[['good','What went well this week?'],['hard','What got in the way?'],['change','One thing to change next week']];
+/* Stats for one Monday-to-Sunday week, so reviews can be compared over time. */
+function weekStats(ws){const days=[];for(let i=0;i<7;i++){const d=addD(ws,i);if(d<=today())days.push(d)}const M=metrics(days),we=addD(ws,6);
+  const gs=S.goals.filter(g=>!g.archived||g.archived>ws),tg=gs.reduce((s,g)=>s+g.target,0)||1,lit=gs.reduce((s,g)=>s+Math.min(g.target,g.log.filter(d=>d>=ws&&d<=we).length),0)/tg;
+  return{ws,n:M.n,stars:M.stars,goal:M.goal,acts:M.acts,les:M.les,aff:M.aff,lit:Math.round(lit*100),area:M.area}}
+let rcA=null,rcB=null;
+const RMET=[['stars','Stars',x=>x.stars+' of '+x.n*3],['goal','Daily goal met',x=>x.goal+' of '+x.n+' days'],['lit','Sky lit',x=>x.lit+'%'],['acts','Goal actions',x=>x.acts],['les','Lessons',x=>x.les],['aff','Affirmation days',x=>x.aff]];
+function reviewHistory(cur){
+  const weeks=Object.keys(S.reflect).filter(k=>S.reflect[k].done||RQ.some(([q])=>(S.reflect[k][q]||'').trim())).sort();if(!weeks.includes(cur))weeks.push(cur);weeks.sort();
+  /* stars per week for the last 12 weeks; reviewed weeks are marked */
+  const last=Array.from({length:12},(_,i)=>addD(cur,-7*(11-i))),wsS=last.map(weekStats);
+  const ch={kind:'bar',labels:last.map(w=>shortDate(w)),full:last.map(w=>'Week of '+shortDate(w)+(S.reflect[w]&&S.reflect[w].done?' · reviewed':'')),cur:wsS.map(x=>x.stars),prev:wsS.map(x=>x.lit),noPrev:true,max:Math.max(6,...wsS.map(x=>x.stars))*1.1,curName:'Stars',prevName:'Sky lit',f:v=>v==null?'–':String(v),pf:v=>v==null?'–':v+'%'};
+  const reviewedRow=last.map(w=>`<i class="${S.reflect[w]&&S.reflect[w].done?'on':''}" title="${shortDate(w)}"></i>`).join('');
+  if(!rcA||!weeks.includes(rcA))rcA=weeks.length>1?weeks[weeks.length-2]:weeks[0];if(!rcB||!weeks.includes(rcB))rcB=cur;
+  const A=weekStats(rcA),B=weekStats(rcB),ra=S.reflect[rcA]||{},rb=S.reflect[rcB]||{};
+  const sel=(id,v)=>`<select id="${id}" aria-label="Week to compare">${weeks.map(w=>`<option value="${w}" ${w===v?'selected':''}>Week of ${shortDate(w)}${w===cur?' (this week)':''}</option>`).join('')}</select>`;
+  const dlt=(a,b)=>{const d=b-a;return d?`<span class="dl ${d>0?'up':'dn'}">${d>0?'▲':'▼'} ${Math.abs(d)}</span>`:'<span class="sub">same</span>'};
+  const table=`<div class="scroll"><table class="cmp"><thead><tr><th></th><th>${shortDate(rcA)}${A.n<7?' (so far)':''}</th><th>${shortDate(rcB)}${B.n<7?' (so far)':''}</th><th>Change</th></tr></thead><tbody>
+    ${RMET.map(([k,l,f])=>`<tr><td>${l}</td><td>${f(A)}</td><td>${f(B)}</td><td>${dlt(A[k],B[k])}</td></tr>`).join('')}</tbody></table></div>
+    ${A.n<7||B.n<7?`<p class="sub" style="margin:8px 0 0">A week still in progress has only ${Math.min(A.n,B.n)} of 7 days counted, so its totals will grow.</p>`:''}
+    ${RQ.map(([q,t])=>`<div class="cmpq"><div class="sub">${t}</div><div class="cmp2"><p>${esc(ra[q]||'—')}</p><p>${esc(rb[q]||'—')}</p></div></div>`).join('')}`;
+  const list=weeks.filter(w=>w!==cur).reverse().map(w=>{const x=weekStats(w),pw=weekStats(addD(w,-7)),r=S.reflect[w];
+    return `<details class="pastr"><summary><span>Week of ${shortDate(w)}</span><span class="sub">${x.stars} ★ · goal met ${x.goal}/${x.n} days · sky ${x.lit}% · ${x.stars-pw.stars?dlt(pw.stars,x.stars)+' stars vs the week before':'same stars as the week before'}</span></summary>
+    ${RQ.map(([q,t])=>r[q]?`<p style="margin:6px 0"><span class="sub">${t}</span><br>${esc(r[q])}</p>`:'').join('')}</details>`}).join('');
+  return `<div class="card"><h2>Review history</h2><p class="sub" style="margin:0">Stars earned each week over the last 12 weeks. Tap a bar to see how lit your sky was. A gold dot under a week means you did its review.</p>
+  ${chartSlot(ch)}<div class="rdots" aria-hidden="true">${reviewedRow}</div></div>
+  ${weeks.length>1?`<div class="card"><h2>Compare two weeks</h2><div class="form" style="margin-top:0">${sel('rcA',rcA)}<span class="sub" style="align-self:center">with</span>${sel('rcB',rcB)}</div>${table}</div>`:''}
+  ${list?`<div class="card"><h2>All past reviews</h2>${list}</div>`:''}`}
 function viewReflect(){
   const ws=weekStart(today()),days=[];for(let i=0;i<7;i++){const d=addD(ws,i);if(d<=today())days.push(d)}
   const M=metrics(days),r=S.reflect[ws]||{},prev=S.reflect[addD(ws,-7)],top=Object.entries(M.area).sort((a,b)=>b[1]-a[1])[0];
-  const past=Object.keys(S.reflect).filter(k=>k!==ws&&S.reflect[k].done).sort().reverse().slice(0,10).map(k=>{const x=S.reflect[k];
-    return `<details class="pastr"><summary>Week of ${shortDate(k)}</summary>${RQ.map(([q,t])=>x[q]?`<p style="margin:6px 0"><span class="sub">${t}</span><br>${esc(x[q])}</p>`:'').join('')}</details>`}).join('');
   return `<div class="card" style="margin-top:0"><div class="sub">Week of ${shortDate(ws)}</div><h2>Weekly review</h2>
-  <div class="kpis">${kpi('Stars',M.stars,'of '+M.n*3)}${kpi('Daily goal met',M.goal+' of '+M.n+' days','')}${kpi('Sky lit',skyStats().pct+'%','this week')}${kpi('Lessons',M.les,'')}</div>
+  <div class="kpis">${kpi('Stars',M.stars,'of '+M.n*3)}${kpi('Daily goal met',M.goal+' of '+M.n+' days','')}${kpi('Sky lit',weekStats(ws).lit+'%','this week so far')}${kpi('Lessons',M.les,'')}</div>
   ${top?`<p class="sub" style="margin:10px 0 0">Most of your effort went to <strong>${AREAS[top[0]].n}</strong>.</p>`:''}
   ${prev&&prev.change?`<p class="lastplan">Last week you planned to: <strong>${esc(prev.change)}</strong></p>`:''}
   ${RQ.map(([k,t])=>`<label class="rq" for="rf_${k}">${t}</label><textarea id="rf_${k}" data-rf="${k}" rows="2" maxlength="400" style="width:100%">${esc(r[k]||'')}</textarea>`).join('')}
   <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn ${r.done?'done':'primary'}" data-act="reflDone">${r.done?'Review done':'Finish weekly review'}</button><span class="sub">Saves as you type.</span></div></div>
-  ${past?`<div class="card"><h2>Past reviews</h2>${past}</div>`:''}`;
+  ${reviewHistory(ws)}`;
 }
 function insights(){
   const out=[];
@@ -1194,12 +1246,12 @@ function chartSVG(s,W,ci){
   const vals=[...s.cur,...s.prev].filter(v=>v!=null),max=s.max||Math.max(1,(s.goal||0)*1.15,...vals.map(v=>v*1.12));
   const x=i=>L+iw*(i+.5)/n,y=v=>T+ih-v/max*ih,bw=Math.max(3,Math.min(26,iw/n*.62)),r=Math.min(4,bw/2);
   let g='';
-  [0,.5,1].forEach(f=>{const v=max*f,yy=y(v).toFixed(1);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--line)" stroke-width="1"/><text x="${L-6}" y="${(+yy+4)}" text-anchor="end" font-size="12" fill="var(--muted)">${s.max?Math.round(v)+'%':Math.round(v*10)/10}</text>`});
+  [0,.5,1].forEach(f=>{const v=max*f,yy=y(v).toFixed(1);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--line)" stroke-width="1"/><text x="${L-6}" y="${(+yy+4)}" text-anchor="end" font-size="12" fill="var(--muted)">${s.noPrev?Math.round(v):s.max?Math.round(v)+'%':Math.round(v*10)/10}</text>`});
   if(s.kind==='bar')s.cur.forEach((v,i)=>{if(!v)return;const X=x(i)-bw/2,Y=y(v),h=T+ih-Y;g+=`<path d="M${X} ${T+ih}V${Y+r}Q${X} ${Y} ${X+r} ${Y}H${X+bw-r}Q${X+bw} ${Y} ${X+bw} ${Y+r}V${T+ih}Z" fill="var(--accent)"/>`});
   const line=(arr,st)=>{let segs=[],cur=[];arr.forEach((v,i)=>{if(v==null){if(cur.length)segs.push(cur);cur=[]}else cur.push([x(i),y(v)])});if(cur.length)segs.push(cur);
     return segs.map(sg=>sg.length>1?`<polyline points="${sg.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="none" ${st}/>`:'').join('')};
-  g+=line(s.prev,'stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"');
-  s.prev.forEach((v,i)=>{if(v!=null&&(s.kind==='line'||n<=16))g+=`<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3" fill="var(--panel)" stroke="var(--muted)" stroke-width="1.5"/>`});
+  if(!s.noPrev)g+=line(s.prev,'stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"');
+  if(!s.noPrev)s.prev.forEach((v,i)=>{if(v!=null&&(s.kind==='line'||n<=16))g+=`<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3" fill="var(--panel)" stroke="var(--muted)" stroke-width="1.5"/>`});
   if(s.kind==='line'){g+=line(s.cur,'stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"');s.cur.forEach((v,i)=>{if(v!=null)g+=`<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="4.5" fill="var(--accent)" stroke="var(--panel)" stroke-width="2"/>`})}
   if(s.goal){const gy=y(s.goal).toFixed(1);g+=`<line x1="${L}" x2="${W-R}" y1="${gy}" y2="${gy}" stroke="var(--text)" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="2 4"/>`}
   const step=Math.ceil(n/Math.max(1,Math.floor(iw/44)));
@@ -1210,7 +1262,7 @@ function drawCharts(){CH.forEach((s,i)=>{const el=document.getElementById('ch'+i
 const tip=document.getElementById('tip');
 document.addEventListener('pointerover',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(!t){tip.classList.remove('on');return}
   const[ci,i]=t.dataset.tip.split(':').map(Number),s=CH[ci];if(!s)return;
-  tip.innerHTML=`<strong>${esc(s.full[i])}</strong><br>${esc(s.curName)}: ${esc(s.f(s.cur[i]))}<br>${esc(s.prevName)}: ${esc(s.f(s.prev[i]))}`;
+  tip.innerHTML=`<strong>${esc(s.full[i])}</strong><br>${esc(s.curName)}: ${esc(s.f(s.cur[i]))}<br>${esc(s.prevName)}: ${esc((s.pf||s.f)(s.prev[i]))}`;
   const r=t.getBoundingClientRect();tip.style.left=Math.min(innerWidth-230,Math.max(8,r.left+r.width/2-80))+'px';tip.style.top=Math.max(8,r.top-74)+'px';tip.classList.add('on')});
 document.addEventListener('scroll',()=>tip.classList.remove('on'),true);
 document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('details.more'))drawCharts()},true);
@@ -1356,6 +1408,7 @@ function gateHTML(){
   const h=new Date().getHours(),greet=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
   const bg=skyBox('gate',GL(),{mini:true,prefix:'g'}),nm=firstName();
   const dots=af.set.map((_,i)=>`<i class="${i<af.i||af.done?'on':''}"></i>`).join('');
+  if(af.done&&!breathedToday()&&!af.brSkip)return breathHTML('gate');
   if(af.done)return `<div class="sky gate"><div class="gbg" aria-hidden="true">${bg}</div><div class="gin">
     <div class="afstars" aria-hidden="true">${dots}</div><h2 style="color:#fff;margin:6px 0 6px">All three said</h2>
     <p class="sub" style="color:#c4c8ee;margin:0 0 18px">Your sky is waiting.</p><button class="btn primary" data-act="afOpen">Open my sky</button></div></div>`;
@@ -1373,7 +1426,48 @@ function gateHTML(){
     <div class="aflinks">${TTS||NAT?'<button class="lnk" data-act="afHear">Hear it first</button>':''}${voice?`<button class="lnk" data-act="afType">${af.type?'Use the microphone':'Type it instead'}</button>`:''}</div>
     <div class="lock">Your sky opens once all three are said.</div>
   </div></div>`}
-function renderGate(){
+/* ---------- Four calm breaths ----------
+   In 3.5 s, hold 3 s, out 4.5 s, four times. A different chime marks each phase
+   (rising for in, a soft tick for hold, falling for out) so it works with eyes closed. */
+const BR=[['in',3500,'Breathe in'],['hold',3000,'Hold'],['out',4500,'Breathe out']],BN=4;
+let brState=null,AC=null;
+function chime(kind){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+  const now=AC.currentTime+.02,seq={in:[[523.25,0],[783.99,.14]],hold:[[1046.5,0]],out:[[659.25,0],[392,.16]],end:[[523.25,0],[659.25,.32],[783.99,.64],[1046.5,.96]]}[kind];
+  seq.forEach(([f,d])=>{const t=now+d,soft=kind==='hold'?.45:1;
+    [[f,.2*soft,2.4],[f*2.76,.05*soft,.9],[f*5.4,.018*soft,.4]].forEach(([fr,a,len])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=fr;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+len+.05)})})}catch(e){}}
+const breathedToday=()=>!!(S.breathLog&&S.breathLog[today()]);
+function breathHTML(where){const b=brState,ph=b?b.ph:'ready',n=b?b.n:0,done=ph==='done';
+  const dots=Array.from({length:BN},(_,i)=>`<i class="${i<n||(done)?'on':''}"></i>`).join('');
+  return `<div class="sky gate breathe"><div class="gbg" aria-hidden="true">${skyBox('gate',GL(),{mini:true,prefix:'g'})}</div><div class="gin">
+  <div class="sub" style="color:#aab0dd">${where==='gate'?'Affirmations said ✓':'Breathing'}</div>
+  <h2 style="color:#fff;margin:4px 0 2px">${done?'Calm and ready':'Four calm breaths'}</h2>
+  <p class="sub" style="color:#c4c8ee;margin:0;max-width:26em">${done?'Carry this calm into your day.':'In for 3.5 seconds, hold for 3, out for 4.5. A chime marks each change, so you can close your eyes.'}</p>
+  <div class="breath" aria-hidden="true"><div class="bglow" id="bGlow"></div><div class="bcirc" id="bCirc"></div></div>
+  <div class="blabel" id="bLabel" role="status" aria-live="polite">${done?'Done':b?'':'Ready when you are'}</div><div class="bsec" id="bSec"></div>
+  <div class="afstars" id="bDots" aria-hidden="true">${dots}</div>
+  ${done?`<button class="btn primary" data-act="brDone" data-w="${where}">${where==='gate'?'Open my day':'Back to Today'}</button>`:b?'':`<button class="btn primary" data-act="brStart">Begin</button>`}
+  ${!done?`<div class="aflinks"><button class="lnk" data-act="brSkip" data-w="${where}">${where==='gate'?'Skip breathing today':'Stop'}</button></div>`:''}
+  </div></div>`}
+function brPhase(){const b=brState;if(!b||b.stop)return;const[k,ms,label]=BR[b.p];b.ph=k;b.t0=performance.now();b.ms=ms;
+  const c=document.getElementById('bCirc'),gl=document.getElementById('bGlow'),l=document.getElementById('bLabel');
+  if(c){c.style.transition=`transform ${ms}ms cubic-bezier(.45,0,.55,1),opacity ${ms}ms`;c.style.transform=k==='out'?'scale(.42)':'scale(1)';c.classList.toggle('hold',k==='hold')}
+  if(gl){gl.style.transition=`transform ${ms}ms ease-in-out,opacity ${ms}ms`;gl.style.transform=k==='out'?'scale(.5)':'scale(1.15)';gl.style.opacity=k==='out'?'.25':'.85'}
+  if(l)l.textContent=label+(BN>1?' · '+(b.n+1)+' of '+BN:'');
+  chime(k);buzz(k==='hold'?8:20);
+  b.tm=setTimeout(()=>{b.p++;if(b.p>=BR.length){b.p=0;b.n++;const d=document.querySelectorAll('#bDots i');if(d[b.n-1])d[b.n-1].classList.add('on')}
+    if(b.n>=BN){b.ph='done';b.running=false;clearInterval(b.iv);chime('end');buzz([20,60,20]);S.breathLog=S.breathLog||{};S.breathLog[today()]=1;save();
+      const v=document.getElementById('view');if(v)v.innerHTML=breathHTML(b.where);mountSkies();if(b.where!=='gate')skyBurst('gate',3);return}
+    brPhase()},ms)}
+function brStart(where){if(brState&&brState.running)return;brState={where,p:0,n:0,running:true,ph:'start'};
+  chime('hold');/* unlocks audio inside the tap */
+  const v=document.getElementById('view');v.innerHTML=breathHTML(where);mountSkies();
+  const c=document.getElementById('bCirc');if(c){c.style.transition='none';c.style.transform='scale(.42)';void c.offsetWidth}
+  brState.iv=setInterval(()=>{const b=brState,e=document.getElementById('bSec');if(!b||!e||!b.t0||!b.running)return;e.textContent=Math.max(0,Math.ceil((b.ms-(performance.now()-b.t0))/1000))},200);
+  setTimeout(brPhase,700)}
+function brStop(){if(brState){brState.stop=true;brState.running=false;clearTimeout(brState.tm);clearInterval(brState.iv)}brState=null}
+
+function renderGate(){if(brState&&brState.running)return;
   if(!af)initAf();
   document.getElementById('tabs').innerHTML='';
   document.getElementById('seasonLine').textContent='Daily affirmations';
@@ -1460,14 +1554,14 @@ function render(){const sb=document.getElementById('setBtn');if(sb)sb.hidden=!(S
   document.getElementById('tabs').innerHTML=T.map(([k,n])=>`<button role="tab" data-act="tab" data-t="${k}" aria-selected="${tab===k}">${ICON[k]}<span>${n}</span>${k==='learn'&&due().length?`<b class="bd" aria-label="${due().length} cards due">${due().length}</b>`:''}</button>`).join('');
   const wkNo=Math.min(12,Math.floor((D(today())-D(S.season.start))/6048e5)+1);
   document.getElementById('seasonLine').textContent=(S.season.name||'Your season')+(seasonOver()?' · complete':' · week '+wkNo+' of 12')+(saveOK?'':' · progress won’t be saved in this view');
-  const v=document.getElementById('view');v.innerHTML={sky:viewSky,today:viewToday,learn:viewLearn,money:viewMoney,review:viewReview,settings:viewSettings}[tab]();pulse=null;
+  const v=document.getElementById('view');v.innerHTML={sky:viewSky,today:viewToday,learn:viewLearn,money:viewMoney,review:viewReview,settings:viewSettings,breathe:()=>breathHTML('today')}[tab]();pulse=null;
   drawCharts();mountSkies();
   if(tabAnim){v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');tabAnim=false}
 }
 function setLang(l){if(!LANGS[l])return;S.lang=l;quiz=null;viewIdx=null;lessonFin=null;save();toast('Now learning '+LANGS[l].n+' · '+nDone(l)+' of '+TOPICS.length+' lessons done')}
 function act(el){
   const a=el.dataset.act,id=el.dataset.id;
-  if(a==='tab'){tab=el.dataset.t;revealed=false;tabAnim=true;confirmK=null;bkText='';scrollTo(0,0)}
+  if(a==='tab'){brStop();tab=el.dataset.t;revealed=false;tabAnim=true;confirmK=null;bkText='';scrollTo(0,0)}
   else if(a==='pick')selected=selected===id?null:id;
   else if(a==='focus'){focusArea=focusArea===el.dataset.area?null:el.dataset.area;selected=null}
   else if(a==='logday'){const g=S.goals.find(x=>x.id===id),d=el.dataset.day;g.log=g.log.includes(d)?g.log.filter(x=>x!==d):[...g.log,d];if(g.log.includes(d))pulse=id;save()}
@@ -1545,6 +1639,9 @@ function act(el){
   else if(a==='confirmNo')confirmK=null;
   else if(a==='unarchive'){const g=S.goals.find(x=>x.id===id);delete g.archived;save();syncRem();toast(g.name+' is back in your sky ✦')}
   else if(a==='delGoal'){if(confirmK!=='del:'+id)return;S.goals=S.goals.filter(g=>g.id!==id);confirmK=null;save();syncRem();toast('Goal deleted')}
+  else if(a==='brStart'){const w=brState&&brState.where||(needAffirm()?'gate':'today');brState=null;return brStart(w)}
+  else if(a==='brDone'||a==='brSkip'){const w=el.dataset.w;brStop();if(w==='gate'){if(a==='brSkip'&&af)af.brSkip=true;return afFinish()}tab='today';tabAnim=true}
+  else if(a==='breathe'){brStop();tab='breathe';tabAnim=true;scrollTo(0,0)}
   else if(a==='afMic')return afMic();
   else if(a==='afHear')return afHear();
   else if(a==='afType'){af.type=!af.type;renderGate();return}
@@ -1578,6 +1675,7 @@ document.addEventListener('change',e=>{const t=e.target;
   else if(t.id==='langSel'){setLang(t.value);render()}
   else if(t.id==='goalSel'){S.dailyGoal=+t.value;save();render();toast('Daily goal: '+t.value+' goal action'+(t.value==='1'?'':'s')+' a day')}
   else if(t.id==='cmpSel'){pcmp=t.value;render()}
+  else if(t.id==='rcA'||t.id==='rcB'){if(t.id==='rcA')rcA=t.value;else rcB=t.value;render()}
   else if(t.id==='bkFile'&&t.files&&t.files[0]){t.files[0].text().then(readBackup);t.value=''}
   else if(t.dataset.note){const g=S.goals.find(x=>x.id===t.dataset.note);if(!g)return;g.notes=g.notes||{};const v=t.value.trim();if(v)g.notes[today()]=v;else delete g.notes[today()];save();toast(v?'Note saved':'Note removed')}
   else if(t.dataset.rem){const g=S.goals.find(x=>x.id===t.dataset.id);if(!g||!g.rem)return;if(t.dataset.rem==='time'&&t.value)g.rem.time=t.value;if(t.dataset.rem==='date')g.rem.date=t.value||'';save();syncRem();render();toast(remText(g))}
